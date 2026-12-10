@@ -15,6 +15,34 @@
       "description_zh": "與人工智能對話而寫成的哲學文章。",
       "items": [
         {
+          "slug": "the_last_sovereign",
+          "title": "The Last Sovereign: Power Without Dependency in the Age of Artificial Intelligence",
+          "title_zh": "最後的主權者：人工智能時代無需依賴的權力",
+          "summary": "Throughout history even absolute rulers depended on the ruled — for labor, taxes, and loyalty. If AI and robotics sever that dependency, the stationary bandit loses his incentive to provide public goods, Hobbesian equality becomes technologically contingent, and comfort can coexist with domination. This final essay of the trilogy asks how freedom can survive when power no longer needs people, and what institutions a civilization without absolute dependency requires.",
+          "summary_zh": "歷史上即使最專制的統治者也依賴被統治者的勞動、稅收與忠誠。如果人工智能與機械學切斷這種依賴，「定居的掠奪者」便失去提供公共品的誘因，霍布斯式的平等變成視科技而定的偶然，安逸可以與支配共存。作為三部曲的終章，本文追問：當權力不再需要人，自由如何存活？一個沒有絕對依賴的文明需要甚麼制度？",
+          "cover_zh_text": [
+            "最後的主權者",
+            "人工智能時代無需依賴的權力"
+          ],
+          "path": "articles/the_last_sovereign/index.md",
+          "cover": "articles/the_last_sovereign/cover.png",
+          "date": "2026-12-10"
+        },
+        {
+          "slug": "when_we_no_longer_need_each_other",
+          "title": "When We No Longer Need Each Other: The Foundations of Morality in a Post-Interdependence Civilization",
+          "title_zh": "當我們不再需要彼此：後互相依賴文明的道德基礎",
+          "summary": "Morality historically developed among beings whose lives are connected: Hobbes's social contract emerges from mutual vulnerability, and cooperation is a practical necessity. If machines satisfy every need, does the independent individual still have reason to respect others? Revisiting the Ring of Gyges, Kant, utilitarianism, and the is–ought problem, this essay argues that technology could separate necessity from moral concern — forcing humanity to decide whether it values people or merely needs them.",
+          "summary_zh": "道德歷史上發展於生命互相連結的存有之間：霍布斯的社會契約源於共同的脆弱，合作是實際的必然。如果機器能滿足一切需要，獨立的個體還有理由尊重他人嗎？本文重訪裘格斯戒指、康德、功利主義與實然—應然難題，論證科技可能把必然性與道德關懷分離——迫使人類決定：究竟是重視他人，還是只需要他人。",
+          "cover_zh_text": [
+            "當我們不再需要彼此",
+            "後互相依賴文明的道德基礎"
+          ],
+          "path": "articles/when_we_no_longer_need_each_other/index.md",
+          "cover": "articles/when_we_no_longer_need_each_other/cover.png",
+          "date": "2026-12-10"
+        },
+        {
           "slug": "beyond_the_leisure_class",
           "title": "Beyond the Leisure Class: A Philosophy of Human Contribution in the Age of AI and Robotics",
           "title_zh": "超越有閒階級：人工智能與機械人時代的人類貢獻哲學",
