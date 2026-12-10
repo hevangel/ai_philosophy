@@ -15,6 +15,20 @@
       "description_zh": "與人工智能對話而寫成的哲學文章。",
       "items": [
         {
+          "slug": "beyond_the_leisure_class",
+          "title": "Beyond the Leisure Class: A Philosophy of Human Contribution in the Age of AI and Robotics",
+          "title_zh": "超越有閒階級：人工智能與機械人時代的人類貢獻哲學",
+          "summary": "If AI and robots take over both cognitive and physical labor, what should humans do when necessity no longer tells them what to do? Drawing on Aristotle, Marx, Russell, Keynes, Wolf, Honneth, Sandel, Danaher, and Arendt, this essay argues for post-labor contributivism: dignity must never depend on productivity, but a good society should cultivate and esteem voluntary contribution beyond the self — equal dignity, unequal esteem.",
+          "summary_zh": "如果人工智能與機械人同時接管認知與體力勞動，當必然性不再告訴人該做甚麼時，人應該做甚麼？本文借鑑亞里士多德、馬克思、羅素、凱恩斯、沃夫、霍耐特、桑德爾、丹納赫與鄂蘭，論證「後勞動貢獻主義」：尊嚴永遠不應取決於生產力，但好的社會應當培養並重視超越自我的自願貢獻——平等的尊嚴，不平等的重視。",
+          "cover_zh_text": [
+            "超越有閒階級",
+            "人工智能與機械人時代的人類貢獻哲學"
+          ],
+          "path": "articles/beyond_the_leisure_class/index.md",
+          "cover": "articles/beyond_the_leisure_class/cover.png",
+          "date": "2026-12-09"
+        },
+        {
           "slug": "reconstructing_philosophy",
           "title": "Reconstructing Philosophy: Artificial Intelligence, Epistemic Efficiency, and the Case Against Historical Necessity",
           "title_zh": "重構哲學：人工智能、認知效率，與反對歷史必然性的論證",
