@@ -15,6 +15,20 @@
       "description_zh": "與人工智能對話而寫成的哲學文章。",
       "items": [
         {
+          "slug": "video_games_ultimate_art_form",
+          "title": "Video Games as the Ultimate Art Form",
+          "title_zh": "電子遊戲作為終極藝術形式",
+          "summary": "Games can encompass every traditional art — image, word, music, drama — and add agency, interactivity, simulation, and emergence. Against the objection that books leave more to the imagination, this essay argues that imagination is a diverse family of capacities, and games exercise ones books barely touch: strategic, systemic, counterfactual, and generative imagination. The player co-authors the artwork; the medium of games is agency itself.",
+          "summary_zh": "電子遊戲可以涵納一切傳統藝術——圖像、文字、音樂、戲劇——並加上能動性、互動、模擬與湧現。針對「書本留給想像更多空間」的反對，本文論證想像是一個多元的能力家族，而遊戲鍛鍊書本幾乎觸不及的那些想像：策略、系統、反事實與生成式想像。玩家共同創作作品；遊戲的媒介就是能動性本身。",
+          "cover_zh_text": [
+            "電子遊戲",
+            "作為終極藝術形式"
+          ],
+          "path": "articles/video_games_ultimate_art_form/index.md",
+          "cover": "articles/video_games_ultimate_art_form/cover.png",
+          "date": "2026-12-11"
+        },
+        {
           "slug": "the_last_sovereign",
           "title": "The Last Sovereign: Power Without Dependency in the Age of Artificial Intelligence",
           "title_zh": "最後的主權者：人工智能時代無需依賴的權力",
