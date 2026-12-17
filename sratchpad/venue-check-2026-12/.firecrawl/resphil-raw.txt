@@ -1,0 +1,151 @@
+<!DOCTYPE html><html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<!--
+		seydesign CRE4MY - see release notes (../rw_common/themes/cre4my/release.txt)
+	-->
+	
+
+		<meta name="robots" content="index, follow">
+		<meta name="generator" content="RapidWeaver">
+		
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="Submissions">
+	<meta name="twitter:url" content="https://resphilosophica.org/submissions/index.html">
+	<meta property="og:type" content="website">
+	<meta property="og:site_name" content="Res Philosophica">
+	<meta property="og:title" content="Submissions">
+	<meta property="og:url" content="https://resphilosophica.org/submissions/index.html">
+	<title>Submissions</title>
+	<!-- Theme Default Styles -->
+	<link rel="stylesheet" type="text/css" media="all" href="https://www.resphilosophica.org/rw_common/themes/cre4my/consolidated.css?rwcache=800808834">
+		
+	
+	<!-- Theme Libraries -->
+	<script>sdNav = {};RwSet = {pathto: "../rw_common/themes/cre4my/javascript.js?rwcache=800808834",baseurl: "https://resphilosophica.org/"};</script>
+	<script src="https://www.resphilosophica.org/rw_common/themes/cre4my/scripts/common.min.js?rwcache=800808834"></script>
+	<script src="https://www.resphilosophica.org/rw_common/themes/cre4my/scripts/CRE4MY.min.js?rwcache=800808834"></script>
+	<script src="https://www.resphilosophica.org/rw_common/themes/cre4my/javascript.js?rwcache=800808834"></script>
+	<!--[if lt IE 9]><script src="https://html5shiv.googlecode.com/svn/trunk/html5.js"></script><![endif]-->
+	<!-- Theme Options -->
+	<script src="https://www.resphilosophica.org/rw_common/themes/cre4my/scripts/navigation/2tier_a.js?rwcache=800808834"></script>
+		<script src="https://www.resphilosophica.org/rw_common/themes/cre4my/scripts/navigation/below.js?rwcache=800808834"></script>
+		
+	<!-- Theme Color Options -->
+	
+	<!-- Plugin Resources -->
+			<link rel="stylesheet" type="text/css" media="all" href="https://www.resphilosophica.org/rw_common/plugins/stacks/stacks.css?rwcache=800808834">
+		<link rel="stylesheet" type="text/css" media="all" href="https://www.resphilosophica.org/submissions/files/stacks_page_page2.css?rwcache=800808834">
+        
+        
+        
+        
+		
+        <meta name="formatter" content="Stacks v5.3.2 (6389)">
+		
+
+	<!-- User Resources -->
+	
+	
+	<!-- User Styles -->
+	
+	
+</head>
+<body id="CRE4MY">
+	<div class="wrapper">
+		<!-- ExtraContent 12 -->
+		<div id="extraContainer12"></div>
+	
+		<div class="wrapperHeader radiusAll contentShadow">
+			<div class="headerContainer">
+				<div id="extraContainer1" class="preContent">
+					<!--extra user content renders here-->
+				</div>
+				<div class="seydoggySlideshow radiusTop" style="border-bottom-style: none;">
+					<div class="pageHeader radiusTop"></div>
+				</div>
+				<div class="clear"></div>
+			</div>
+			<header class="siteHeader radiusBottom">
+				<a class="logo" href="https://resphilosophica.org/" title=""></a>
+				<hgroup class="title">
+					<h1 class="site_title"></h1>
+					<h2 class="site_slogan" style="margin-top: -19.92px;"></h2>
+				</hgroup>
+				<nav id="toolbar_horizontal" style="display: block;"><ul class="toolbarList"><li class="normalListItem hasChildren"><a class="normal" href="https://www.resphilosophica.org/" rel="" title="Home">Home</a><ul class="toolbarList radiusBottom boxShadowDropDown" style="min-width: 1865px;"><li class="normalListItem"><a class="normal" href="https://www.resphilosophica.org/history/" rel="" title="History">History</a></li><li class="normalListItem"><a class="normal" href="https://www.resphilosophica.org/boards/" rel="" title="Boards">Boards</a></li><li class="normalListItem"><a class="normal" href="https://www.resphilosophica.org/statistics/" rel="" title="Statistics">Statistics</a></li><li class="normalListItem"><a class="normal radiusBottom" href="https://www.resphilosophica.org/contact/" rel="" title="Contact">Contact</a></li></ul></li><li class="normalListItem hasChildren"><a class="normal" href="https://www.resphilosophica.org/prize/" rel="" title="Annual Prize">Annual Prize</a><ul class="toolbarList radiusBottom boxShadowDropDown" style="min-width: 1865px;"><li class="normalListItem"><a class="normal" href="https://www.resphilosophica.org/prize/2013/" rel="" title="2013">2013</a></li><li class="normalListItem"><a class="normal" href="https://www.resphilosophica.org/prize/2014/" rel="" title="2014">2014</a></li><li class="normalListItem"><a class="normal" href="https://www.resphilosophica.org/prize/2015/" rel="" title="2015">2015</a></li><li class="normalListItem"><a class="normal" href="https://www.resphilosophica.org/prize/2016/" rel="" title="2016">2016</a></li><li class="normalListItem"><a class="normal" href="https://www.resphilosophica.org/prize/2017/" rel="" title="2017">2017</a></li><li class="normalListItem"><a class="normal" href="https://www.resphilosophica.org/prize/2018/" rel="" title="2018">2018</a></li><li class="normalListItem"><a class="normal" href="https://www.resphilosophica.org/prize/2019/" rel="" title="2019">2019</a></li><li class="normalListItem"><a class="normal" href="https://www.resphilosophica.org/prize/2020/" rel="" title="2020">2020</a></li><li class="normalListItem"><a class="normal" href="https://www.resphilosophica.org/prize/2021/" rel="" title="2021">2021</a></li><li class="normalListItem"><a class="normal" href="https://www.resphilosophica.org/prize/2023/" rel="" title="2023">2023</a></li><li class="normalListItem"><a class="normal radiusBottom" href="https://www.resphilosophica.org/prize/page/" rel="" title="2024">2024</a></li></ul></li><li class="normalListItem"><a class="normal" href="https://www.resphilosophica.org/calls/" rel="" title="Calls for Papers">Calls for Papers</a></li><li class="normalListItem hasChildren"><a class="normal" href="https://www.resphilosophica.org/events/" rel="" title="Events">Events</a><ul class="toolbarList radiusBottom boxShadowDropDown" style="min-width: 1865px;"><li class="normalListItem"><a class="normal" href="https://www.resphilosophica.org/events/conference/" rel="" title="Conference">Conference</a></li><li class="normalListItem"><a class="normal radiusBottom" href="https://www.resphilosophica.org/events/speaker-series/" rel="" title="Speaker Series">Speaker Series</a></li></ul></li><li class="normalListItem hasChildren"><a class="normal" href="https://www.resphilosophica.org/policies/" rel="" title="Policies">Policies</a><ul class="toolbarList radiusBottom boxShadowDropDown" style="min-width: 1865px;"><li class="normalListItem"><a class="normal" href="https://www.resphilosophica.org/policies/review/" rel="" title="Anonymous Review">Anonymous Review</a></li><li class="normalListItem"><a class="normal" href="https://www.resphilosophica.org/policies/conflict/" rel="" title="Conflict of Interest">Conflict of Interest</a></li><li class="normalListItem"><a class="normal" href="https://www.resphilosophica.org/policies/guest/" rel="" title="Guest Editors">Guest Editors</a></li><li class="normalListItem"><a class="normal" href="https://www.resphilosophica.org/policies/copyright/" rel="" title="Copyright">Copyright</a></li><li class="normalListItem"><a class="normal radiusBottom" href="https://www.resphilosophica.org/policies/privacy/" rel="" title="Privacy">Privacy</a></li></ul></li><li class="currentListItem hasChildren"><a class="current" href="https://www.resphilosophica.org/submissions/" rel="" title="Submissions">Submissions</a><ul class="toolbarList radiusBottom boxShadowDropDown" style="display: none; min-width: 1865px;"><li class="normalListItem"><a class="normal" href="https://www.resphilosophica.org/submissions/instructions/" rel="" title="Instructions">Instructions</a></li><li class="normalListItem"><a class="normal" href="https://www.resphilosophica.org/submissions/what-to-expect/" rel="" title="What to Expect">What to Expect</a></li><li class="normalListItem"><a class="normal radiusBottom" href="https://www.resphilosophica.org/submissions/submission/upload.php" rel="" title="Upload Form">Upload Form</a></li></ul></li><li class="normalListItem"><a class="normal radiusBottomRight" href="https://www.resphilosophica.org/subscriptions/" rel="" title="Subscriptions">Subscriptions</a></li></ul></nav>
+				<div class="clear"></div>
+			</header>
+		</div>
+		<div class="preContainer radiusAll contentShadow">
+			<div id="extraContainer2" class="preContent">
+				<!--extra user content renders here-->
+			</div>
+			<div class="clear"></div>
+		</div>
+		<div class="mainContainer radiusAll contentShadow">
+			<nav id="toolbar_sub" class="radiusTop"></nav>
+			<div class="preContent radiusTop">
+				<div id="extraContainer3">
+					<!--extra user content renders here-->
+				</div>
+				<div class="clear"></div>
+			</div>
+			<div class="contentContainer radiusAll">
+				<section class="mainContent" style="min-height: 54px;">
+					
+<div id="stacks_out_14" class="stacks_top"><div id="stacks_in_14" class=""><div id="stacks_out_63" class="stacks_out"><div id="stacks_in_63" class="stacks_in text_stack">All submissions are to be done electronically through the upload form on this website. Please review the instructions before submission.<br><br>Online submission helps streamline our review process, but also helps ensure the anonymity of the authors to the editors, as the online submission are not sent directly to the editor, but to the editorial coordinator who appropriately anonymizes the submission before forwarding them to the editors.</div></div></div></div>
+
+				</section>
+				<aside class="sidebarContent">
+					<nav id="toolbar_vertical" class="radiusAll contentShadow" style="display: block;"><ul class="toolbarList"><li class="normalListItem"><a class="normal radiusTop" href="https://www.resphilosophica.org/submissions/instructions/" rel="" title="Instructions">Instructions</a></li><li class="normalListItem"><a class="normal" href="https://www.resphilosophica.org/submissions/what-to-expect/" rel="" title="What to Expect">What to Expect</a></li><li class="normalListItem"><a class="normal radiusBottom" href="https://www.resphilosophica.org/submissions/submission/upload.php" rel="" title="Upload Form" style="border-style: none;">Upload Form</a></li></ul></nav>
+					<section class="sidebar">
+						<div class="sidebar_title">
+							
+						</div>
+						<!-- Start of StatCounter Code for Default Guide -->
+<script type="text/javascript">
+var sc_project=7833964; 
+var sc_invisible=1; 
+var sc_security="7d5fb1f3"; 
+</script>
+<script type="text/javascript" src="http://www.statcounter.com/counter/counter.js"></script>
+<noscript><div class="statcounter"><a title="statistics in
+vBulletin" href="http://statcounter.com/vbulletin/"
+target="_blank"><img class="statcounter"
+src="http://c.statcounter.com/7833964/0/7d5fb1f3/1/"
+alt="statistics in vBulletin"></a></div></noscript>
+<!-- End of StatCounter Code for Default Guide -->
+					</section>
+					<section class="plugin_sidebar">
+						
+					</section>
+				</aside>
+				<div class="clear"></div>
+			</div>
+			<div class="postContent radiusBottom">
+				<div id="extraContainer4">
+					<!--extra user content renders here-->
+				</div>
+				<div class="clear"></div>
+			</div>
+		</div>
+		<div class="postContainer radiusAll contentShadow">
+			<div class="postContent" id="extraContainer5">
+				<!--extra user content renders here-->
+			</div>
+			<div class="clear"></div>
+		</div>
+		<div class="wrapperFooter radiusAll contentShadow">
+			<div class="footerContainer radiusTop" style="border-bottom-style: none;">
+				<div class="preContent" id="extraContainer6">
+					<!--extra user content renders here-->
+				</div>
+				<div class="clear"></div>
+			</div>
+			<footer class="copyright radiusAll" style="display: block;">
+				<section class="footer">© 2012-2021 Res Philosophica</section>
+				
+				<div class="clear"></div>
+			</footer>
+		</div>
+	</div>
+
+</body></html>

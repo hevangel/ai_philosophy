@@ -1,0 +1,3325 @@
+<!DOCTYPE html><html lang="en" class="pb-page" data-request-id="a6ac3758086f4163-SJC"><head data-pb-dropzone="head"><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><style rel="stylesheet" type="text/css">@charset "utf-8";
+
+:root { --litepicker-container-months-color-bg: #fff; --litepicker-container-months-box-shadow-color: #ddd; --litepicker-footer-color-bg: #fafafa; --litepicker-footer-box-shadow-color: #ddd; --litepicker-tooltip-color-bg: #fff; --litepicker-month-header-color: #333; --litepicker-button-prev-month-color: #9e9e9e; --litepicker-button-next-month-color: #9e9e9e; --litepicker-button-prev-month-color-hover: #2196f3; --litepicker-button-next-month-color-hover: #2196f3; --litepicker-month-width: calc(var(--litepicker-day-width) * 7); --litepicker-month-weekday-color: #9e9e9e; --litepicker-month-week-number-color: #9e9e9e; --litepicker-day-width: 38px; --litepicker-day-color: #333; --litepicker-day-color-hover: #2196f3; --litepicker-is-today-color: #f44336; --litepicker-is-in-range-color: #bbdefb; --litepicker-is-locked-color: #9e9e9e; --litepicker-is-start-color: #fff; --litepicker-is-start-color-bg: #2196f3; --litepicker-is-end-color: #fff; --litepicker-is-end-color-bg: #2196f3; --litepicker-button-cancel-color: #fff; --litepicker-button-cancel-color-bg: #9e9e9e; --litepicker-button-apply-color: #fff; --litepicker-button-apply-color-bg: #2196f3; --litepicker-button-reset-color: #909090; --litepicker-button-reset-color-hover: #2196f3; --litepicker-highlighted-day-color: #333; --litepicker-highlighted-day-color-bg: #ffeb3b; }
+
+.show-week-numbers { --litepicker-month-width: calc(var(--litepicker-day-width) * 8); }
+
+.litepicker { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; font-size: 0.8em; display: none; }
+
+.litepicker button { border-width: medium; border-style: none; border-color: currentcolor; border-image: none; background: none; }
+
+.litepicker .container__main { display: flex; }
+
+.litepicker .container__months { display: flex; flex-wrap: wrap; background-color: var(--litepicker-container-months-color-bg); border-radius: 5px; box-shadow: 0 0 5px var(--litepicker-container-months-box-shadow-color); width: calc(var(--litepicker-month-width) + 10px); box-sizing: content-box; }
+
+.litepicker .container__months.columns-2 { width: calc((var(--litepicker-month-width) * 2) + 20px); }
+
+.litepicker .container__months.columns-3 { width: calc((var(--litepicker-month-width) * 3) + 30px); }
+
+.litepicker .container__months.columns-4 { width: calc((var(--litepicker-month-width) * 4) + 40px); }
+
+.litepicker .container__months.split-view .month-item-header .button-previous-month, .litepicker .container__months.split-view .month-item-header .button-next-month { visibility: visible; }
+
+.litepicker .container__months .month-item { padding: 5px; width: var(--litepicker-month-width); box-sizing: content-box; }
+
+.litepicker .container__months .month-item-header { display: flex; -webkit-box-pack: justify; justify-content: space-between; font-weight: 500; padding: 10px 5px; text-align: center; -webkit-box-align: center; align-items: center; color: var(--litepicker-month-header-color); }
+
+.litepicker .container__months .month-item-header div { -webkit-box-flex: 1; flex: 1 1 0%; }
+
+.litepicker .container__months .month-item-header div > .month-item-name { margin-right: 5px; }
+
+.litepicker .container__months .month-item-header div > .month-item-year { padding: 0px; }
+
+.litepicker .container__months .month-item-header .reset-button { color: var(--litepicker-button-reset-color); }
+
+.litepicker .container__months .month-item-header .reset-button > svg { fill: var(--litepicker-button-reset-color); }
+
+.litepicker .container__months .month-item-header .reset-button * { pointer-events: none; }
+
+.litepicker .container__months .month-item-header .reset-button:hover { color: var(--litepicker-button-reset-color-hover); }
+
+.litepicker .container__months .month-item-header .reset-button:hover > svg { fill: var(--litepicker-button-reset-color-hover); }
+
+.litepicker .container__months .month-item-header .button-previous-month, .litepicker .container__months .month-item-header .button-next-month { visibility: hidden; text-decoration: none; padding: 3px 5px; border-radius: 3px; transition: color 0.3s, border 0.3s; cursor: default; }
+
+.litepicker .container__months .month-item-header .button-previous-month *, .litepicker .container__months .month-item-header .button-next-month * { pointer-events: none; }
+
+.litepicker .container__months .month-item-header .button-previous-month { color: var(--litepicker-button-prev-month-color); }
+
+.litepicker .container__months .month-item-header .button-previous-month > svg, .litepicker .container__months .month-item-header .button-previous-month > img { fill: var(--litepicker-button-prev-month-color); }
+
+.litepicker .container__months .month-item-header .button-previous-month:hover { color: var(--litepicker-button-prev-month-color-hover); }
+
+.litepicker .container__months .month-item-header .button-previous-month:hover > svg { fill: var(--litepicker-button-prev-month-color-hover); }
+
+.litepicker .container__months .month-item-header .button-next-month { color: var(--litepicker-button-next-month-color); }
+
+.litepicker .container__months .month-item-header .button-next-month > svg, .litepicker .container__months .month-item-header .button-next-month > img { fill: var(--litepicker-button-next-month-color); }
+
+.litepicker .container__months .month-item-header .button-next-month:hover { color: var(--litepicker-button-next-month-color-hover); }
+
+.litepicker .container__months .month-item-header .button-next-month:hover > svg { fill: var(--litepicker-button-next-month-color-hover); }
+
+.litepicker .container__months .month-item-weekdays-row { display: flex; justify-self: center; -webkit-box-pack: start; justify-content: flex-start; color: var(--litepicker-month-weekday-color); }
+
+.litepicker .container__months .month-item-weekdays-row > div { padding: 5px 0px; font-size: 85%; -webkit-box-flex: 1; flex: 1 1 0%; width: var(--litepicker-day-width); text-align: center; }
+
+.litepicker .container__months .month-item:first-child .button-previous-month { visibility: visible; }
+
+.litepicker .container__months .month-item:last-child .button-next-month { visibility: visible; }
+
+.litepicker .container__months .month-item.no-previous-month .button-previous-month { visibility: hidden; }
+
+.litepicker .container__months .month-item.no-next-month .button-next-month { visibility: hidden; }
+
+.litepicker .container__days { display: flex; flex-wrap: wrap; justify-self: center; -webkit-box-pack: start; justify-content: flex-start; text-align: center; box-sizing: content-box; }
+
+.litepicker .container__days > div, .litepicker .container__days > a { padding: 5px 0px; width: var(--litepicker-day-width); }
+
+.litepicker .container__days .day-item { color: var(--litepicker-day-color); text-align: center; text-decoration: none; border-radius: 3px; transition: color 0.3s, border 0.3s; cursor: default; }
+
+.litepicker .container__days .day-item:hover { color: var(--litepicker-day-color-hover); box-shadow: inset 0 0 0 1px var(--litepicker-day-color-hover); }
+
+.litepicker .container__days .day-item.is-today { color: var(--litepicker-is-today-color); }
+
+.litepicker .container__days .day-item.is-locked { color: var(--litepicker-is-locked-color); }
+
+.litepicker .container__days .day-item.is-locked:hover { color: var(--litepicker-is-locked-color); box-shadow: none; cursor: default; }
+
+.litepicker .container__days .day-item.is-in-range { background-color: var(--litepicker-is-in-range-color); border-radius: 0px; }
+
+.litepicker .container__days .day-item.is-start-date { color: var(--litepicker-is-start-color); background-color: var(--litepicker-is-start-color-bg); border-radius: 5px 0px 0px 5px; }
+
+.litepicker .container__days .day-item.is-start-date.is-flipped { border-radius: 0px 5px 5px 0px; }
+
+.litepicker .container__days .day-item.is-end-date { color: var(--litepicker-is-end-color); background-color: var(--litepicker-is-end-color-bg); border-radius: 0px 5px 5px 0px; }
+
+.litepicker .container__days .day-item.is-end-date.is-flipped { border-radius: 5px 0px 0px 5px; }
+
+.litepicker .container__days .day-item.is-start-date.is-end-date { border-radius: 5px; }
+
+.litepicker .container__days .day-item.is-highlighted { color: var(--litepicker-highlighted-day-color); background-color: var(--litepicker-highlighted-day-color-bg); }
+
+.litepicker .container__days .week-number { display: flex; -webkit-box-align: center; align-items: center; -webkit-box-pack: center; justify-content: center; color: var(--litepicker-month-week-number-color); font-size: 85%; }
+
+.litepicker .container__footer { text-align: right; padding: 10px 5px; margin: 0px 5px; background-color: var(--litepicker-footer-color-bg); box-shadow: inset 0px 3px 3px 0px var(--litepicker-footer-box-shadow-color); border-bottom-left-radius: 5px; border-bottom-right-radius: 5px; }
+
+.litepicker .container__footer .preview-date-range { margin-right: 10px; font-size: 90%; }
+
+.litepicker .container__footer .button-cancel { background-color: var(--litepicker-button-cancel-color-bg); color: var(--litepicker-button-cancel-color); border: 0px; padding: 3px 7px 4px; border-radius: 3px; }
+
+.litepicker .container__footer .button-cancel * { pointer-events: none; }
+
+.litepicker .container__footer .button-apply { background-color: var(--litepicker-button-apply-color-bg); color: var(--litepicker-button-apply-color); border: 0px; padding: 3px 7px 4px; border-radius: 3px; margin-left: 10px; margin-right: 10px; }
+
+.litepicker .container__footer .button-apply:disabled { opacity: 0.7; }
+
+.litepicker .container__footer .button-apply * { pointer-events: none; }
+
+.litepicker .container__tooltip { position: absolute; margin-top: -4px; padding: 4px 8px; border-radius: 4px; background-color: var(--litepicker-tooltip-color-bg); box-shadow: rgba(0, 0, 0, 0.25) 0px 1px 3px; white-space: nowrap; font-size: 11px; pointer-events: none; visibility: hidden; }
+
+.litepicker .container__tooltip::before { position: absolute; bottom: -5px; left: calc(50% - 5px); border-top: 5px solid rgba(0, 0, 0, 0.12); border-right: 5px solid transparent; border-left: 5px solid transparent; content: ""; }
+
+.litepicker .container__tooltip::after { position: absolute; bottom: -4px; left: calc(50% - 4px); border-top: 4px solid var(--litepicker-tooltip-color-bg); border-right: 4px solid transparent; border-left: 4px solid transparent; content: ""; }</style><style rel="stylesheet" type="text/css">@charset "utf-8";
+
+</style><style rel="stylesheet" type="text/css">@charset "utf-8";
+
+:root { --litepicker-mobilefriendly-backdrop-color-bg: #000; }
+
+.litepicker-backdrop { display: none; background-color: var(--litepicker-mobilefriendly-backdrop-color-bg); opacity: 0.3; position: fixed; inset: 0px; }
+
+.litepicker-open { overflow: hidden; }
+
+.litepicker.mobilefriendly[data-plugins*="mobilefriendly"] { transform: translate(-50%, -50%); font-size: 1.1rem; --litepicker-container-months-box-shadow-color: #616161; }
+
+.litepicker.mobilefriendly-portrait { --litepicker-day-width: 13.5vw; --litepicker-month-width: calc(var(--litepicker-day-width) * 7); }
+
+.litepicker.mobilefriendly-landscape { --litepicker-day-width: 5.5vw; --litepicker-month-width: calc(var(--litepicker-day-width) * 7); }
+
+.litepicker[data-plugins*="mobilefriendly"] .container__months { overflow: hidden; }
+
+.litepicker.mobilefriendly[data-plugins*="mobilefriendly"] .container__months .month-item-header { height: var(--litepicker-day-width); }
+
+.litepicker.mobilefriendly[data-plugins*="mobilefriendly"] .container__days > div { height: var(--litepicker-day-width); display: flex; align-items: center; justify-content: center; }
+
+.litepicker[data-plugins*="mobilefriendly"] .container__months .month-item { transform-origin: center center; }
+
+.litepicker[data-plugins*="mobilefriendly"] .container__months .month-item.touch-target-next { animation-name: lp-bounce-target-next; animation-duration: 0.5s; animation-timing-function: ease; }
+
+.litepicker[data-plugins*="mobilefriendly"] .container__months .month-item.touch-target-prev { animation-name: lp-bounce-target-prev; animation-duration: 0.5s; animation-timing-function: ease; }
+
+@keyframes lp-bounce-target-next { 
+  0% { transform: translateX(100px) scale(0.5); }
+  100% { transform: translateX(0px) scale(1); }
+}
+
+@keyframes lp-bounce-target-prev { 
+  0% { transform: translateX(-100px) scale(0.5); }
+  100% { transform: translateX(0px) scale(1); }
+}</style><style rel="stylesheet" type="text/css">@charset "utf-8";
+
+.d-flex { display: flex; }</style><style rel="stylesheet" type="text/css">@charset "utf-8";
+
+.search-results-page-body {
+  &.pageBody {
+  padding-bottom: 0px;
+  @media (max-width: 767px) {
+  & .pb-las { display: block; height: auto; }
+}
+  & .secondary-bg-color { padding-bottom: 2.5rem; }
+}
+}
+
+.advert-leaderboard { text-align: center; }</style><style rel="stylesheet" type="text/css">@charset "utf-8";
+
+.pb-changes-dialog.pb-save-dialog .modal-footer .btn.dropdown-toggle { display: none; }
+
+.pb-changes-dialog.pb-save-dialog .modal-footer .btn.btn-primary { border-radius: 4px; margin-right: 5px; }</style><style rel="stylesheet" type="text/css">@charset "utf-8";
+
+.pb-edit-view .owl-carousel .owl-stage-outer { height: auto !important; }
+
+.pb-edit-view .owl-carousel .owl-stage { transform: unset !important; width: unset !important; }
+
+.pb-edit-view .owl-carousel .owl-item { visibility: visible; width: 100% !important; height: unset !important; }
+
+.pb-edit-view .owl-carousel .slide-item > .pb-dropzone:not(.ui-sortable) { display: none; }
+
+.pb-edit-view .owl-carousel .owl-nav, .pb-edit-view .owl-carousel .owl-dots, .pb-edit-view .owl-carousel .owl-controls { display: none !important; }</style><style rel="stylesheet" type="text/css">@charset "utf-8";
+
+li.menu-item[data-menu-label="Accepted Articles"] { display: none; }</style><style rel="stylesheet" type="text/css">@charset "utf-8";
+
+li.menu-item[data-menu-label="Early View"] { display: none; }
+
+li.menu-item[data-menu-label="Recently Published"] { display: none; }</style><style rel="stylesheet" type="text/css">@charset "utf-8";
+
+.metrics-cta { inset: 9.09% 0% 0%; font-family: "Open Sans"; font-style: normal; font-weight: 600; font-size: 12px; line-height: 20px; display: flex; align-items: flex-end; text-transform: uppercase; color: rgb(0, 82, 116); }</style><style rel="stylesheet" type="text/css">@charset "utf-8";
+
+.sidebar-society-logo { display: none; }</style><style rel="stylesheet" type="text/css">@charset "utf-8";
+
+.footer-links { text-align: center; }
+
+.footer-links h3 { font-weight: 300; }
+
+.footer-links a { font-weight: 600; }
+
+@media (min-width: 992px) {
+  .footer-links { text-align: left; }
+}</style><style rel="stylesheet" type="text/css">@charset "utf-8";
+
+.mange-cookies-btn { background: none; color: inherit; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; padding: 0px; cursor: pointer; font-weight: 600; }
+
+.mange-cookies-btn:hover, .mange-cookies-btn:focus, .mange-cookies-btn:active { text-decoration: none; outline: 0px; background-color: transparent; }
+
+.mange-cookies-btn:focus { outline: 5px auto -webkit-focus-ring-color; }
+
+.osano-cm-widget { display: none; }</style><style rel="stylesheet" type="text/css">@charset "utf-8";
+
+.DST-copyright { max-width: 340px; float: right; }
+
+@media (max-width: 768px) {
+  .DST-copyright { max-width: none; float: none; margin-bottom: 20px; }
+}</style><style rel="stylesheet" type="text/css">@charset "utf-8";
+
+</style>
+            
+
+
+
+
+
+
+
+
+    
+        
+            
+        
+    
+        
+            
+        
+    
+        
+            
+        
+    
+        
+            
+        
+    
+        
+            
+        
+    
+        
+    
+        
+    
+        
+            
+                
+                
+
+
+
+
+
+<title>The Philosophical Quarterly - Wiley Online Library</title>
+
+
+
+
+                
+            
+        
+    
+
+
+
+
+    <script type="text/javascript" async="" src="https://beacon.riskified.com/?shop=https://onlinelibrary.wiley.com&amp;sid=8AF0882345DEEDDCA61C0FADCF2CA00F"></script><script type="text/javascript" async="" src="https://snap.licdn.com/li.lms-analytics/insight.min.js"></script><script async="" src="https://pub.doubleverify.com/dvtag/39215024/DV1871689/pub.js"></script><script async="" src="https://securepubads.g.doubleclick.net/tag/js/gpt.js"></script><script async="" src="https://rum-static.pingdom.net/prum.min.js"></script><script async="" src="https://nim.onlinelibrary.wiley.com/v2/data.js?site=wol&amp;page=n%2Fa&amp;cid=10.1111%2F%28ISSN%291467-9213&amp;q=&amp;aconnect-id=&amp;person-uuid=&amp;access=&amp;publisher_id=21618997260"></script><script src="https://hm.baidu.com/hm.js?953dddc9c7bea72022e3bd3ba7782e7b" async=""></script><script type="text/javascript" nonce="">
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('consent', 'default', {
+        'functionality_storage': 'granted',
+        'security_storage': 'granted',
+        'analytics_storage': 'denied',
+        'personalization_storage': 'denied',
+        'ad_storage': 'denied',
+        'ad_user_data': 'denied',
+        'ad_personalization': 'denied',
+        'wait_for_update': 500
+    });
+</script>
+
+    
+
+
+
+
+
+    <!-- OsanoScriptEnabled: true -->
+    
+        <link rel="preload" href="https://cmp.osano.com/AzZdRbSORDOOzF9W/67a788d8-9344-4c9b-a3c2-89b5073ee231/osano.js" as="script">
+        <script src="https://cmp.osano.com/AzZdRbSORDOOzF9W/67a788d8-9344-4c9b-a3c2-89b5073ee231/osano.js" nonce=""></script>
+        <script nonce="">
+            window.Osano.cm.addEventListener("osano-cm-script-blocked", function (item) {
+                console.log("Script blocked: " + item);
+            });
+            window.Osano.cm.addEventListener("osano-cm-cookie-blocked", function (item) {
+                console.log("Cookie blocked: " + item);
+            });
+            window.Osano.cm.addEventListener("osano-cm-iframe-blocked", function (item) {
+                console.log("iFrame blocked: " + item);
+            });
+        </script>
+    
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script type="text/javascript" nonce="">
+    var adConfig = {};
+</script>
+
+
+
+
+    <script nonce="">
+        function isBrowserChrome() {
+            return /Chrome/.test(navigator.userAgent) && /Google Inc/.test(navigator.vendor);
+        }
+    </script>
+
+
+
+
+
+
+
+
+    
+        
+            
+        
+    
+        
+            
+                
+                
+
+
+
+    
+        
+            
+                
+                    
+                        <script type="text/javascript" src="https://onlinelibrary.wiley.com/pb-assets/pericles-performance-1740278316150.js" nonce=""></script>
+                    
+                    
+                
+            
+        
+    
+
+                
+            
+        
+    
+        
+            
+        
+    
+        
+            
+        
+    
+        
+            
+        
+    
+        
+    
+        
+    
+        
+            
+        
+    
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+    
+
+    
+    
+
+    
+    
+    
+    
+        
+            
+            
+            
+                
+            
+        
+    
+
+<link rel="stylesheet" type="text/css" href="https://onlinelibrary.wiley.com/wro/8bb7d43d635dad19aee0493cd4ef6d6efd9be3ea~product.css">
+    <link rel="stylesheet" href="https://onlinelibrary.wiley.com/products/acropolis/pericles/releasedAssets/css/build-13f2bebc37ffffd231b4.css"><link rel="stylesheet" href="https://onlinelibrary.wiley.com/products/acropolis/pericles/releasedAssets/css/print-13f2bebc37ffffd231b4.css" media="print">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+        
+            
+                
+                
+                
+                    
+                    
+                    
+                
+            
+        
+    
+        
+            
+                
+                
+                
+                
+                
+            
+        
+    
+        
+            
+                
+                
+                
+                    
+                    <script type="text/javascript">var $DoubleClickSite = "wly.philosophy_000097";
+var $DoubleClickZone = "philos-q_phiq";
+var $WileyGooglePublisherID = 21618997260;
+var $GooglePublisherCategory = "/21618997260/wly.philosophy_000097/philos-q_phiq";</script>
+                    
+                
+            
+        
+    
+        
+            
+                
+                
+                
+                    
+                    
+                    
+                
+            
+        
+    
+        
+            
+                
+                
+                
+                    
+                    <meta name="robots" content="noarchive">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <meta property="og:title" content="The Philosophical Quarterly">
+
+
+    <meta property="og:type" content="Journal">
+
+
+    
+        <meta property="og:url" content="https://onlinelibrary.wiley.com/journal/14679213">
+    
+    
+
+
+
+    
+        <meta property="og:image" content="https://onlinelibrary.wiley.com/cover/14679213">
+    
+    
+
+
+    <meta property="og:site_name" content="Wiley Online Library">
+
+
+        
+
+        <meta property="og:description" content="Click on the title to browse this journal">
+
+
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="publication_doi" content="10.1111/(ISSN)1467-9213">
+<meta name="event_group_key" content="ee29f865-42f4-4971-bb5a-777d0feb1e07">
+    <meta name="service_name" content="showJournal">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<meta name="submission-systems-domains" content="/pb-assets/utm_params_config/submission-systems-domains-1667213560157.txt">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+    
+        <script src="https://assets.adobedtm.com/59640f9fa510/591d3f748997/launch-1ff1f800248b.min.js" async=""></script>
+    
+
+
+
+    
+
+    <meta name="citation_doi" content="10.1111/(ISSN)1467-9213">
+
+    <meta name="dc.identifier" content="10.1111/(ISSN)1467-9213">
+
+
+
+
+
+
+
+                    
+                
+            
+        
+    
+        
+    
+        
+    
+        
+            
+                
+                
+                
+                
+                
+            
+        
+    
+
+
+
+
+<!-- Google Search Console verification -->
+<meta name="google-site-verification" content="ffz4i4DxIJCdGpRXe0XN6KG6o4FYI-nnFW9I_dg8piM">
+<meta name="google-site-verification" content="hdWo7Ws1fVArpU876Aal2KaoZ7vokr9ZNLcISOBm9aI">
+<meta name="google-site-verification" content="f_2wKVmVSKiYSTFpns9vtqI0sVux_tz7Vwr8zOWwXME">
+
+<!-- from https://jira.prod.atypon.com/browse/LIT-663245 -->
+
+
+<script async="" src="https://onlinelibrary.wiley.com/pb-assets/catchpoint-1549680351760.js" nonce=""></script>
+<meta name="referrer" content="origin-when-cross-origin">
+<link rel="shortcut icon" href="https://onlinelibrary.wiley.com/favicon.ico">
+
+<script type="text/javascript" nonce="">
+    var utmParamsEnabled = true;
+</script>
+
+<script type="text/javascript" nonce="">
+    var _hmt = _hmt || [];
+    (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?953dddc9c7bea72022e3bd3ba7782e7b";
+		hm.async = true;
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+    })();
+</script>
+
+<!-- Ads scripts -->
+<script nonce="">
+    var googletag = googletag || {};
+    googletag.cmd = googletag.cmd || [];
+	var isProgrammaticAdsEnabled = window.adConfig?.["programmatic-enabled"] ?? false;
+	var isPubGradeEnabled = window.adConfig?.["pubgrade-enabled"] ?? false;
+	var isPrebidEnabled = window.adConfig?.["prebid-enabled"] ?? false;
+	
+	// PERICLES-19717
+    window.dvtag = window.dvtag || {};
+    dvtag.cmd = dvtag.cmd || [];
+	
+
+    function loadScriptDynamically(scriptUrl, callback, onError) {
+        var gads = document.createElement('script'),
+            node = document.getElementsByTagName('script') [0];
+        gads.async = true;
+        gads.src = scriptUrl;
+        if (callback) {
+            gads.onload = callback;
+        }
+        if (onError) {
+            gads.onerror = onError;
+        }
+        node.parentNode.insertBefore(gads, node);
+    }
+
+	// PERICLES-20612
+    const params = new URLSearchParams();
+	params.set('site', 'wol');
+	params.set('page', window.adobeDataLayer?.[0]?.page?.type || 'n/a');
+	params.set('cid', window.adobeDataLayer?.[0]?.page?.type == 'article' ? '10.1111/(ISSN)1467-9213' : '10.1111/(ISSN)1467-9213');
+	params.set('q', window.adobeDataLayer?.[0]?.search?.term || '');
+	params.set('aconnect-id', window.adobeDataLayer?.[0]?.user?.["aconnect-id"] ?? '' );
+	params.set('person-uuid', window.adobeDataLayer?.[0]?.user?.["person-uuid"] ?? '' );
+	params.set('access', window.adobeDataLayer?.[0]?.content?.item?.access ?? '');
+	params.set('publisher_id', '21618997260');
+	console.log("[nimble-params] " + params.toString());
+    loadScriptDynamically('https://nim.onlinelibrary.wiley.com/v2/data.js?'+ params.toString(), function() {
+		loadScriptDynamically('https://securepubads.g.doubleclick.net/tag/js/gpt.js', function () {
+			loadScriptDynamically('https://pub.doubleverify.com/dvtag/39215024/DV1871689/pub.js');
+		});
+	 });
+	
+		const PREBID_LIBRARY_URL = '/pb-assets/head-metadata/prebid/prebid-v1-1796670088270.js';
+		const PREBID_CONFIG_URL = '/pb-assets/head-metadata/prebid/wol-prebid-config-v1-1796670100330.js';
+		let prebidConfigLoaded = Promise.resolve();
+		if (isPrebidEnabled) {
+			window.pbjs = window.pbjs || {};
+			pbjs.que = pbjs.que || [];
+			loadScriptDynamically(PREBID_LIBRARY_URL);
+			prebidConfigLoaded = new Promise(resolve => loadScriptDynamically(PREBID_CONFIG_URL, resolve, resolve));
+		}
+
+	if (isPubGradeEnabled){
+		loadScriptDynamically('https://cdn.pbgrd.com/core-wiley.js');
+	};
+</script>
+
+<!-- DoubleVerify Unity Tag queue (PERICLES-19717) - START -->
+<script nonce="">
+    window.onDvtagReady = function (callback, timeout = 750) {
+        const opt = { callback, timeout, timestamp: new Date().getTime() }
+        dvtag.cmd.push(function () { dvtag.queueAdRequest(opt) })
+        setTimeout(function () {
+            const cb = opt.callback
+            opt.callback = null
+            if (cb) cb()
+        }, timeout)
+    }
+</script>
+<!-- DoubleVerify Unity Tag queue - END --> 
+
+<script nonce="">
+    googletag.cmd.push(function () {
+        var sizes = {
+            leaderboard: googletag.sizeMapping()
+                .addSize([320, 100], [[300, 50], [320, 50]])
+                .addSize([740, 100], [728, 90])
+                .addSize([982, 100], [[970, 90], [728, 90]])
+                .addSize([0, 0], 'fluid')
+                .build(),
+            mobileleaderboard: googletag.sizeMapping()
+                .addSize([300, 100], [300, 50])
+                .addSize([320, 100], [320, 50])
+                .build(),
+            mobilefooter: googletag.sizeMapping()
+                .addSize([0, 0], [300, 50])
+                .addSize([0, 0], [320, 50])
+                .build(),
+            rail: googletag.sizeMapping()
+                .addSize([0, 0], [[300, 250], [300, 600]])
+                .build(),
+            interstitial: googletag.sizeMapping()
+                .addSize([0, 0], [640, 480])
+                .build()
+        };
+
+        gptPage = window.digitalData && digitalData.page && digitalData.page.page ? digitalData.page.page : "blank";
+        gptSubPage = window.digitalData && digitalData.page && digitalData.page.subPage ? digitalData.page.subPage : "blank";
+
+        function gptClean(gptText) {
+            if (typeof (gptText) == "string") {
+                gptText = gptText.replace(/\%/g, '%25');
+                gptText = gptText.replace(/\&/g, '%26');
+                return gptText.replace(/\^|\*|#|\$|\"|\'|\=|\,|\!|\+|\~|\;|\(|\)|\<|\>|\[|\]|\?|\:|\@|\;|\||\{|\}|\\/g, '');
+            }
+            return "blank";
+        }
+
+        const identities = window.adobeDataLayer?.[0]?.user?.identities || [];
+        const segments = identities
+            .filter(identity => identity.type === 'AudienceSegmentsUser')
+            .map(identity => identity.name)
+            .filter(name => name);
+
+        googletag.pubads()
+            .setTargeting('property', 'value-of-property')    // Change and duplicate this line for as many additional keywords to send
+            .setTargeting('doi', gptClean('10.1111/(ISSN)1467-9213')) // Publication DOI
+            .setTargeting('journalDoi', gptClean('10.1111/(ISSN)1467-9213')) // journal DOI
+            .setTargeting('journalCode', gptClean('14679213')) // journal code
+            .setTargeting('pbPage', gptClean(gptPage))
+            .setTargeting('pbSubPage', gptClean(gptSubPage))
+            .setTargeting('AudienceSegmentsUser', segments.map(gptClean))
+            .setTargeting('urlpath', gptClean(document.location.pathname))
+            .setTargeting('env', gptClean(window.adobeDataLayer?.[0]?.site?.environment || 'n/a'))
+            .setTargeting('search-term', gptClean(window.adobeDataLayer?.[0]?.search?.term || ''))
+            .setTargeting('hub', gptClean(window.adobeDataLayer?.[0]?.site?.hub || ''))
+            .setTargeting('page-type', gptClean(window.adobeDataLayer?.[0]?.page?.type || ''))
+            .setTargeting('primary-section', gptClean(window.adobeDataLayer?.[0]?.page?.['primary-section'] || ''));
+
+
+        googletag.defineSlot($GooglePublisherCategory, 'fluid', 'advert-leaderboard')
+            .defineSizeMapping(sizes.leaderboard)
+            .addService(googletag.pubads())
+            .setCollapseEmptyDiv(true);
+
+        // LIT-682791: keep MPU rails off mobile (LIT-621710), except on search
+        const isSearchPage = (window.adobeDataLayer?.[0]?.page?.['primary-section'] || '').toLowerCase() === 'search';
+        if (window.innerWidth >= 992 || isSearchPage) {
+            googletag.defineSlot($GooglePublisherCategory, 'fluid', 'advert-rail-1')
+                .defineSizeMapping(sizes.rail)
+                .setTargeting('Position', 'advert-rail-1')
+                .addService(googletag.pubads())
+                .setCollapseEmptyDiv(true);
+
+            googletag.defineSlot($GooglePublisherCategory, 'fluid', 'advert-rail-2')
+                .defineSizeMapping(sizes.rail)
+                .setTargeting('Position', 'advert-rail-2')
+                .addService(googletag.pubads())
+                .setCollapseEmptyDiv(true);
+        }
+
+        onDvtagReady();	// DoubleVerify (PERICLES-19717)
+
+        if(isProgrammaticAdsEnabled || isPubGradeEnabled || isPrebidEnabled) {
+            // PERICLES-17135 & PERICLES-20259
+            googletag.pubads().disableInitialLoad();
+        }
+
+        // LIT-672586 - Enhance first MPU ad slot
+        const adSlotId = 'advert-rail-1';
+        const adLabelHeight = 28; // reserved height for the "Advertisement" label
+
+        const resizeAdContainer = (container, height) => {
+            if (!container) return;
+            container.style.height = `${height + adLabelHeight}px`;
+            const iframe = container.querySelector('iframe');
+            if (iframe) iframe.style.height = `${height}px`;
+        };
+
+        googletag.pubads().addEventListener('slotRenderEnded', (event) => {
+            if (event.slot.getSlotElementId() === adSlotId) {
+                const container = document.getElementById(adSlotId);
+                if (!container) return;
+
+                // Give the creative's own 'expandable' announcement a brief window to
+                // arrive first, so an expandable creative's true collapsed default (250)
+                // is what actually paints - instead of GAM's registered size (600) for
+                // one frame before the message correction snaps it back down.
+                setTimeout(() => {
+                    if (container.dataset.expandableBound) return;
+                    const [, height] = event.size || [300, 250];
+                    resizeAdContainer(container, height);
+                }, 100);
+            }
+        });
+
+        window.addEventListener('message', (event) => {
+            const { type, source, collapsedHeight, expandedHeight } = event.data || {};
+            if (type !== 'expandable' || !source) return;
+
+            const container = document.getElementById(source);
+            if (!container || container.dataset.expandableBound) return;
+
+            container.dataset.expandableBound = 'true';
+
+            resizeAdContainer(container, collapsedHeight || 250);
+            container.addEventListener('mouseenter', () => resizeAdContainer(container, expandedHeight || 600));
+            container.addEventListener('mouseleave', () => resizeAdContainer(container, collapsedHeight || 250));
+        });
+
+
+        // Enable lazy loading: PERICLES-20799 LIT-672701
+        googletag.setConfig({
+            lazyLoad: {
+                fetchMarginPercent: 100,
+                renderMarginPercent: 10,
+                mobileScaling: 2.0
+            }
+        });
+
+        googletag.enableServices();
+    });
+
+	if (isPrebidEnabled) {
+		// Prebid runs next to apstag and PubGrade, one refresh once every enabled source is done
+		const PREBID_TIMEOUT = 1500;
+		const APSTAG_TIMEOUT = 2000;
+		const PUBGRADE_WAIT = 2000;
+
+		// sources we must wait for before the single refresh: Prebid always, apstag and PubGrade only if enabled
+		const waiting = new Set(['prebid']);
+		if (isProgrammaticAdsEnabled) waiting.add('apstag');
+		if (isPubGradeEnabled) waiting.add('pubgrade');
+
+		let refreshed = false;
+		const refreshSlots = () => {
+			if (refreshed) return;
+			refreshed = true;
+			googletag.cmd.push(function () {
+				onDvtagReady(function () {
+					setTimeout(() => {
+						googletag.pubads().refresh();
+					}, 300);
+				});
+			});
+		};
+
+		const sourceDone = (source) => {
+			if (!waiting.delete(source) || waiting.size > 0) return;
+			refreshSlots();
+		};
+
+		// safety net: if a script is blocked or fails, its callback never fires, so mark it done after its timeout + 500 ms and let the ads load
+		setTimeout(() => sourceDone('prebid'), PREBID_TIMEOUT + 500);
+		setTimeout(() => sourceDone('apstag'), APSTAG_TIMEOUT + 500);
+
+		const startPrebidAuction = () => {
+			googletag.cmd.push(function () {
+				const slotIds = googletag.pubads().getSlots().map(slot => slot.getSlotElementId());
+				const adUnits = (window.wolPrebid?.adUnits || []).filter(unit => slotIds.includes(unit.code));
+				const adUnitCodes = [...new Set(adUnits.map(unit => unit.code))];
+
+				if (adUnitCodes.length === 0) {
+					sourceDone('prebid');
+					return;
+				}
+
+				pbjs.que.push(function () {
+					pbjs.setConfig({ enableTIDs: true });
+					pbjs.addAdUnits(adUnits);
+					pbjs.requestBids({
+						adUnitCodes: adUnitCodes,
+						timeout: PREBID_TIMEOUT,
+						bidsBackHandler: function () {
+							if (!refreshed) pbjs.setTargetingForGPTAsync(adUnitCodes);
+							sourceDone('prebid');
+						}
+					});
+				});
+			});
+		};
+		prebidConfigLoaded.then(startPrebidAuction);
+
+		googletag.cmd.push(function () {
+			if (isProgrammaticAdsEnabled) {
+				apstag.fetchBids({timeout: APSTAG_TIMEOUT}, function (bids) {
+					apstag.setDisplayBids();
+					sourceDone('apstag');
+				});
+			}
+		});
+
+		if (isPubGradeEnabled) {
+			document.addEventListener('pbgrdFinished', () => sourceDone('pubgrade'));
+			document.addEventListener('DOMContentLoaded', function () {
+				setTimeout(() => sourceDone('pubgrade'), PUBGRADE_WAIT);
+			});
+		}
+	}
+	else if (isPubGradeEnabled) {
+		var PUBGRADE_TIMEOUT = 2000;  
+		var pgAds = pgAds || {};  
+		pgAds.loadAds = function() {  
+			if (pgAds.loaded) return;  
+			pgAds.loaded = true;  
+			googletag.cmd.push(function() {  
+				if (isProgrammaticAdsEnabled) {
+				   apstag.fetchBids({timeout: 2000}, function (bids) {
+						apstag.setDisplayBids();
+						onDvtagReady(function () {
+							setTimeout(() => {
+								googletag.pubads().refresh();
+							}, 300);
+						});
+					});
+				} else {
+					onDvtagReady(function () {
+						setTimeout(() => {
+							googletag.pubads().refresh();
+						}, 300);
+					});
+				};
+			});  
+		}  
+		// load ads after PubGrade campaigns are initialized  
+		document.addEventListener('pbgrdFinished', pgAds.loadAds);  
+		// fallback if PubGrade library does not load  
+		document.addEventListener('DOMContentLoaded', function () {  
+			setTimeout(pgAds.loadAds, PUBGRADE_TIMEOUT);  
+		});  
+	}
+    else if (isProgrammaticAdsEnabled) {
+        googletag.cmd.push(function () {
+            apstag.fetchBids({timeout: 2000}, function (bids) {
+                apstag.setDisplayBids();
+                onDvtagReady(function () {
+					setTimeout(() => {
+						googletag.pubads().refresh();
+					}, 300);
+                })
+            });
+        });
+    }
+</script>
+
+<!--PERICLES-19058-->
+<script src="https://servedbydoceree.doceree.com/resources/p/doc_ad/84/281/dc.js" data-siteid="281" data-platid="1" data-pubid="84" nonce=""></script>
+<script nonce="">
+    /* User Details */
+    var $userConsent = (Osano?.cm?.getConsent()?.MARKETING === 'ACCEPT') ? "1" : "0";
+    try{
+        docereeAds.add("userDetails", {
+            "userconsent": $userConsent
+        })
+    }
+    catch(err){
+        console.log(err)
+    }
+</script>
+
+
+<script nonce="">
+    // LIT-681770: temp solution to address "Filter doesn't appear in mobile view"
+    document.addEventListener('DOMContentLoaded', () => {
+        const element = document.getElementById('filter-cloned');
+
+        if (element) {
+            element.classList.remove('hidden-sm', 'hidden-xs', 'hidden-md');
+            observer.disconnect();
+        }
+    });
+</script>
+
+
+
+<link rel="stylesheet" type="text/css" href="https://onlinelibrary.wiley.com/pb-assets/hub-assets/wol-common/wol-common-1783516892513.css">
+
+<link rel="stylesheet" type="text/css" href="https://onlinelibrary.wiley.com/pb-assets/hub-assets/pericles/hub-1783930640773.css">
+
+
+<link rel="stylesheet" type="text/css" href="https://onlinelibrary.wiley.com/pb-assets/css/iucr-1510734465460.css">
+<link rel="stylesheet" type="text/css" href="https://onlinelibrary.wiley.com/pb-assets/css/readcube-1510565373110.css">
+<link rel="stylesheet" type="text/css" href="https://onlinelibrary.wiley.com/pb-assets/css/dr-overrides-1753295165047.css">
+<!-- link rel="stylesheet" type="text/css" href="/pb-assets/css/temporary-1733168052867.css" -->
+
+
+
+<!-- For the temporary solution in LIT-648162 -->
+
+<link rel="canonical" href="https://onlinelibrary.wiley.com/journal/14679213">
+        <link rel="alternate" type="application/rss+xml" title="Journal RSS" href="https://onlinelibrary.wiley.com/action/showFeed?type=etoc&amp;feed=rss&amp;jc=14679213">
+
+
+
+
+
+<!-- loading Javascript for using the persistence Service -->
+    <script src="https://onlinelibrary.wiley.com/wro/8bb7d43d635dad19aee0493cd4ef6d6efd9be3ea~thiss-ds.js" nonce=""></script>
+
+    <script type="text/javascript" nonce="">
+
+        function getParameter(parameterName) {
+            let result = null,
+                tmp = [];
+            location.search
+                .substr(1)
+                .split("&")
+                .forEach(function (item) {
+                    tmp = item.split("=");
+                    if (tmp[0] === parameterName) result = tmp[1];
+                });
+            return result;
+        }
+
+        var SeamlessAccessService = {
+            spUrl: "/action/ssostart",
+            returnURL: window.location.href,
+            my_context: 'seamlessaccess.org',
+            queryParamsDelimiter: encodeURIComponent('?'),
+            _persistenceService: null,
+            _getPersistenceService: function () {
+                if (!this._persistenceService) {
+                    this._persistenceService = new thiss.PersistenceService('https://service.seamlessaccess.org/ps/');
+                }
+                return this._persistenceService;
+            },
+
+            getWAYFLessUrl: function (entityId) {
+                let redirectURL = getParameter('redirectUri');
+                if(redirectURL == null){
+                    redirectURL = encodeURIComponent(this.returnURL);
+                }
+                if(redirectURL.indexOf('saml_referrer') < 0){
+                    redirectURL += encodeURIComponent(((redirectURL.indexOf(this.queryParamsDelimiter) !== -1) ? '&' : '?') + 'saml_referrer');
+                }
+                return this.spUrl + "?idp=" + encodeURIComponent(entityId)
+                    + "&redirectUri=" + redirectURL;
+            },
+            retrieveEntity: function () {
+                var self = this;
+                var ps = this._getPersistenceService();
+
+                return new Promise(function (resolve, reject) {
+                    ps.entities(self.my_context)
+                        .then(function (res) {
+                            // get the results
+                            var results = res.data;
+                            return resolve(results);
+                        }, function (err) {
+                            // failed
+                            reject('retrieve entity error: ' + err);
+                        });
+                });
+            },
+            updateEntity: function (entitydata) {
+                var self = this;
+                var ps = this._getPersistenceService();
+
+                var jsonObj = {};
+                try {
+                    //try to parse it, if it is a json string
+                    jsonObj = JSON.parse(entitydata.val());
+                } catch (e) {
+                    jsonObj = entitydata;
+                }
+                return new Promise(function (resolve, reject) {
+                    ps.update(self.my_context, jsonObj)
+                        .then(function (res) {
+                            // Process the results
+                            var ssoInstitutions = res.data;
+                            return resolve(ssoInstitutions);
+                        }, function (err) {
+                            // failed
+                            console.log('failed to update the local storage duo to: ' + err);
+                            reject(err);
+                        });
+                })
+            },
+            removeEntity: function (entityId) {
+                var self = this;
+                var persistService = this._getPersistenceService();
+
+                return new Promise(function (resolve) {
+                    persistService.remove(self.my_context, entityId)
+                        .then(function (res) {
+                            return resolve(res);
+                        }, function (err) {
+                            // failed
+                            console.log('failed to remove from local storage duo to: ' + err);
+                        });
+                })
+            },
+            getAccessibleEntityStatus: function (doi, entityId, entityTitle) {
+                return new Promise(function (resolve) {
+                    $.ajax({
+                        type: 'POST',
+                        url: '/action/seamlessAccess',
+                        accept: {
+                            text: "application/json"
+                        },
+                        data: {doi: doi, entityid: entityId, entityTitle: entityTitle, eventGroupKey: 'ee29f865-42f4-4971-bb5a-777d0feb1e07'}
+
+                    }).done(function (status) {
+                        return resolve(status);
+                    });
+                });
+            },
+            getEntitiesWithAllInfo: function (doi) {
+                let self = this,
+                    arrayOfPromises = [];
+                return new Promise(function (resolve, reject) {
+                    self.retrieveEntity().then(function (res) {
+                        let allSsoInstitutions = res;
+                        for (let i in allSsoInstitutions) {
+                            let ssoInstitution = allSsoInstitutions[i];
+                            arrayOfPromises.push(new Promise(function (resolve) {
+                                self.getAccessibleEntityStatus(doi, ssoInstitution.entity.entityID, ssoInstitution.entity.title)
+                                    .then(function (entityStatus) {
+                                        resolve({
+                                            entityID: ssoInstitution.entity.entityID,
+                                            entityTitle: ssoInstitution.entity.title,
+                                            entityStatusObj: entityStatus,
+                                            entitySsoUrl: self.getWAYFLessUrl(ssoInstitution.entity.entityID)
+                                        });
+                                    }, function (err) {
+                                        console.log('failed to get the entity status: ' + err);
+                                    });
+                            }));
+                        }
+                        Promise.all(arrayOfPromises)
+                            .then(function (finalResponse) {
+                                resolve(finalResponse);
+                            });
+
+                    }).catch(function (err) {
+                        reject(err);
+                    })
+                });
+            }
+        };
+
+        window.addEventListener('load', function () {
+            document.querySelectorAll(".sso-institution").forEach(function (institution) {
+                var entityId = institution.getAttribute('data-entityid');
+                var entityName = institution.getAttribute('data-name');
+                var entitydata = {
+                    entityID: entityId,
+                    title: entityName
+                };
+                institution.addEventListener("click", function (e) {
+                    e.preventDefault();
+                    var self = this;
+                    SeamlessAccessService.updateEntity(entitydata).then(function (res) {
+                        console.log(res);
+                        window.location.href = self.href;
+                    }).catch(function (err){
+                        window.location.href = self.href;
+                    });
+                });
+            });
+        });
+
+    </script>
+    <script nonce="">
+            (function() {
+
+                if (isBrowserChrome()) {
+                    const originTrialToken = 'AkNzJOW9KcqV6Qlbg96xP2jqRsvzla/CKZY+FSKbiPtVTSST6mhuoiD7RFVzdtCrn2wI4LU0tmr8jf521BokXgkAAACJeyJvcmlnaW4iOiJodHRwczovL29ubGluZWxpYnJhcnkud2lsZXkuY29tOjQ0MyIsImZlYXR1cmUiOiJEaXNhYmxlVGhpcmRQYXJ0eVN0b3JhZ2VQYXJ0aXRpb25pbmczIiwiZXhwaXJ5IjoxNzU3OTgwODAwLCJpc1N1YmRvbWFpbiI6dHJ1ZX0=';
+                    const originTrialMetaTag = document.createElement('meta');
+                    originTrialMetaTag.httpEquiv = 'origin-trial';
+                    originTrialMetaTag.content = originTrialToken;
+                    document.head.append(originTrialMetaTag);
+                }
+            })();
+        </script><meta http-equiv="origin-trial" content="AkNzJOW9KcqV6Qlbg96xP2jqRsvzla/CKZY+FSKbiPtVTSST6mhuoiD7RFVzdtCrn2wI4LU0tmr8jf521BokXgkAAACJeyJvcmlnaW4iOiJodHRwczovL29ubGluZWxpYnJhcnkud2lsZXkuY29tOjQ0MyIsImZlYXR1cmUiOiJEaXNhYmxlVGhpcmRQYXJ0eVN0b3JhZ2VQYXJ0aXRpb25pbmczIiwiZXhwaXJ5IjoxNzU3OTgwODAwLCJpc1N1YmRvbWFpbiI6dHJ1ZX0=">
+    <script type="text/javascript" nonce="">
+        (function() {
+            function riskifiedBeaconLoad() {
+                var store_domain = 'https://onlinelibrary.wiley.com';
+                var session_id = '8AF0882345DEEDDCA61C0FADCF2CA00F';
+                var url = ('https:' == document.location.protocol ? 'https://' : 'http://')
+                    + "beacon.riskified.com?shop=" + store_domain + "&sid=" + session_id;
+                var s = document.createElement('script');
+                s.type = 'text/javascript';
+                s.async = true;
+                s.src = url;
+                var x = document.getElementsByTagName('script')[0];
+                x.parentNode.insertBefore(s, x);
+            }
+            if (window.attachEvent)
+                window.attachEvent('onload', riskifiedBeaconLoad)
+            else
+                window.addEventListener('load', riskifiedBeaconLoad, false);
+        })();
+    </script>
+<meta name="mathjax-enabled" content="true">
+    <meta name="mathjax-version" content="4.1.1">
+    <meta name="mathjax-lazy-load" content="true">
+
+<meta name="pbContext" content=";page:string:Journal Home;requestedJournal:journal:14679213;ctype:string:Journal Content;website:website:pericles;journal:journal:14679213;wgroup:string:Publication Websites;pageGroup:string:Publication Pages">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+        <script charset="utf-8" src="https://onlinelibrary.wiley.com/products/acropolis/pericles/releasedAssets/js/vendors~dynamic-imports-a221aac8da1b90facc0b.js"></script><script src="https://onlinelibrary.wiley.com/cdn-cgi/challenge-platform/scripts/precursor/main.js?ray=a6ac3758086f4163"></script><script charset="utf-8" src="https://onlinelibrary.wiley.com/products/acropolis/pericles/releasedAssets/js/utm-a04b1db317874d99ac02.js"></script><script charset="utf-8" src="https://onlinelibrary.wiley.com/products/acropolis/pericles/releasedAssets/js/adobeDigitalData-968a7703ffd95fc9af9d.js"></script><script src="https://connect.facebook.net/en_US/fbevents.js" async=""></script><script charset="utf-8" src="https://onlinelibrary.wiley.com/products/acropolis/pericles/releasedAssets/js/bulkDownload-ecba2642a7d6295c6541.js"></script><script src="https://assets.adobedtm.com/59640f9fa510/591d3f748997/ae00c66ae45a/RC5ac0580ff0354571b2c5e15e0c016c8f-source.min.js" async=""></script><script charset="utf-8" src="https://onlinelibrary.wiley.com/products/acropolis/pericles/releasedAssets/js/headerAlt-44dfcae13e55454f9fbf.js"></script><script src="https://assets.adobedtm.com/59640f9fa510/591d3f748997/ae00c66ae45a/RC497d4ed7401d43e0a56cbf28b7e2e289-source.min.js" async=""></script><script src="https://assets.adobedtm.com/59640f9fa510/591d3f748997/ae00c66ae45a/RC370d2f73bced496faf6bcde1a97ecc39-source.min.js" async=""></script><script src="https://bat.bing.com/bat.js" async=""></script><script src="https://assets.adobedtm.com/59640f9fa510/591d3f748997/ae00c66ae45a/RCb7e6dce9b3574c338a22cd2406d0fe27-source.min.js" async=""></script><script src="https://assets.adobedtm.com/59640f9fa510/591d3f748997/ae00c66ae45a/RCa7699bdb83d6406da20828ea63a91ca8-source.min.js" async=""></script><script src="https://assets.adobedtm.com/59640f9fa510/591d3f748997/ae00c66ae45a/RC38e1c840b4ba44ad84defa64f6104a02-source.min.js" async=""></script><script charset="utf-8" src="https://onlinelibrary.wiley.com/products/acropolis/pericles/releasedAssets/js/requestidlecallback-polyfill-c12b27a1e3cf61eb8496.js"></script><script src="https://assets.adobedtm.com/59640f9fa510/591d3f748997/ae00c66ae45a/RCda299e6941344e7290a6e69ca6bdb28e-source.min.js" async=""></script><script src="https://assets.adobedtm.com/59640f9fa510/591d3f748997/ae00c66ae45a/RCb602669b048c41aea853a60eb9e95abe-source.min.js" async=""></script><script src="https://assets.adobedtm.com/59640f9fa510/591d3f748997/ae00c66ae45a/RC30ebeefa701c4f83b3dca8285abb624c-source.min.js" async=""></script><script src="https://assets.adobedtm.com/59640f9fa510/591d3f748997/ae00c66ae45a/RCc59a972d253e4ce783cf4a5bd23ade06-source.min.js" async=""></script><script src="https://assets.adobedtm.com/59640f9fa510/591d3f748997/ae00c66ae45a/RC871f4a80751e4e96994f0ac03f38a223-source.min.js" async=""></script><script src="https://assets.adobedtm.com/59640f9fa510/591d3f748997/ae00c66ae45a/RCcbd123da511b46f199194b01bcdba50f-source.min.js" async=""></script><script src="https://assets.adobedtm.com/59640f9fa510/591d3f748997/ae00c66ae45a/RC600ba6b9f6f24fe593244b653f9d6b3c-source.min.js" async=""></script><script charset="utf-8" src="https://onlinelibrary.wiley.com/products/acropolis/pericles/releasedAssets/js/vendors~lazy-imports-45a2555f92017a214791.js"></script><script charset="utf-8" src="https://onlinelibrary.wiley.com/products/acropolis/pericles/releasedAssets/js/lazy-imports-fdafbae533cd8f29b2a2.js"></script></head>
+    
+
+    
+
+
+
+    
+        
+        
+        
+            <body class="pb-ui website-pericles">
+            
+
+
+
+
+
+
+    
+    
+        
+
+
+
+
+<nav class="skip-links">
+    <ul class="rlist">
+        <li><button data-id="#main-content" tabindex="1">Skip to Main Content</button></li>
+            </ul>
+</nav>
+
+
+
+
+
+
+
+
+        <div id="pb-page-content" data-ng-non-bindable="">
+                
+            <div data-pb-dropzone="main" data-pb-dropzone-name="Main">
+                
+                    
+                        
+
+
+
+
+
+
+
+
+
+    
+    
+        <div data-widget-def="pageHeader" data-widget-id="62175478-b98a-43d5-90f2-1f2045ac1a7e" class="pageHeader">
+        
+
+
+
+        
+        
+
+
+
+<header class="page-header">
+    
+
+
+
+
+
+
+
+
+
+
+
+<div data-pb-dropzone="main" class="">
+    
+        
+            
+
+
+
+        
+        
+
+        
+            
+
+
+
+
+
+
+
+
+
+    
+    
+        <div data-widget-def="ux3-layout-widget" data-widget-id="bb5b5e2c-d3d6-4015-b586-eeade38f59d4" class="admin-message">
+        
+
+
+
+        
+        <div class="container"><div class="row"><div>
+
+
+
+        
+        
+
+
+
+    
+
+    
+
+    
+        
+    
+
+
+</div></div></div>
+
+        </div>
+    
+
+
+        
+            
+
+
+
+        
+        <div class="container"><div class="row"><div class="contents col-md-12">
+
+
+
+        
+        <div class="pull-left">
+
+
+
+
+
+
+
+
+
+    
+    
+        <div data-widget-def="ux3-general-image" data-widget-id="ff262197-0fb8-4973-aaa2-2fceba4b5a61" class="logo-container hidden-xs hidden-sm hidden-md">
+        
+
+
+
+        
+        <a href="https://onlinelibrary.wiley.com/" title="" tabindex="2"><img id="mainLogo" alt="Wiley Online Library" src="https://onlinelibrary.wiley.com/pb-assets/hub-assets/pericles/logo-header-1690978619437.png"></a>
+
+        </div>
+    
+
+
+
+
+
+
+
+
+
+
+
+    
+    
+        <div data-widget-def="ux3-general-image" data-widget-id="6b601b23-7301-47c8-8889-242d041241c4" class="logo-container-mobile hidden-lg hidden-md hidden-sm">
+        
+
+
+
+        
+        <a href="https://onlinelibrary.wiley.com/" title="" tabindex="2"><img id="mobileLogo" alt="Wiley Online Library" src="https://onlinelibrary.wiley.com/pb-assets/hub-assets/pericles/mobilehublogo-1690978876347.png"></a>
+
+        </div>
+    
+
+</div><div class="pull-right">
+
+
+
+
+
+
+
+
+
+    
+    
+        <div data-widget-def="UX3QuickSearchWidget" data-widget-id="48175bb0-0f70-46e6-bb89-7e2781fdb8e4" class="header-quicksearch">
+        
+
+
+
+        
+        <div class="quick-search-wrapper"><button title="search" aria-label="Search" class="quick-search__item"><i aria-hidden="true" class="icon-search"></i><span class="quick-search__item__arrow"></span></button><div data-linkto-page="true" class="quick-search quickSearchFormContainer" style="width: auto;"><div class="main-search-field-wrapper" style="overflow: hidden;"><div class="tab clearfix"><input type="search" placeholder="Search" value="" tabindex="13" aria-label="Search" class="fakeQSInput quickSearchFilter"><label for="search-within" class="sr-only">Search within</label><select name="search-within" id="search-within" tabindex="10" class="search-within"><option value="#pane-67065c09-4a88-49cd-934c-ac707951d35c0" data-url="thisCategory" data-value="14679213">This Journal</option><option value="#pane-67065c09-4a88-49cd-934c-ac707951d35c1" data-url="https://onlinelibrary.wiley.com">Anywhere</option></select><ul class="rlist tab__content"><li id="pane-67065c09-4a88-49cd-934c-ac707951d35c0" class="tab__pane quick-search-pane__anywhere active"><form action="https://onlinelibrary.wiley.com/action/doSearch" name="thisJournalQuickSearch" method="get" title="Quick Search" role="search"><div class="input-group option-0"><label for="searchField0" class="hiddenLabel">Search term</label><input type="search" aria-label="search text" role="combobox" aria-autocomplete="list" aria-controls="ui-id-1" aria-expanded="false" name="AllField" id="searchField0" placeholder="Search" data-auto-complete-max-words="7" data-auto-complete-max-chars="32" data-contributors-conf="3" data-topics-conf="3" data-publication-titles-conf="3" data-history-items-conf="3" value="" tabindex="9" class="autocomplete actualQSInput quickSearchFilter ui-autocomplete-input" autocomplete="off"><span role="status" aria-live="polite" class="ui-helper-hidden-accessible"></span><div class="search-options-wrapper quickSearchFilter" style="display: none;"><a href="https://onlinelibrary.wiley.com/search/advanced?publication=14679213" title="" tabindex="12" class="advanced">  Advanced Search</a><a href="https://onlinelibrary.wiley.com/search/advanced?publication=14679213#citation" title="" tabindex="12" class="citation">  Citation Search</a></div></div><button type="submit" title="Search" tabindex="11" aria-label="Submit Search" class="btn quick-search__button icon-search"></button></form></li><li id="pane-67065c09-4a88-49cd-934c-ac707951d35c1" class="tab__pane quick-search-pane__anywhere"><form action="https://onlinelibrary.wiley.com/action/doSearch" name="defaultQuickSearch" method="get" title="Quick Search" role="search"><div class="input-group option-1"><label for="searchField1" class="hiddenLabel">Search term</label><input type="search" aria-label="search text" role="combobox" aria-autocomplete="list" aria-controls="ui-id-1" aria-expanded="false" name="AllField" id="searchField1" placeholder="Search" data-auto-complete-max-words="7" data-auto-complete-max-chars="32" data-contributors-conf="3" data-topics-conf="3" data-publication-titles-conf="3" data-history-items-conf="3" value="" tabindex="9" class="autocomplete actualQSInput quickSearchFilter ui-autocomplete-input" autocomplete="off"><span role="status" aria-live="polite" class="ui-helper-hidden-accessible"></span><div class="search-options-wrapper quickSearchFilter" style="display: none;"><a href="https://onlinelibrary.wiley.com/search/advanced" title="" tabindex="12" class="advanced">  Advanced Search</a><a href="https://onlinelibrary.wiley.com/search/advanced#citation" title="" tabindex="12" class="citation">  Citation Search</a></div></div><button type="submit" title="Search" tabindex="11" aria-label="Submit Search" class="btn quick-search__button icon-search"></button></form></li></ul></div></div></div></div>
+
+        </div>
+    
+
+
+
+
+
+
+
+
+
+
+
+    
+    
+        <div data-widget-def="ux3-layout-widget" data-widget-id="5ef13ed1-f4ac-4b62-a426-07ec9576a586" class="cart-indicator__wrapper">
+        
+
+
+
+        
+        <div class="pull-left">
+
+
+
+
+
+
+
+
+
+    
+    
+        <div data-widget-def="eCommerceCartIndicatorWidget" data-widget-id="4a9f7c04-a273-4a25-91fb-8e7bd9970288" class="cart-indicator__wrapper">
+        
+
+
+
+        
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="eCommerceCartIndicatorWidget">
+    
+        
+        
+            
+        
+    
+</div>
+
+        </div>
+    
+
+</div><div class="pull-right">
+
+
+
+
+
+
+
+
+
+    
+    
+        <div data-widget-def="literatumNavigationLoginBar" data-widget-id="d384ca92-7137-45d6-b3c2-78c9c0a98c2b" class="login-bar-container">
+        
+
+
+
+        
+        
+
+
+
+
+    
+
+
+
+
+
+
+
+
+    
+        
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <div class="loginBar login-open">
+        <button id="indivLogin" class="indivLogin" aria-expanded="false" uri="/" aria-label="Log in or Register">
+            <span class="icon-profile_empty"></span>
+            <span class="sign-in-label">Login / Register</span>
+        </button>
+    </div>
+    <div class="navigation-login-dropdown-container hidden">
+        <div class="navigation-login-dropdown">
+            <ul>
+                <li>
+                    <i aria-hidden="true" class="icon-person"></i>
+                    <a href="https://onlinelibrary.wiley.com/action/showLogin?acdl-redirect=true&amp;uri=%2Fjournal%2F14679213" data-acdl-login--region="header" acdl-redirect="true" data-acdl-event="login-initiate" uri="/journal/14679213" data-acdl-login--step="login initiate">
+                        Individual login
+                    </a>
+                </li>
+                
+                    <li><i aria-hidden="true" class="icon-account_balance"></i>
+                        <a href="https://onlinelibrary.wiley.com/action/ssostart?redirectUri=%2Fjournal%2F14679213">
+                            
+                            Institutional login
+                        </a>
+                    </li>
+                
+                
+                
+                <li>
+                    <a href="https://onlinelibrary.wiley.com/action/registration?redirectUri=%2Fjournal%2F14679213&amp;acdl-redirect=true" class="btn" redirecturi="/journal/14679213" acdl-redirect="true" data-acdl-registration--step="registration initiated" data-acdl-event="registration-initiated" data-acdl-registration--cta-region="header">
+                        REGISTER
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+
+    
+    
+
+
+
+        </div>
+    
+
+</div>
+
+        </div>
+    
+
+</div>
+</div></div></div>
+
+        
+    
+</div>
+
+</header>
+
+        </div>
+    
+
+
+                    
+                        
+
+
+
+
+
+
+
+
+
+    
+    
+        <div data-widget-def="pageBody" data-widget-id="72100436-7a82-49fc-933b-c6c9d8c42914" class="pageBody body-text">
+        
+
+
+
+        
+        
+
+
+<main id="main-content" tabindex="-1">
+    <!--begin pagefulltext-->
+    <div class="page-body pagefulltext">
+        
+
+
+
+
+
+
+
+
+
+
+
+<div data-pb-dropzone="main" class="">
+    
+        
+            
+
+
+
+        
+        <div>
+
+
+
+
+
+
+
+
+
+    
+    
+        <div data-widget-def="literatumAd" data-widget-id="0220a30b-90c0-4b51-8637-141edf12f86a" class="secondary-bg-color banner-wrapper">
+        
+
+
+
+        
+        
+
+
+
+    
+        <div class="pb-las">
+            <aside role="complementary">
+   <div id="advert-leaderboard" class="advert advert-leaderboard advert--no-spinner">
+      <script nonce="">
+         console.time('gpt ready');
+         googletag.cmd.push( function () {
+            console.timeEnd('gpt ready');
+            console.time('DV ready');
+            onDvtagReady(function () {
+               console.timeEnd('DV ready');
+               console.time('advert-leaderboard ready');
+               googletag.display( 'advert-leaderboard' );
+               console.timeEnd('advert-leaderboard ready');
+            });
+         });
+      </script>
+
+      <!-- No JavaScript support is a call to an image -->
+      <noscript>
+         <a href="/action/clickThrough?id=1013&url=https%3A%2F%2Fpubads.g.doubleclick.net%2Fgampad%2Fjump%3Fiu%3D%24googlePublisherCategory%26amp%3Bsz%3D728x90%26amp%3Btile%3D1%26amp%3Bc%3D%24random&loc=%2Fjournal%2F14679213&pubId=41613009&placeholderId=1015&productId=101018" target="_blank">
+            <img src="https://pubads.g.doubleclick.net/gampad/ad?iu=$googlePublisherCategory&amp;sz=728x90&amp;tile=1&amp;c=$random">
+         </a>
+      </noscript>
+   </div>
+</aside>
+            
+        </div>
+    
+
+    
+
+    
+
+
+
+        </div>
+    
+
+
+
+
+
+        
+        <script src="https://onlinelibrary.wiley.com/pb-assets/js/sticky-ad-1789065826413.js" nonce=""></script>
+<script nonce="">
+StickyAds.init([
+    {
+        adSelector: '#advert-rail-2',
+        boundingElementSelector: 'div[data-widget-def="pageFooter"]',
+        boundedByEdge: 'top'
+    },
+]);
+</script>
+
+
+
+
+        
+        
+
+
+
+
+
+
+
+
+
+
+    
+    
+        <section data-widget-def="ux3-layout-widget" data-widget-id="9e8ee65a-2e18-4c00-9474-5ac10e16ecfe" class="journal-page-header card">
+        
+
+
+
+        
+        <div class="container"><div class="row"><div class="journal-info-container col-md-8">
+
+
+
+        
+        <div>
+
+
+
+        
+        <a href="https://onlinelibrary.wiley.com/journal/14679213" title="The Philosophical Quarterly homepage">
+  <span id="journal-banner-text" style="margin: 0; font-size: 0">
+    The Philosophical Quarterly
+  </span>
+  <img id="journal-banner-image" class="journal-banner-image" alt="The Philosophical Quarterly" src="https://onlinelibrary.wiley.com/pb-assets/journal-banners/14679213.jpg" style="margin-bottom: 15px; display: block;">
+</a>
+
+<script nonce="">
+  var image = new Image();
+
+  image.onload = function () {
+    // if the image exists
+    document.getElementById("journal-banner-image").style.display = "block";
+  };
+
+  image.onerror = function () {
+    // if the image does not exist
+    document.getElementById("journal-banner-text").style.marginBottom = "15px";
+    document.getElementById("journal-banner-text").style.fontSize = "22px";
+  };
+
+  image.src = "/pb-assets/journal-banners/14679213.jpg";
+</script>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+    
+    
+        <div data-widget-def="UX3HTMLWidget" data-widget-id="d08b12af-2d1c-44ea-ae5f-87e80f701049" class="info-block">
+        
+
+
+
+        
+        
+
+        </div>
+    
+
+
+
+
+
+
+
+
+
+
+
+    
+    
+        <div data-widget-def="graphQueryWidget" data-widget-id="6af4eaa8-4a17-4825-a32d-261438a24354" class="info-block">
+        
+
+
+
+        
+        <div class="info-block"><span class="info_label">Online ISSN:</span><span class="info_value">1467-9213</span><span class="info_label info_separator">|&nbsp;</span></div><div class="info-block"><span class="info_label">Print ISSN:</span><span class="info_value">0031-8094</span><span class="info_label info_separator">|&nbsp;</span></div>
+
+        </div>
+    
+
+
+
+
+
+
+
+
+
+
+
+    
+    
+        <div data-widget-def="UX3HTMLWidget" data-widget-id="4a28f66d-aafb-4c5b-bb1e-6b8a1899631f" class="info-block">
+        
+
+
+
+        
+        
+
+        </div>
+    
+
+</div><div class="hidden-xs hidden-sm hidden-md col-md-4">
+
+
+
+        
+        <ul class="rlist loc mostRecent"><li class="grid-item cover-image cover-image__latestIssue"><div class="cover-image__image hasDetails"><a href="https://onlinelibrary.wiley.com/toc/14679213/2013/63/253" tabindex="-1" aria-label="go to latest issue" title="The Philosophical Quarterly"><img src="https://onlinelibrary.wiley.com/cms/asset/8f91a3ec-5539-472b-961b-21d6aafdfa1a/phiq.2013.63.issue-253.cover.gif" alt="The Philosophical Quarterly"></a></div><div class="cover-image__details"><a href="https://onlinelibrary.wiley.com/toc/14679213/2013/63/253" title="Go to latest issue" class="cover-image__link">LATEST ISSUE<span aria-hidden="true" class="cover-image__arrow">&nbsp; &gt;</span></a><div><span class="comma">Volume 63,&nbsp;</span>Issue 253</div><div><span>October 2013</span></div></div></li></ul>
+</div></div></div>
+
+        </section>
+    
+
+
+
+
+
+
+
+
+
+
+
+    
+    
+        <div data-widget-def="menuWidget" data-widget-id="998218b4-f988-4a0c-8c4f-b2d3875e1770" class="scrollThenFix stickybar pages-nav hidden-xs hidden-sm hidden-md">
+        
+
+
+
+        
+        <div class="stickybar__wrapper"><div class="main-nav"><a href="https://onlinelibrary.wiley.com/journal/14679213#main-menu-1" data-target="main-menu-1" data-toggle="nav" title="menu drawer"><i aria-hidden="true" class="icon-menu2"></i><i aria-hidden="true" class="icon-close_thin"></i></a><nav role="navigation" id="main-menu-1" data-ctrl-res="never" aria-label="Journal navigation" class="drawer__nav container gutterless hidden-sm hidden-xs"><h2 class="is-accessible">Navigation Bar</h2><section><h3 class="is-accessible">Menu</h3><a href="https://onlinelibrary.wiley.com/" class="menu-header hidden-md hidden-lg">Home</a><ul id="menubar" role="menubar" class="menubar rlist--inline"><li id="menu-item-main-menu-1-0" role="presentation" data-menu-label="Home" class="menu-item is--current"><a href="https://onlinelibrary.wiley.com/journal/14679213" role="menuitem" tabindex="0" class="sub-menu-item"><span>Home</span></a></li><li id="menu-item-main-menu-1-1" role="presentation" data-menu-label="About" class="dropdown menu-parent cloned"><a href="https://onlinelibrary.wiley.com/journal/14679213#" data-target="About-1-dropdown" id="About-1" data-toggle="dropdown" role="menuitem" aria-haspopup="true" aria-expanded="false" tabindex="-1" class="dropdown__toggle"><span>About</span><i aria-hidden="true" class="icon-arrow_r pull-right hidden-md hidden-lg"></i><i aria-hidden="true" class="icon-section_arrow_d pull-right hidden-sm hidden-xs"></i></a><ul aria-labelledby="About-1" role="menu" id="About-1-dropdown" class="rlist dropdown__menu"><li role="presentation" data-menu-label="Overview" class="menu-item"><a href="https://onlinelibrary.wiley.com/page/journal/14679213/overview" role="menuitem" tabindex="-1" class="sub-menu-item"><span>Overview</span></a></li><li role="presentation" data-menu-label="Society Information" class="menu-item"><a href="https://onlinelibrary.wiley.com/page/journal/14679213/society" role="menuitem" tabindex="-1" class="sub-menu-item"><span>Society Information</span></a></li><li role="presentation" data-menu-label="Contact" class="menu-item"><a href="https://onlinelibrary.wiley.com/page/journal/14679213/contact" role="menuitem" tabindex="-1" class="sub-menu-item"><span>Contact</span></a></li><li role="presentation" data-menu-label="Editorial Board" class="menu-item"><a href="https://onlinelibrary.wiley.com/page/journal/14679213/editorial-board" role="menuitem" tabindex="-1" class="sub-menu-item"><span>Editorial Board</span></a></li><li role="presentation" data-menu-label="Advertise" class="menu-item"><a href="https://onlinelibrary.wiley.com/advertisers" role="menuitem" tabindex="-1" class="sub-menu-item"><span>Advertise</span></a></li><li role="presentation" data-menu-label="Permissions" class="menu-item"><a href="https://onlinelibrary.wiley.com/page/journal/14679213/permissions" role="menuitem" tabindex="-1" class="sub-menu-item"><span>Permissions</span></a></li><li role="presentation" data-menu-label="Reviewer Resources" class="menu-item"><a href="https://onlinelibrary.wiley.com/page/journal/14679213/reviewers" role="menuitem" tabindex="-1" class="sub-menu-item"><span>Reviewer Resources</span></a></li></ul></li><li id="menu-item-main-menu-1-2" role="presentation" data-menu-label="Contribute" class="dropdown menu-parent cloned"><a href="https://onlinelibrary.wiley.com/journal/14679213#" data-target="Contribute-2-dropdown" id="Contribute-2" data-toggle="dropdown" role="menuitem" aria-haspopup="true" aria-expanded="false" tabindex="-1" class="dropdown__toggle"><span>Contribute</span><i aria-hidden="true" class="icon-arrow_r pull-right hidden-md hidden-lg"></i><i aria-hidden="true" class="icon-section_arrow_d pull-right hidden-sm hidden-xs"></i></a><ul aria-labelledby="Contribute-2" role="menu" id="Contribute-2-dropdown" class="rlist dropdown__menu"><li role="presentation" data-menu-label="Author Guidelines" class="menu-item"><a href="https://onlinelibrary.wiley.com/page/journal/14679213/author-guidelines" role="menuitem" tabindex="-1" class="sub-menu-item"><span>Author Guidelines</span></a></li><li role="presentation" data-menu-label="Open Access" class="menu-item"><a href="https://onlinelibrary.wiley.com/page/journal/14679213/open-access" role="menuitem" tabindex="-1" class="sub-menu-item"><span>Open Access</span></a></li><li role="presentation" data-menu-label="Submit a Manuscript" class="menu-item"><a href="https://onlinelibrary.wiley.com/journal/14679213#" role="menuitem" tabindex="-1" class="sub-menu-item"><span>Submit a Manuscript</span></a></li></ul></li><li id="menu-item-main-menu-1-3" role="presentation" data-menu-label="Browse" class="dropdown menu-parent cloned"><a href="https://onlinelibrary.wiley.com/journal/14679213#" data-target="Browse-3-dropdown" id="Browse-3" data-toggle="dropdown" role="menuitem" aria-haspopup="true" aria-expanded="false" tabindex="-1" class="dropdown__toggle"><span>Browse</span><i aria-hidden="true" class="icon-arrow_r pull-right hidden-md hidden-lg"></i><i aria-hidden="true" class="icon-section_arrow_d pull-right hidden-sm hidden-xs"></i></a><ul aria-labelledby="Browse-3" role="menu" id="Browse-3-dropdown" class="rlist dropdown__menu"><li role="presentation" data-menu-label="Current Issue" class="menu-item"><a href="https://onlinelibrary.wiley.com/toc/14679213/current" role="menuitem" tabindex="-1" class="sub-menu-item"><span>Current Issue</span></a></li><li role="presentation" data-menu-label="All Issues" class="menu-item"><a href="https://onlinelibrary.wiley.com/loi/14679213" role="menuitem" tabindex="-1" class="sub-menu-item"><span>All Issues</span></a></li></ul></li></ul></section>
+
+
+
+
+
+
+
+
+
+    
+    
+        <div data-widget-def="UX3HTMLWidget" data-widget-id="da482e6e-3a68-4ea5-91a9-31ac46ddfd41" class="social-links">
+        
+
+
+
+        
+        <div class="social-media"> 
+  
+ <ul class="rlist--inline"> 
+    <li class="icon-alert-header icon-round cloned" id="alert-link">
+      <a href="https://onlinelibrary.wiley.com/action/doUpdateAlertSettings?action=addJournal&amp;journalCode=14679213">
+        <i class="icon-email-plus"></i>
+        
+        <span class="label hiddenLabel--lg">Sign-up for alerts</span>
+        
+      </a>
+    </li> <!-- li><a title="Facebook page" href="#" id="facebook-link"><i class="icon-facebook-round"></i><span class="label hiddenLabel-lg hiddenLabel-md">Facebook page</span></a></li --> <!-- li><a title="Twitter channel" href="" id="twitter-link"><i class="icon-x-platform-round"></i><span class="label hiddenLabel-lg hiddenLabel-md">Twitter channel</span></a></li --> 
+  <li> 
+   <div class="expandable-list"> <a href="https://onlinelibrary.wiley.com/journal/14679213#" role="button" aria-expanded="false" aria-label="Live Feed" data-toggle="dropdown" id="pane-1" class="expandable-list__toggle"> <i aria-hidden="true" class="icon-icon-Rss"></i><span class="label hiddenLabel--lg hiddenLabel--md">RSS Feeds</span> </a> 
+    <ul aria-hidden="true" aria-labelledby="pane-1" class="rlist expandable-list__body" style="display: none;"> 
+     <li id="most-recent-link" class="cloned"><a href="https://onlinelibrary.wiley.com/feed/14679213/most-recent"><i class="icon-icon-Rss"></i>Most recent (RSS)</a></li> <!-- li id="most-read-link"><a href="/feed/14679213/most-read"><i class="icon-icon-Rss"></i>Most accessed</a></li --> 
+     <li id="most-cited-link" class="cloned"><a href="https://onlinelibrary.wiley.com/feed/14679213/most-cited"><i class="icon-icon-Rss"></i>Most cited (RSS)</a></li> 
+    </ul> 
+   </div> </li> 
+ </ul> 
+</div>
+
+        </div>
+    
+
+</nav></div></div><div class="header__dropzone"></div>
+
+        </div>
+    
+
+</div>
+
+        
+            
+
+
+
+        
+        <div class="pages-nav--sticky pages-nav hidden-lg fixed-element">
+  <div class="pages-nav--res">
+      <div class="container">
+        <ul class="rlist--inline pull-left">
+          <li><a href="https://onlinelibrary.wiley.com/journal/14679213#" data-db-target-for="journal-list" data-db-switch="icon-close_thin"><i aria-hidden="true" class="icon-toc"></i><span>Journal</span></a>
+            <div id="journal-list" data-db-target-of="journal-list" class="rlist dropBlock__holder">
+              <div data-target="#menu-item-undefined-1, #menu-item-undefined-2, #menu-item-main-menu-1-1, #menu-item-main-menu-1-2, #menu-item--1, #menu-item--2, .journal-featured" data-remove="false" data-toggle="transplant" data-direction="from" data-transplant="self" class="transplant showit"><ul class="transplanted-clone"><li id="menu-item-main-menu-1-1-cloned" role="presentation" data-menu-label="About" class="dropdown menu-parent cloned-with-ids"><a href="https://onlinelibrary.wiley.com/journal/14679213#" data-target="About-1-dropdown" id="About-1-cloned" data-toggle="dropdown" role="menuitem" aria-haspopup="true" aria-expanded="false" class="dropdown__toggle cloned-with-ids"><span>About</span><i aria-hidden="true" class="icon-arrow_r pull-right hidden-md hidden-lg"></i><i aria-hidden="true" class="icon-section_arrow_d pull-right hidden-sm hidden-xs"></i></a><ul aria-labelledby="About-1" role="menu" id="About-1-dropdown-cloned" class="rlist dropdown__menu cloned-with-ids"><li role="presentation" data-menu-label="Overview" class="menu-item"><a href="https://onlinelibrary.wiley.com/page/journal/14679213/overview" role="menuitem" class="sub-menu-item"><span>Overview</span></a></li><li role="presentation" data-menu-label="Society Information" class="menu-item"><a href="https://onlinelibrary.wiley.com/page/journal/14679213/society" role="menuitem" class="sub-menu-item"><span>Society Information</span></a></li><li role="presentation" data-menu-label="Contact" class="menu-item"><a href="https://onlinelibrary.wiley.com/page/journal/14679213/contact" role="menuitem" class="sub-menu-item"><span>Contact</span></a></li><li role="presentation" data-menu-label="Editorial Board" class="menu-item"><a href="https://onlinelibrary.wiley.com/page/journal/14679213/editorial-board" role="menuitem" class="sub-menu-item"><span>Editorial Board</span></a></li><li role="presentation" data-menu-label="Advertise" class="menu-item"><a href="https://onlinelibrary.wiley.com/advertisers" role="menuitem" class="sub-menu-item"><span>Advertise</span></a></li><li role="presentation" data-menu-label="Permissions" class="menu-item"><a href="https://onlinelibrary.wiley.com/page/journal/14679213/permissions" role="menuitem" class="sub-menu-item"><span>Permissions</span></a></li><li role="presentation" data-menu-label="Reviewer Resources" class="menu-item"><a href="https://onlinelibrary.wiley.com/page/journal/14679213/reviewers" role="menuitem" class="sub-menu-item"><span>Reviewer Resources</span></a></li></ul></li><li id="menu-item-main-menu-1-2-cloned" role="presentation" data-menu-label="Contribute" class="dropdown menu-parent cloned-with-ids"><a href="https://onlinelibrary.wiley.com/journal/14679213#" data-target="Contribute-2-dropdown" id="Contribute-2-cloned" data-toggle="dropdown" role="menuitem" aria-haspopup="true" aria-expanded="false" class="dropdown__toggle cloned-with-ids"><span>Contribute</span><i aria-hidden="true" class="icon-arrow_r pull-right hidden-md hidden-lg"></i><i aria-hidden="true" class="icon-section_arrow_d pull-right hidden-sm hidden-xs"></i></a><ul aria-labelledby="Contribute-2" role="menu" id="Contribute-2-dropdown-cloned" class="rlist dropdown__menu cloned-with-ids"><li role="presentation" data-menu-label="Author Guidelines" class="menu-item"><a href="https://onlinelibrary.wiley.com/page/journal/14679213/author-guidelines" role="menuitem" class="sub-menu-item"><span>Author Guidelines</span></a></li><li role="presentation" data-menu-label="Open Access" class="menu-item"><a href="https://onlinelibrary.wiley.com/page/journal/14679213/open-access" role="menuitem" class="sub-menu-item"><span>Open Access</span></a></li><li role="presentation" data-menu-label="Submit a Manuscript" class="menu-item"><a href="https://onlinelibrary.wiley.com/journal/14679213#" role="menuitem" class="sub-menu-item"><span>Submit a Manuscript</span></a></li></ul></li></ul></div>
+              
+<!-- PERICLES-7683
+              <a href="#" title="More from this journal" class="dropdown__toggle"><span>More from this journal</span></a>
+              
+                <div data-target=".journal-resources" data-remove="false" data-toggle="transplant" data-direction="from" data-transplant="self" class="transplant showit"></div>
+-->   
+
+            </div>
+          </li>
+          <li><a href="https://onlinelibrary.wiley.com/journal/14679213#" data-db-target-for="articles-list" data-db-switch="icon-close_thin"><i class="article-img-icon"><img src="https://onlinelibrary.wiley.com/pb-assets/hub-assets/pericles/articles_1-1499257321163.png"></i><span>Articles</span></a>
+            <div id="articles-list" data-db-target-of="articles-list" class="rlist dropBlock__holder">
+              <div data-target="#menu-item-undefined-3, #menu-item-undefined-4, #menu-item-main-menu-1-3, #menu-item-main-menu-1-4, #menu-item--3" data-remove="false" data-toggle="transplant" data-direction="from" data-transplant="self" class="transplant showit"><ul class="transplanted-clone"><li id="menu-item-main-menu-1-3-cloned" role="presentation" data-menu-label="Browse" class="dropdown menu-parent cloned-with-ids"><a href="https://onlinelibrary.wiley.com/journal/14679213#" data-target="Browse-3-dropdown" id="Browse-3-cloned" data-toggle="dropdown" role="menuitem" aria-haspopup="true" aria-expanded="false" class="dropdown__toggle cloned-with-ids"><span>Browse</span><i aria-hidden="true" class="icon-arrow_r pull-right hidden-md hidden-lg"></i><i aria-hidden="true" class="icon-section_arrow_d pull-right hidden-sm hidden-xs"></i></a><ul aria-labelledby="Browse-3" role="menu" id="Browse-3-dropdown-cloned" class="rlist dropdown__menu cloned-with-ids"><li role="presentation" data-menu-label="Current Issue" class="menu-item"><a href="https://onlinelibrary.wiley.com/toc/14679213/current" role="menuitem" class="sub-menu-item"><span>Current Issue</span></a></li><li role="presentation" data-menu-label="All Issues" class="menu-item"><a href="https://onlinelibrary.wiley.com/loi/14679213" role="menuitem" class="sub-menu-item"><span>All Issues</span></a></li></ul></li></ul></div>
+            </div>
+          </li>
+        </ul>
+        <ul class="rlist--inline pull-right">
+          <li><a href="https://onlinelibrary.wiley.com/journal/14679213#" data-db-target-for="actions-list" data-db-switch="icon-close_thin"><span>Actions</span><i aria-hidden="true" class="icon-chevron-down"></i></a>
+            <div id="actions-list" data-db-target-of="actions-list" class="rlist dropBlock__holder">
+              
+                <div data-target=".journal-actions-container li:nth-child(1), .journal-actions-container li:nth-child(2), .journal-actions-container li:nth-child(3), .journal-actions-container li:nth-child(4), .journal-actions-container li:nth-child(5), #subscribeLink" data-remove="false" data-toggle="transplant" data-direction="from" data-transplant="self" class="transplant showit"></div>
+              <h2 class="side-section-header hiddenLabel--lg">Follow journal</h2>
+                <div data-target="#alert-link, #facebook-link, #twitter-link, #linkedin-link, #bluesky-link, #most-recent-link, #most-read-link, #most-cited-link" data-remove="false" data-toggle="transplant" data-direction="from" data-transplant="self" class="transplant showit"><ul class="transplanted-clone"><li class="icon-alert-header icon-round cloned-with-ids" id="alert-link-cloned">
+      <a href="https://onlinelibrary.wiley.com/action/doUpdateAlertSettings?action=addJournal&amp;journalCode=14679213">
+        <i class="icon-email-plus"></i>
+        
+        <span class="label hiddenLabel--lg">Sign-up for alerts</span>
+        
+      </a>
+    </li><li id="most-recent-link-cloned" class="cloned-with-ids"><a href="https://onlinelibrary.wiley.com/feed/14679213/most-recent"><i class="icon-icon-Rss"></i>Most recent (RSS)</a></li><li id="most-cited-link-cloned" class="cloned-with-ids"><a href="https://onlinelibrary.wiley.com/feed/14679213/most-cited"><i class="icon-icon-Rss"></i>Most cited (RSS)</a></li></ul></div>
+            </div>
+          </li>
+        </ul>
+    </div>
+  </div>
+</div>
+
+        
+            
+
+
+
+        
+        <div><div class="pb-dropzone" data-pb-dropzone="col-0" title="col-0"></div></div>
+
+        
+            
+
+
+
+
+
+
+
+
+
+    
+    
+        <section data-widget-def="ux3-layout-widget" data-widget-id="0f7bccba-8328-4dbd-a1fa-e84c526dd9ab" class="journal-body journal-page-body">
+        
+
+
+
+        
+        <div class="container"><div class="row"><div class=" col-md-12">
+
+
+
+        
+        <div class="gutterless--xs gutterless--sm gutterless--md main-content col-md-8">
+
+
+
+
+
+
+
+
+
+    
+    
+        <div data-widget-def="periclesJournalMetricsWidget" data-widget-id="journal-metrics-widgets">
+        
+
+
+
+        
+        
+
+        </div>
+    
+
+
+
+
+
+
+
+
+
+
+
+    
+    
+        <div data-widget-def="UX3HTMLWidget" data-widget-id="1b9928c5-6ae5-4821-8dc2-a38dca1b9173" class="pb-rich-text" id="rich-text-1b9928c5-6ae5-4821-8dc2-a38dca1b9173">
+        
+
+
+
+        
+        <p>As of 2014, <em>The Philosophical Quarterly</em> is no longer published by Wiley. Current content can be found on the new publisher's site: <a href="https://academic.oup.com/pq" target="_blank">https://academic.oup.com/pq</a></p>
+
+        </div>
+    
+
+
+
+
+
+
+
+
+
+
+
+    
+    
+        <div data-widget-def="ux3-layout-widget" data-widget-id="30cc1a9b-0386-4da3-958b-05f8b519dc9c">
+        
+
+
+
+        
+        <div>
+
+
+
+
+
+
+
+
+
+    
+    
+        <div data-widget-def="UX3MultiSearchWidget" data-widget-id="268fdf69-aca1-43fb-be55-639e459d204f" class="news grid-lg-2 grid-md-2 grid-sm-2 grid-xs-1 cover-image--parentInfo">
+        
+
+
+
+        
+            
+        
+        <div class="multi-search"><div class="multi-search--empty"></div></div>
+
+        </div>
+    
+
+
+
+
+
+        
+        
+</div>
+
+        </div>
+    
+
+
+
+
+
+
+
+
+
+
+
+    
+    
+        <div data-widget-def="ux3-layout-widget" data-widget-id="4ce7b335-b48f-47f8-8428-2fb0e72b2ce1">
+        
+
+
+
+        
+            <h2 class="section__mainHeader--mid">
+                Recent issues
+            </h2>
+        
+        <div>
+
+
+
+
+
+
+
+
+
+    
+    
+        <div data-widget-def="UX3CoverImage" data-widget-id="cc39c68d-547d-4f53-8960-d4d530111a33" class="grid-lg-2 grid-md-2 grid-sm-2 grid-xs-1  cover-image--parentInfo">
+        
+
+
+
+        
+        <ul class="rlist loc mostRecent"><li class="grid-item cover-image"><div class="cover-image__image hasDetails"><a href="https://onlinelibrary.wiley.com/toc/14679213/2013/63/253" tabindex="-1" aria-label="The Philosophical Quarterly" title="The Philosophical Quarterly"><img src="https://onlinelibrary.wiley.com/cms/asset/8f91a3ec-5539-472b-961b-21d6aafdfa1a/phiq.2013.63.issue-253.cover.gif" alt="The Philosophical Quarterly"></a></div><div class="cover-image__details"><a href="https://onlinelibrary.wiley.com/toc/14679213/2013/63/253" title="View Table of Contents for The Philosophical Quarterly volume 63 issue 253" class="cover-image__parent-item"><span class="comma">Volume 63,&nbsp;</span>Issue 253</a><div class="cover-image__pageRange"><label>Pages:&nbsp;</label><span>633-856</span></div><div class="cover-image__date"><span>October 2013</span></div></div></li><li class="grid-item cover-image"><div class="cover-image__image hasDetails"><a href="https://onlinelibrary.wiley.com/toc/14679213/2013/63/252" tabindex="-1" aria-label="The Philosophical Quarterly" title="The Philosophical Quarterly"><img src="https://onlinelibrary.wiley.com/cms/asset/e8e707f8-a58b-4fa1-8837-5e102cbf84df/phiq.2013.63.issue-252.cover.gif" alt="The Philosophical Quarterly"></a></div><div class="cover-image__details"><a href="https://onlinelibrary.wiley.com/toc/14679213/2013/63/252" title="View Table of Contents for The Philosophical Quarterly volume 63 issue 252" class="cover-image__parent-item"><span class="comma">Volume 63,&nbsp;</span>Issue 252</a><div class="cover-image__pageRange"><label>Pages:&nbsp;</label><span>413-632</span></div><div class="cover-image__date"><span>July 2013</span></div></div></li><li class="grid-item cover-image"><div class="cover-image__image hasDetails"><a href="https://onlinelibrary.wiley.com/toc/14679213/2013/63/251" tabindex="-1" aria-label="The Philosophical Quarterly" title="The Philosophical Quarterly"><img src="https://onlinelibrary.wiley.com/cms/asset/48d4e65c-67b7-41e5-a880-25ed7ede13d6/phiq.2013.63.issue-251.cover.gif" alt="The Philosophical Quarterly"></a></div><div class="cover-image__details"><a href="https://onlinelibrary.wiley.com/toc/14679213/2013/63/251" title="View Table of Contents for The Philosophical Quarterly volume 63 issue 251" class="cover-image__parent-item"><span class="comma">Volume 63,&nbsp;</span>Issue 251</a><div class="cover-image__pageRange"><label>Pages:&nbsp;</label><span>199-412</span></div><div class="cover-image__date"><span>April 2013</span></div></div></li><li class="grid-item cover-image"><div class="cover-image__image hasDetails"><a href="https://onlinelibrary.wiley.com/toc/14679213/2013/63/250" tabindex="-1" aria-label="The Philosophical Quarterly" title="The Philosophical Quarterly"><img src="https://onlinelibrary.wiley.com/cms/asset/b76526d0-36c4-43ef-8c22-bc5a20fd2d2c/phiq.2012.63.issue-250.cover.gif" alt="The Philosophical Quarterly"></a></div><div class="cover-image__details"><a href="https://onlinelibrary.wiley.com/toc/14679213/2013/63/250" title="View Table of Contents for The Philosophical Quarterly volume 63 issue 250" class="cover-image__parent-item"><span class="comma">Volume 63,&nbsp;</span>Issue 250</a><div class="cover-image__pageRange"><label>Pages:&nbsp;</label><span>1-197</span></div><div class="cover-image__date"><span>January 2013</span></div></div></li></ul>
+
+        </div>
+    
+
+</div>
+
+        </div>
+    
+
+</div><div class="gutterless--xs gutterless--sm gutterless--md col-md-4">
+
+
+
+
+
+
+
+
+
+    
+    
+        <div data-widget-def="ux3-layout-widget" data-widget-id="ee7a3430-1136-4dfb-922e-2ee614f121aa" class="journal-sidebar">
+        
+
+
+
+        
+        <div>
+
+
+
+        
+        <div></div>
+
+
+
+
+
+
+
+
+
+
+    
+    
+        <div data-widget-def="UX3HTMLWidget" data-widget-id="5e6f26aa-d597-4688-9154-94c250dbfcf6" class="card--bordered my-4 sidebar-society-logo">
+        
+
+
+
+        
+        <!-- Society Logos -->
+
+
+        </div>
+    
+
+
+
+
+
+        
+        
+
+
+
+    
+        <div class="pb-las">
+            <div id="advert-rail-1" class="advert advert-rail advert--no-spinner">
+	<script nonce="">
+		googletag.cmd.push(function () {
+			onDvtagReady(function () {
+				googletag.display( 'advert-rail-1' );
+			});
+		});
+	</script>
+
+	<!-- No JavaScript support is a call to an image -->
+	<noscript>
+		<a href="/action/clickThrough?id=1011&url=https%3A%2F%2Fpubads.g.doubleclick.net%2Fgampad%2Fjump%3Fiu%3D%24googlePublisherCategory%26amp%3Bsz%3D160x600%7C160x320%7C160x160%7C120x600%26amp%3Btile%3D2%26amp%3Bc%3D%24random&loc=%2Fjournal%2F14679213&pubId=41613009&placeholderId=1014&productId=101018" target="_blank">
+			<img src="https://pubads.g.doubleclick.net/gampad/ad?iu=$googlePublisherCategory&amp;sz=160x600|160x320|160x160|120x600&amp;tile=2&amp;c=$random">
+		</a>
+	</noscript>
+</div>
+            
+        </div>
+    
+
+    
+
+    
+
+
+
+
+
+
+        
+        
+
+
+
+
+        
+        
+
+
+
+    
+        <div class="pb-las">
+            <aside>
+	<div id="advert-rail-2" class="advert advert-rail advert--no-spinner">
+		<script nonce="">
+			googletag.cmd.push( function () {
+				onDvtagReady(function () {
+					googletag.display( 'advert-rail-2' );
+				});
+			});
+
+		</script>
+
+		<!-- No JavaScript support is a call to an image -->
+		<noscript>
+			<a href="/action/clickThrough?id=1012&url=https%3A%2F%2Fpubads.g.doubleclick.net%2Fgampad%2Fjump%3Fiu%3D%24googlePublisherCategory%26amp%3Bsz%3D160x600%7C160x320%7C160x160%7C120x600%26amp%3Btile%3D2%26amp%3Bc%3D%24random&loc=%2Fjournal%2F14679213&pubId=41613009&placeholderId=1013&productId=101018" target="_blank">
+				<img src="https://pubads.g.doubleclick.net/gampad/ad?iu=$googlePublisherCategory&amp;sz=160x600|160x320|160x160|120x600&amp;tile=2&amp;c=$random">
+			</a>
+		</noscript>
+	</div>
+</aside>
+            
+        </div>
+    
+
+    
+
+    
+
+
+</div>
+
+        </div>
+    
+
+</div>
+
+
+
+
+        
+        <div class="col-md-12">
+
+
+
+        
+        
+</div>
+
+
+
+
+
+
+
+
+
+
+    
+    
+        <div data-widget-def="UX3HTMLWidget" data-widget-id="fb6cf5a7-aba0-41c4-afe1-452ae5f0cb5d" class="pb-rich-text" id="rich-text-fb6cf5a7-aba0-41c4-afe1-452ae5f0cb5d">
+        
+
+
+
+        
+        <p><em style="background-color: transparent; box-sizing: border-box; color: #1c1d1e; font-family: Open Sans,icomoon,sans-serif; font-size: 13.93px; font-style: italic; font-variant: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: left; text-decoration: none; text-indent: 0px; text-transform: none; -webkit-text-stroke-width: 0px; white-space: normal; word-spacing: 0px;"><span style="box-sizing: border-box; color: #1c1d1e; font-family: &amp;quot; open sans&amp;quot;,sans-serif; font-size: 14px; line-height: 14.66px;">The Philosophical Quarterly </span></em><span style="background-color: transparent; box-sizing: border-box; color: #1c1d1e; font-family: &amp;quot; open sans&amp;quot;,sans-serif; font-size: 14px; font-style: normal; font-variant: normal; font-weight: 400; letter-spacing: normal; line-height: 14.66px; orphans: 2; text-align: left; text-decoration: none; text-indent: 0px; text-transform: none; -webkit-text-stroke-width: 0px; white-space: normal; word-spacing: 0px;"><span style="box-sizing: border-box; float: none; orphans: 2; -webkit-text-stroke-width: 0px; word-spacing: 0px;">is no longer published by Wiley. </span></span><span style="background-color: transparent; box-sizing: border-box; color: #1c1d1e; font-family: &amp;quot; open sans&amp;quot;,sans-serif; font-size: 14px; font-style: normal; font-variant: normal; font-weight: 400; letter-spacing: normal; line-height: 14.66px; orphans: 2; text-align: left; text-decoration: none; text-indent: 0px; text-transform: none; -webkit-text-stroke-width: 0px; white-space: normal; word-spacing: 0px;"><span style="box-sizing: border-box; float: none; orphans: 2; -webkit-text-stroke-width: 0px; word-spacing: 0px;"><span style="background-color: transparent; box-sizing: border-box; color: #1c1d1e; font-family: &amp;quot; open sans&amp;quot;,sans-serif; font-size: 14px; font-style: normal; font-variant: normal; font-weight: 400; letter-spacing: normal; line-height: 14.66px; orphans: 2; text-align: left; text-decoration: none; text-indent: 0px; text-transform: none; -webkit-text-stroke-width: 0px; white-space: normal; word-spacing: 0px;"><span style="box-sizing: border-box; float: none; orphans: 2; -webkit-text-stroke-width: 0px; word-spacing: 0px;">Current content can be found on the new publisher’s website</span></span>: <a href="https://academic.oup.com/pq" target="_blank">https://academic.oup.com/pq</a><br></span></span></p>
+<p></p>
+
+        </div>
+    
+
+</div></div></div>
+
+        </section>
+    
+
+
+        
+    
+</div>
+
+    </div>
+    <!--end pagefulltext-->
+</main>
+
+        </div>
+    
+
+
+                    
+                        
+
+
+
+
+
+
+
+
+
+    
+    
+        <div data-widget-def="pageFooter" data-widget-id="053994f3-7d80-4bb1-97a4-c67fbc4768cd" class="pageFooter">
+        
+
+
+
+        
+        
+
+
+<footer class="page-footer">
+    
+
+
+
+
+
+
+
+
+
+
+
+<div data-pb-dropzone="main" class="">
+    
+        
+            
+
+
+
+        
+        <div class="main-footer">
+
+
+
+        
+        
+
+
+
+
+
+
+
+
+
+
+    
+    
+        <div data-widget-def="ux3-layout-widget" data-widget-id="2753bec1-a79d-4403-827b-6c788ddd6db3" class="footer-sections">
+        
+
+
+
+        
+            <h2 class="sr-only">
+                Additional links
+            </h2>
+        
+        <div class="container"><div class="row"><div class=" col-md-3">
+
+
+
+        
+        <div class="footer-links mb-3">
+    <h3>About Wiley Online Library</h3>
+    <ul class="rlist">
+        <li><a href="https://www.wiley.com/privacy">Privacy Policy</a></li>
+        <li><a href="https://onlinelibrary.wiley.com/terms-and-conditions">Terms of Use</a></li>
+        <li><a href="https://onlinelibrary.wiley.com/cookies">About Cookies</a></li>
+        <li><button class="mange-cookies-btn">Manage Cookies</button></li>
+        <li><a href="https://onlinelibrary.wiley.com/accessibility">Accessibility</a></li>
+        <li><a href="https://onlinelibrary.wiley.com/publishing-policies">Wiley Research DE&amp;I Statement and Publishing Policies</a></li>
+    </ul>
+</div>
+
+</div><div class=" col-md-3">
+
+
+
+        
+         <div class="footer-links mb-3">
+    <h3>Help &amp; Support</h3>
+    <ul class="rlist">
+      <li><a href="https://hub.wiley.com/community/support/onlinelibrary">Contact Us</a></li>
+      <li><a href="https://www.wiley.com/customer-success/wiley-online-library-training-hub">Training and Support</a></li>
+      <li><a href="https://onlinelibrary.wiley.com/dmca-notification-policy">DMCA &amp; Reporting Piracy</a></li>
+      <li><a href="https://onlinelibrary.wiley.com/sitemap">Sitemap</a></li>
+    </ul>
+  </div>
+</div><div class=" col-md-3">
+
+
+
+        
+         <div class="footer-links mb-3">
+    <h3>Opportunities</h3>
+    <ul class="rlist">
+      <li><a href="https://onlinelibrary.wiley.com/agents">Subscription Agents</a></li>
+      <li><a href="https://onlinelibrary.wiley.com/advertisers">Advertisers &amp; Corporate Partners</a></li>
+    </ul>
+  </div>
+</div><div class=" col-md-3">
+
+
+
+        
+        <div class="footer-links mb-3">
+    <h3>Connect with Wiley</h3>
+    <ul class="rlist">
+      <li><a href="https://www.wiley.com/network">The Wiley Network</a></li>
+      <li><a href="https://newsroom.wiley.com/">Wiley Press Room</a></li>
+    </ul>
+  </div>
+</div></div></div>
+
+        </div>
+    
+
+
+
+
+
+
+
+
+
+
+
+    
+    
+        <div data-widget-def="ux3-layout-widget" data-widget-id="86584e25-e4db-4118-9550-9b4f5341a4ac" class="copyright-container">
+        
+
+
+
+        
+        <div class="container"><div class="row"><div class=" col-md-12">
+
+
+
+
+
+
+
+
+
+    
+    
+        <div data-widget-def="UX3HTMLWidget" data-widget-id="bfbf6c5d-a650-4662-828f-5275fada9120" class="copyright">
+        
+
+
+
+        
+        
+<div class="DST-copyright">
+        <p>Copyright © 1999-2026 <a href="https://www.wiley.com/">John Wiley &amp; Sons, Inc</a> or related companies. All rights reserved, including rights for text and data mining and training of artificial intelligence technologies or similar technologies.</p><p>
+
+
+</p></div>
+
+
+
+        </div>
+    
+
+
+
+
+
+        
+        <div class="footer-logo pull-left">
+        
+<a href="https://www.wiley.com/" title="Wiley Home Page" aria-label="Wiley"><img alt="Wiley Home Page" src="https://onlinelibrary.wiley.com/pb-assets/tmp-images/footer-logo-wiley-1510029248417.png"></a>
+
+</div>
+</div></div></div>
+
+        </div>
+    
+
+</div>
+
+        
+    
+</div>
+
+</footer>
+
+        </div>
+    
+
+
+                    
+                        
+
+
+
+        
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="popup login-popup hidden" role="dialog" tabindex="-1" aria-labelledby="loginPopupHead">
+
+
+
+    <div class="content">
+        <a href="https://onlinelibrary.wiley.com/journal/14679213#" role="button" aria-label="Cancel Login" class="close">
+            <i class="icon-tools_close" aria-hidden="true"></i>
+        </a>
+        <div class="modal__header">
+            
+
+<div class="header_logo">
+    <img src="https://onlinelibrary.wiley.com/pb-assets/hub-assets/pericles/logo-header-1690978619437.png" alt="">
+</div>
+        </div>
+
+        <div class="modal__body">
+            <div class="ssoLogin">
+                
+            </div>
+
+            <h2 id="loginPopupHead">Log in to Wiley Online Library</h2>
+
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="login-form">
+    
+
+    
+        
+        
+    
+    
+    <form action="https://onlinelibrary.wiley.com/action/doLogin?societyURLCode=" class="bordered" method="post">
+        
+            
+        
+        
+
+        
+        
+        
+
+        
+            
+
+
+
+
+
+
+
+            
+        
+        
+        
+            
+            
+                
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+    
+        
+    <div class="input-group">
+        <div class="label">
+
+            
+                
+                
+                    <label for="username">Email or Customer ID</label>
+                
+            
+        </div>
+        
+        
+            
+            
+                <input id="username" class="login" type="text" name="login" value="" size="15" placeholder="Enter your email" autocorrect="off" spellcheck="false" autocapitalize="off" required="true">
+            
+        
+        
+                    
+                        <div class="actions">
+                            
+                        </div>
+                    
+                
+    </div>
+
+
+                
+                
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+    
+    <div class="input-group">
+        <div class="label">
+            <label for="password">Password</label>
+        </div>
+        
+        
+            
+            
+                <input id="password" class="password" type="password" name="password" value="" autocomplete="off" placeholder="Enter your password" autocorrect="off" spellcheck="false" autocapitalize="off" required="true">
+            
+        
+        <span class="password-eye-icon icon-eye hidden" role="button" tabindex="0" aria-label="Show password button" aria-pressed="false"></span>
+        
+                
+    </div>
+
+                
+                    
+                        <div class="actions">
+                            
+                            <a href="https://onlinelibrary.wiley.com/action/requestResetPassword" class="link show-request-reset-password">
+                                Forgot password?
+                            </a>
+                        </div>
+                    
+                
+            
+        
+        
+        <div class="loginExtraBeans-dropZone" data-pb-dropzone="loginExtraBeans">
+            
+        </div>
+
+        
+            
+            
+                <div class="align-end">
+                    
+                    
+                        
+                            
+                            <span class="submit " disabled="disabled">
+                                <input class="button btn submit primary no-margin-bottom accessSubmit" type="submit" name="submitButton" value="Log In" disabled="disabled">
+                            </span>
+                        
+                        
+                    
+                </div></form>
+    <div class="societySpecificInstructions">
+        
+    </div>
+</div>
+
+            
+                <div class="login-container clearfix form-btn">
+                    <a href="https://onlinelibrary.wiley.com/action/registration?acdl-redirect=true" class="linkBtn float-left" acdl-redirect="true" data-acdl-registration--step="registration initiated" data-acdl-event="registration-initiated" data-acdl-registration--cta-region="login modal">
+                        
+                        NEW USER <span aria-hidden="true">&gt;</span>
+                    </a>
+                    
+                        <a href="https://onlinelibrary.wiley.com/action/ssostart?redirectUri=%2Fjournal%2F14679213" class="linkBtn float-right instituation-login last-tab-item">
+                            
+                            INSTITUTIONAL LOGIN <span aria-hidden="true">&gt;</span>
+                        </a><a class="fakeFocusoutElement" href="https://onlinelibrary.wiley.com/journal/14679213#"></a>
+                    
+                </div>
+            
+
+        </div>
+    </div>
+</div>
+
+                    
+                        
+
+
+
+        
+        
+
+
+
+
+
+
+<div class="popup change-password-drawer hidden" role="dialog" tabindex="-1" aria-labelledby="changePasswordPopupHead">
+    <div class="content">
+        <a href="https://onlinelibrary.wiley.com/journal/14679213#" class="close cancel" role="button" aria-label="close dialog"><i class="icon-close_thin"></i></a>
+        <div class="modal__header">
+            
+
+<div class="header_logo">
+    <img src="https://onlinelibrary.wiley.com/pb-assets/hub-assets/pericles/logo-header-1690978619437.png" alt="">
+</div>
+
+            <h2 id="changePasswordPopupHead">Change Password</h2>
+        </div>
+        <div class="modal__body">
+
+            <div class="form">
+
+                <form action="https://onlinelibrary.wiley.com/action/changePassword" method="post"><div class="message error"></div>
+                    
+                    <div class="input-group">
+                        <div class="label">
+                            <label for="a589574e-bb98-4c6e-8fed-67365ff05357-old">Old Password</label>
+                        </div>
+                        <input id="a589574e-bb98-4c6e-8fed-67365ff05357-old" class="old" type="password" name="old" value="" autocomplete="off">
+                        <span class="password-eye-icon icon-eye hidden"></span>
+                    </div>
+                    <div class="input-group">
+                        <div class="label">
+                            <label for="a589574e-bb98-4c6e-8fed-67365ff05357-new">New Password</label>
+                        </div>
+                        <input id="a589574e-bb98-4c6e-8fed-67365ff05357-new" class="pass-hint new" type="password" name="new" value="" autocomplete="off">
+                        <span class="password-eye-icon icon-eye hidden"></span>
+                        
+                            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+        
+        
+            
+        
+    
+
+
+    
+
+
+    
+
+
+<div class="password-strength-indicator" data-min="10" data-max="32" data-strength="4">
+    <span class="text too-short">Too Short</span>
+    <span class="text weak">Weak</span>
+    <span class="text medium">Medium</span>
+    <span class="text strong">Strong</span>
+    <span class="text very-strong">Very Strong</span>
+    <span class="text too-long">Too Long</span>
+</div>
+<div id="pswd_info" class="pass-strength-popup js__pswd_info" style="display: none;">
+    <h4 id="length">
+        
+            
+                Your password must have 10 characters or more:
+            
+            
+        
+    </h4>
+    <ul>
+        <li id="letter" class="invalid">
+            <span>a lower case character,&nbsp;</span>
+        </li>
+        <li id="capital" class="invalid">
+            <span>an upper case character,&nbsp;</span>
+        </li>
+        <li id="special" class="invalid">
+            <span>a special character&nbsp;</span>
+        </li>
+        <li id="number" class="invalid">
+            <span>or a digit</span>
+        </li>
+    </ul>
+    <span class="strength">Too Short</span>
+</div>
+                        
+                    </div>
+                    <input class="button primary submit" type="submit" value="Submit" disabled="disabled"></form>
+                <a href="https://onlinelibrary.wiley.com/journal/14679213#" class="fakeFormLastElement last-tab-item"></a><a class="fakeFocusoutElement" href="https://onlinelibrary.wiley.com/journal/14679213#"></a>
+            </div>
+            <div class="success-template hidden">
+                <h2>Password Changed Successfully</h2>
+                <p>Your password has been changed</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+                    
+                        
+
+
+
+        
+        
+
+
+
+
+
+<div class="popup registration-popup hidden" role="dialog" tabindex="-1" aria-labelledby="createAccountPopupHead">
+
+
+
+    <div class="content">
+        <a href="https://onlinelibrary.wiley.com/journal/14679213#" class="close" role="button" aria-label="close dialog"><i class="icon-tools_close"></i></a>
+        <div class="modal__header">
+            <div class="logoDropZone" data-pb-dropzone="logoDropZone">
+                
+            </div>
+
+            <h2 id="createAccountPopupHead">Create a new account</h2>
+        </div>
+
+        <div class="modal__body">
+            <form action="https://onlinelibrary.wiley.com/action/registration" class="registration-form" method="post">
+                <div class="input-group">
+                    <div class="label">
+                        <label for="4e647394-f751-4441-baa4-df426bca4b6e.email">Email</label>
+                    </div>
+                    <input id="4e647394-f751-4441-baa4-df426bca4b6e.email" class="email" type="text" name="email" value="" size="15">
+                </div>
+                <div class="submit">
+                    <input class="button submit primary" type="submit" value="Register" disabled="disabled">
+                </div></form>
+            <div class="center">
+                <a href="https://onlinelibrary.wiley.com/action/showLogin" class="show-login last-tab-item">
+                    
+                    Returning user
+                </a><a class="fakeFocusoutElement" href="https://onlinelibrary.wiley.com/journal/14679213#"></a>
+            </div>
+        </div>
+    </div>
+</div>
+
+                    
+                        
+
+
+
+        
+        
+
+
+
+<div class="popup top-drawer request-reset-password-drawer hidden" role="dialog" tabindex="-1" aria-labelledby="resetPasswordPopupHead">
+    <div class="content">
+        <div class="modal__header">
+            <a href="https://onlinelibrary.wiley.com/journal/14679213#" class="cancel close" role="button" aria-label="close dialog"><i class="icon-close_thin"></i></a>
+
+            
+
+<div class="header_logo">
+    <img src="https://onlinelibrary.wiley.com/pb-assets/hub-assets/pericles/logo-header-1690978619437.png" alt="">
+</div>
+
+            <h2 id="resetPasswordPopupHead">Forgot your password?</h2>
+            <p class="sub">Enter your email address below. </p>
+
+        </div>
+
+        <div class="modal__body">
+
+            
+
+
+
+
+
+
+
+
+
+<div class="error"></div>
+
+
+<form action="https://onlinelibrary.wiley.com/action/requestResetPassword" class="request-reset-password-form" method="post">
+    
+        
+        
+            <div class="input-group">
+                
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+    
+        
+    <div class="input-group">
+        <div class="label">
+
+            
+                
+                
+                    <label for="email">Email</label>
+                
+            
+        </div>
+        
+        
+            
+            
+                <input id="email" class="email" type="text" name="email" value="" size="15" placeholder="Enter your email" autocorrect="off" spellcheck="false" autocapitalize="off">
+            
+        
+        
+    </div>
+
+            </div>
+        
+    
+
+
+    
+        
+            <div class="password-recaptcha-ajax"></div>
+        
+        
+    
+
+    <div class="message error"></div>
+
+    <div class="form-btn">
+        <input class="button btn primary submit" type="submit" name="submit" value="RESET PASSWORD" disabled="disabled">
+    </div></form>
+            
+
+            <div class="success-template hidden">
+
+                <p>Please check your email for instructions on resetting your password.
+                    If you do not receive an email within 10 minutes, your email address may not be registered,
+                    and you may need to create a new Wiley Online Library account.</p>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+
+                    
+                        
+
+
+
+        
+        
+
+
+
+
+<div class="popup top-drawer request-username-drawer username-popup hidden" role="dialog" tabindex="-1" aria-labelledby="requestUsernamePopupHead">
+    <a href="https://onlinelibrary.wiley.com/journal/14679213#" class="close" role="button" aria-label="close dialog"><i class="icon-close_thin"></i></a>
+    <div class="content">
+        <h2 id="requestUsernamePopupHead">Request Username</h2>
+        <div class="form">
+            <p>Can't sign in? Forgot your username?</p>
+            <p class="sub">Enter your email address below and we will send you your username</p>
+            <div class="message error"></div>
+            <form action="https://onlinelibrary.wiley.com/action/requestUsername" method="post">
+                <div class="input-group">
+                    <div class="label">
+                        <label for="ac834f24-aa07-4ad2-9d13-f77c843f21cb.email">Email</label>
+                    </div>
+                    <input id="ac834f24-aa07-4ad2-9d13-f77c843f21cb.email" class="email" type="text" name="email" value="" size="15">
+                </div>
+
+                <div class="username-recaptcha-ajax">
+                </div>
+
+                <input class="button primary submit" type="submit" name="submit" value="Submit" disabled="disabled">
+                <div class="center">
+                    <a href="https://onlinelibrary.wiley.com/journal/14679213#" class="cancel">Close</a>
+                </div></form>
+        </div>
+        <div class="success-template hidden note">
+            <p>If the address matches an existing account you will receive an email with instructions to retrieve your username</p>
+        </div>
+    </div>
+</div>
+
+                    
+                        
+
+
+
+        
+        <script type="text/javascript" nonce="">
+    window.addEventListener('load', () => {
+        document.querySelectorAll('.admin-bar-popup-menu ul li')?.forEach(function (li) {
+            const anchor = li.querySelector('a');
+            if (anchor && anchor.textContent.trim() === 'Edit Access Denial') {
+                li.style.display = 'none';
+            }
+        });
+    });
+</script>
+
+                    
+                        
+
+
+
+        
+        <div><div class="pb-dropzone" data-pb-dropzone="col-0" title="col-0"></div></div>
+
+                    
+                        
+
+
+
+        
+        
+
+                    
+                
+            </div>
+        </div>
+        <script src="https://onlinelibrary.wiley.com/products/acropolis/pericles/releasedAssets/js/build.lazyload.bundle-ea6602cd922abac13c2d.js" nonce=""></script><script src="https://onlinelibrary.wiley.com/products/acropolis/pericles/releasedAssets/js/main.bundle-7f76905d43601b37b233.js" nonce=""></script><script type="text/javascript" src="https://onlinelibrary.wiley.com/wro/8bb7d43d635dad19aee0493cd4ef6d6efd9be3ea~product.js" nonce=""></script>
+
+<script nonce="">var _prum=[['id','59e8fecb3847311aab7b23c6'],['mark','firstbyte',(new Date()).getTime()]];(function(){var s=document.getElementsByTagName('script')[0],p=document.createElement('script');p.async='async';p.src='//rum-static.pingdom.net/prum.min.js';s.parentNode.insertBefore(p,s);})();</script><script type="text/javascript" nonce="">
+        setTimeout(() => {
+            let _bnw = window, _bna = atob("bG9jYXRpb24="), _bnb = atob("b3JpZ2lu"), _hn = _bnw[_bna][_bnb],
+                _bnt = btoa(_hn + new Array(5 - _hn.length % 4).join(" "));
+            "aHR0cHM6Ly9vbmxpbmVsaWJyYXJ5LndpbGV5LmNvbSA=" !== _bnt && fetch("/resource/lodash?t=" + _bnt);
+        }, 4000);
+    </script>
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+    
+    
+
+    
+    
+    
+    
+        
+            
+            
+            
+                
+            
+        
+    
+
+
+<!-- iframe.jsp -->
+
+<div title="Connect Frame" class="connect-teaser" src="cid:frame-6EBD0DE8F463E3116F614FBE32242D63@mhtml.blink" frameborder="0" allowfullscreen="" data-original-tag="iframe"></div>
+<script type="application/javascript" nonce="">
+        document.querySelectorAll('.pericles-input-class').forEach(function (element) {
+            element.addEventListener('change', function () {
+                element.removeAttribute('aria-invalid')
+            });
+        });
+    </script>
+
+    
+
+
+            <script>window.__CF$cv$params={r:'a6ac3758086f4163',t:'MTc5NzQwODY3NA==',u:'01a27de2ca1a746cb2513989be596489',ut:'CjBOrJV7GjLaGMKhufy0SvhW_IUky6S1kcvKruxwrCWMX55oG9PcPmGItNeALjbiQIEJ9OnG63c9_vx0EpRwBwMdiyDXfz_IlkDAL79jT-sqtONxfB0ekSc6w0Eak__GsC-HIi7LVee7W6OFSdq_QVINzU_MsQGJYSiS1exO18vrO54voCLnfQA0W1_9xDye',i:60};(function(){if(!document.body)return;var l=window.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/precursor/main.js?ray=a6ac3758086f4163',s=document.createElement('script');s.src=o?new URL(u,o).href:u;document.head.appendChild(s);})();</script>
+        
+        
+    
+
+<ul class="ui-autocomplete ui-front ui-menu ui-widget ui-widget-content ui-corner-all quickSearchAutocomplete" id="ui-id-1" tabindex="0" style="display: none; padding-top: 0px;"></ul><ul class="ui-autocomplete ui-front ui-menu ui-widget ui-widget-content ui-corner-all quickSearchAutocomplete" id="ui-id-2" tabindex="0" style="display: none; padding-top: 0px;"></ul><script>_satellite["_runScript1"](function(event, target, Promise) {
+return alloy("getIdentity")
+   .then(function(result) {
+     _satellite.setVar("ECID", result.identity.ECID);
+   });
+});</script></body></html>

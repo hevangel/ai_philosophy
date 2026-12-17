@@ -247,3 +247,15 @@ data/
 
 # Playwright CLI session artifacts
 .playwright-cli/
+
+# Repo-local: downloaded book PDFs (Routledge "On ..." series corpus) — never publish
+# copyrighted book binaries; same policy as the libgen epub rule above.
+scratchpad/on-series/
+
+# ... and derived page images / OCR text of those books — same policy.
+scratchpad/on-series_conversion/belief_ocr/
+scratchpad/on-series_conversion/belief_p*.png
+scratchpad/on-series_conversion/humour_p*.png
+scratchpad/on-series_conversion/left_*.png
+scratchpad/on-series_conversion/right_*.png
+scratchpad/on-series_conversion/*ocr*log*.txt

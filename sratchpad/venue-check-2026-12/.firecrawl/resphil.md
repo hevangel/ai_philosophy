@@ -1,0 +1,3 @@
+All submissions are to be done electronically through the upload form on this website. Please review the instructions before submission.
+
+Online submission helps streamline our review process, but also helps ensure the anonymity of the authors to the editors, as the online submission are not sent directly to the editor, but to the editorial coordinator who appropriately anonymizes the submission before forwarding them to the editors.
