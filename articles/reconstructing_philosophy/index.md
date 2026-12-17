@@ -248,7 +248,7 @@ Ginsborg's discussion of introductory philosophical education provides an especi
 
 In Section 4 of her paper, she argues that giving students a definition of *a priori knowledge* is insufficient for genuine understanding.
 
-Merely explaining that a priori justification is independent of experience can produce confusion. Students might reasonably observe that people must first have experiences in order to acquire mathematical concepts.
+Merely explaining that a priori justification is independent of experience can produce confusion. Students might reasonably object that without some experience, children cannot acquire any knowledge at all.
 
 Ginsborg proposes that students can gain a more effective understanding by following historical philosophers through the reasoning that motivated the relevant distinctions.
 

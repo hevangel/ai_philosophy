@@ -13,7 +13,7 @@
   "A venue entry may be a single journal, a publisher-wide default covering several journals, or a preprint server.",
   "NEVER submit without re-checking the venue's live policy page at submission time (phil-venues skill, or phil-submit does it as step 1)."
  ],
- "updated": "2026-10-13",
+ "updated": "2026-12-16",
  "defaults": {
   "publisher_defaults": [
    {
@@ -127,17 +127,21 @@
     {
      "date": "2026-09-11",
      "event": "First audit: no AI policy published."
+    },
+    {
+     "date": "2026-12-16",
+     "event": "No status change: live re-check of About (/help/about.html), FAQ (/help/faq.html) and the PhilPapers terms page found no AI-content rule; the FAQ's only content bar is works 'of professional quality'. Portal moved: the old /rec/new returns Not found; the entry point is now /edit."
     }
    ],
-   "checked": "2026-09-11",
+   "checked": "2026-12-16",
    "submission": {
-    "portal": "https://philarchive.org/rec/new",
+    "portal": "https://philarchive.org/edit",
     "account": "PhilPapers account required",
     "formats": [
      "pdf"
     ],
     "anonymized": false,
-    "notes": "PDF upload only. Safe archive for preprints of journal-bound work (most publishers allow preprint archiving - check philarchive.org/journals.html for blacklisted journals)."
+    "notes": "PDF upload only. Safe archive for preprints of journal-bound work (most publishers allow preprint archiving - check philarchive.org/journals.html for blacklisted journals). Entry flow (2026-12-16): /edit -> type of work -> publication status -> first author + title -> duplicate check -> full form; deposits are moderated ('reviewed before being posted', up to one business day). Every deposit is auto-indexed on PhilPapers; citing/reply links are added afterwards at philpapers.org/citations/<ID> ('Add directly by record ID')."
    }
   },
   {
@@ -432,7 +436,7 @@
    "ai_status": "disclosure-required",
    "ai_policy": "See publisher default: AI cannot be author; disclose AI use beyond basic copy-editing; AI images prohibited.",
    "ai_source": "https://www.springernature.com/gp/policies/editorial-policies",
-   "checked": "2026-09-11",
+   "checked": "2026-12-16",
    "submission": {
     "portal": "Editorial Manager per journal",
     "formats": [
@@ -440,7 +444,13 @@
     ],
     "anonymized": true,
     "notes": "Minds and Machines / AI & Society / Ethics and Information Technology are natural homes for AI-topic philosophy. Check each journal's Submission guidelines page for journal-specific overrides."
-   }
+   },
+   "policy_history": [
+    {
+     "date": "2026-12-16",
+     "event": "No status change. Journal pages read live 2026-12-16: Synthese - 'We do not consider survey articles or response papers (papers whose only purpose is to respond to another paper) ... we don't publish brief discussion notes' (a response must be developed into a full article); Philosophical Studies - papers 'ordinarily do not exceed 10,000 words'; Erkenntnis - 'rarely accepts articles which exceed 10,000 words ..., nor discussions which are longer than 4,000 words'. All three double-blind with the Springer LLM paragraph ('Use of an LLM should be properly documented in the Methods section (and if a Methods section is not available, in a suitable alternative part)')."
+    }
+   ]
   },
   {
    "id": "philosophy-of-science",
@@ -470,7 +480,7 @@
   },
   {
    "id": "wiley-philosophy-journals",
-   "name": "Wiley philosophy portfolio (Philosophical Quarterly, Metaphilosophy, Pacific Philosophical Quarterly, Australasian Journal of Philosophy, Dialectica)",
+   "name": "Wiley philosophy portfolio (Philosophical Quarterly, Metaphilosophy, Pacific Philosophical Quarterly, Australasian Journal of Philosophy, Dialectica, European Journal of Philosophy)",
    "type": "journal-group",
    "language": "en",
    "publisher": "Wiley",
@@ -478,7 +488,7 @@
    "ai_status": "disclosure-required",
    "ai_policy": "Publisher default: AI cannot be an author; disclose generative AI use in preparing the submission. EXCEPTION: Philosophy & Public Affairs (see ppa entry) bans AI-authored content.",
    "ai_source": "https://authorservices.wiley.com/ethics-guidelines/index.html#Artificial%20Intelligence",
-   "checked": "2026-09-11",
+   "checked": "2026-12-16",
    "submission": {
     "portal": "ScholarOne per journal",
     "formats": [
@@ -486,11 +496,17 @@
     ],
     "anonymized": true,
     "notes": "Check the specific journal's author guidelines - Wiley allows journal-level overrides."
-   }
+   },
+   "policy_history": [
+    {
+     "date": "2026-12-16",
+     "event": "No status change. European Journal of Philosophy added (see 'ejp'). Metaphilosophy's live Author Guidelines (2026-12-16): 'If you used any AI-assisted technologies, you must comply with Wiley's guidelines ... You must disclose exactly what you used and how you used it. Please include this statement in the initial submission of the paper, either in the Acknowledgements section or notes.'"
+    }
+   ]
   },
   {
    "id": "taylor-francis-philosophy",
-   "name": "Taylor & Francis philosophy portfolio (Inquiry, European Journal of Philosophy, Philosophical Explorations, Journal of Applied Philosophy)",
+   "name": "Taylor & Francis philosophy portfolio (Inquiry, Philosophical Explorations, Journal of Applied Philosophy)",
    "type": "journal-group",
    "language": "en",
    "publisher": "Taylor & Francis",
@@ -498,7 +514,7 @@
    "ai_status": "disclosure-required",
    "ai_policy": "AI cannot be an author; disclosure with human oversight; journals may opt into stricter rules.",
    "ai_source": "https://taylorandfrancis.com/our-policies/ai-policy/",
-   "checked": "2026-09-11",
+   "checked": "2026-12-16",
    "submission": {
     "portal": "ScholarOne per journal",
     "formats": [
@@ -506,7 +522,13 @@
     ],
     "anonymized": true,
     "notes": null
-   }
+   },
+   "policy_history": [
+    {
+     "date": "2026-12-16",
+     "event": "CORRECTION: European Journal of Philosophy removed from this group - EJP is published by Wiley (DOIs 10.1111/ejop.*, onlinelibrary.wiley.com/journal/14680378; editorial office ejp@philosophy.ox.ac.uk). See the new 'ejp' entry. Publisher AI policy unchanged; Inquiry's live instructions (2026-12-16) require a 'Declaration of generative AI use' in every submission."
+    }
+   ]
   },
   {
    "id": "cambridge-philosophy-journals",
@@ -536,9 +558,9 @@
    "publisher": "Oxford University Press",
    "url": "https://academic.oup.com/",
    "ai_status": "disclosure-required",
-   "ai_policy": "Publisher default: AI no authorship, disclosure required. Aggregator-confirmed only; verify journal page at submission.",
-   "ai_source": "https://guides.library.ucdavis.edu/genai/publish",
-   "checked": "2026-09-11",
+   "ai_policy": "OUP 'Policy on AI Use & Disclosure for OUP Journals Authors' (read live 2026-12-16). Permitted WITHOUT disclosure: language clarity, reference formatting. 'Typically permitted WITH disclosure': 'Substantially editing, rewriting, or reorganizing text using AI', translation, data work, code, explanatory images. NOT permitted: 'Creating content by Gen AI Tools and misrepresenting as though it is original research data/results created by humans', and creating or altering primary factual images. Disclose 'both in your cover letter to editors and in the Acknowledgements section'. The AI Principles page holds authors 'fully accountable for the accuracy, integrity, and originality of their works, including any AI-created content'. Initial drafting is named in neither list: grey, but not banned.",
+   "ai_source": "https://academic.oup.com/pages/for-authors/journals/preparing-and-submitting-your-manuscript/ai-principles-for-oxford-journals/policy-on-ai-use-and-disclosure-for-oxford-journals-authors",
+   "checked": "2026-12-16",
    "submission": {
     "portal": "ScholarOne per journal",
     "formats": [
@@ -546,7 +568,13 @@
     ],
     "anonymized": true,
     "notes": "Mind is extremely selective; Analysis takes short papers (~4000 words)."
-   }
+   },
+   "policy_history": [
+    {
+     "date": "2026-12-16",
+     "event": "No status change; full OUP author AI policy read live on academic.oup.com (policy page + AI Principles page). Analysis: 4,000 words absolute, abstract <=150 words, 4-6 keywords, anonymised."
+    }
+   ]
   },
   {
    "id": "open-philosophy",
@@ -889,6 +917,141 @@
     ],
     "anonymized": true,
     "notes": "SCOPE EXCLUDES REPLIES (submissions page, checked 2026-10-13): \"We do not publish interventions in contemporary debates, or commentaries on contemporary figures - that is, papers whose primary subject is the existing literature.\" Backlog over a year. Costs 0/1000 words; >10,000 words held to higher standard, ~15,000 unpublishable. Do not contact editors (breaks anonymity). Bibliography errors = rejection. Free to publish (library-funded)."
+   }
+  },
+  {
+   "id": "metaphilosophy",
+   "name": "Metaphilosophy",
+   "type": "journal",
+   "language": "en",
+   "url": "https://onlinelibrary.wiley.com/journal/14679973",
+   "ai_status": "disclosure-required",
+   "ai_source": "https://onlinelibrary.wiley.com/page/journal/14679973/homepage/forauthors.html",
+   "ai_policy": "Wiley default plus a journal clause (live 2026-12-16): 'If you used any AI-assisted technologies, you must comply with Wiley's guidelines ... You must disclose exactly what you used and how you used it. Please include this statement in the initial submission of the paper, either in the Acknowledgements section or notes.' AI drafting is not prohibited.",
+   "policy_history": [
+    {
+     "date": "2026-12-16",
+     "event": "First audit: Author Guidelines read live; AI disclosure required at initial submission."
+    }
+   ],
+   "checked": "2026-12-16",
+   "submission": {
+    "portal": "https://authors.wiley.com/journal/META (Wiley ScholarOne)",
+    "account": "Wiley account",
+    "formats": [
+     "docx"
+    ],
+    "anonymized": true,
+    "word_limit": "preference: not longer than 8,000 words",
+    "notes": "Double-blind: anonymize the manuscript and supply a separate title page. Abstract at the start; references as an alphabetical list, author-date (Chicago). No unsolicited book reviews. Wants papers 'of interest to a wide philosophical audience'. No special reply category - critical discussions go in as regular articles. PhilArchive pre-prints: can (post-prints 2-year embargo)."
+   }
+  },
+  {
+   "id": "inquiry",
+   "name": "Inquiry: An Interdisciplinary Journal of Philosophy",
+   "type": "journal",
+   "language": "en",
+   "url": "https://www.tandfonline.com/journals/sinq20",
+   "ai_status": "disclosure-required",
+   "ai_source": "https://www.tandfonline.com/action/authorSubmission?show=instructions&journalCode=sinq20",
+   "ai_policy": "Taylor & Francis default. Inquiry's instructions (live 2026-12-16) require a 'Declaration of generative AI use': 'a statement disclosing whether and how generative AI has been used in the research and manuscript preparation process'. The publisher policy's listed permitted uses (idea exploration, copyediting, translation, literature classification, coding) do not name drafting, and uses replacing 'core author responsibilities (e.g., unedited text generation...)' 'may be subject to editorial investigation' - grey for LLM-drafted prose.",
+   "policy_history": [
+    {
+     "date": "2026-12-16",
+     "event": "First audit of the journal's own instructions page."
+    }
+   ],
+   "checked": "2026-12-16",
+   "submission": {
+    "portal": "https://rp.tandfonline.com/submission/create?journalCode=SINQ",
+    "account": "T&F account",
+    "formats": [
+     "docx"
+    ],
+    "anonymized": true,
+    "notes": "Double-anonymous ('if you have shared an earlier version ... on a preprint server ... anonymity cannot be guaranteed'). 'There are no word limits for papers in this journal.' Unstructured abstract of 200 words; 3-6 keywords. The instructions list no discussion/reply article type (published 'Reply to X' pieces exist but appear to be arranged). Hanno Sauer's 'The end of history' and his rejoinder appeared here. PhilArchive: publisher's PDF, post-prints and pre-prints all can."
+   }
+  },
+  {
+   "id": "ejp",
+   "name": "European Journal of Philosophy",
+   "type": "journal",
+   "language": "en",
+   "url": "https://onlinelibrary.wiley.com/journal/14680378",
+   "ai_status": "disclosure-required",
+   "ai_source": "https://onlinelibrary.wiley.com/page/journal/14680378/homepage/forauthors.html",
+   "ai_policy": "Wiley publisher default (disclosure of AI assistance; AI cannot be an author). No journal-specific AI clause on the live guidelines page (2026-12-16).",
+   "policy_history": [
+    {
+     "date": "2026-12-16",
+     "event": "First audit: created after discovering EJP is a Wiley journal; guidelines read live."
+    }
+   ],
+   "checked": "2026-12-16",
+   "submission": {
+    "portal": "http://mc.manuscriptcentral.com/ejop (ScholarOne)",
+    "account": "ScholarOne account",
+    "formats": [
+     "docx"
+    ],
+    "anonymized": true,
+    "word_limit": "no strict limit; norm around 9,000 words; more than 12,000 unusual",
+    "notes": "'EJP does not normally publish short replies or discussion notes.' One submission per author in any twelve-month period. Triple-blind: 'remove all identifying information including personal acknowledgements from manuscripts, titles, abstracts, running heads and response letters'. Published by Wiley (not T&F). Ginsborg 2025 (the Mark Sacks Lecture) appeared here. PhilArchive pre-prints: can (post-prints 2-year embargo)."
+   }
+  },
+  {
+   "id": "analysis",
+   "name": "Analysis",
+   "type": "journal",
+   "language": "en",
+   "url": "https://academic.oup.com/analysis",
+   "ai_status": "disclosure-required",
+   "ai_source": "https://academic.oup.com/analysis/pages/general_instructions",
+   "ai_policy": "OUP journals policy (see the 'mind-analysis' entry, read live 2026-12-16): disclose AI use in the cover letter and Acknowledgements; 'substantially editing, rewriting, or reorganizing text using AI' is permitted with disclosure. Analysis's instructions add no journal-specific AI clause.",
+   "policy_history": [
+    {
+     "date": "2026-12-16",
+     "event": "First audit: instructions to authors read live."
+    }
+   ],
+   "checked": "2026-12-16",
+   "submission": {
+    "portal": "see instructions (OUP submission system)",
+    "account": "OUP account",
+    "formats": [
+     "docx"
+    ],
+    "anonymized": true,
+    "word_limit": "absolute 4,000 words including footnotes, excluding bibliography",
+    "notes": "'Shorter papers are preferred to longer papers.' Abstract up to 150 words; 4-6 keywords required; double-spaced; keep footnotes to a minimum. PhilArchive pre-prints: can, only prior to acceptance, with the publisher's set statement."
+   }
+  },
+  {
+   "id": "res-philosophica",
+   "name": "Res Philosophica",
+   "type": "journal",
+   "language": "en",
+   "url": "https://www.resphilosophica.org/",
+   "ai_status": "no-stated-policy",
+   "ai_source": "https://www.resphilosophica.org/policies/",
+   "ai_policy": "No AI policy. The Journal Policies page (live 2026-12-16) lists only Anonymous Review, Conflict of Interest, Guest Editors, Copyright and Privacy ('All relevant policies will be posted here'). Disclose AI assistance anyway, in the cover letter (the manuscript itself must be anonymous).",
+   "policy_history": [
+    {
+     "date": "2026-12-16",
+     "event": "First audit: policies and submission pages read live; no AI policy posted."
+    }
+   ],
+   "checked": "2026-12-16",
+   "submission": {
+    "portal": "upload form reached via https://www.resphilosophica.org/submissions/instructions/",
+    "account": "n/a",
+    "formats": [
+     "pdf",
+     "docx"
+    ],
+    "anonymized": true,
+    "word_limit": "full-length articles normally not longer than 12,000 words incl. footnotes; discussion pieces not longer than 4,000 words",
+    "notes": "'The journal also publishes short, focused discussion pieces not longer than 4,000 words.' Strict blind review ('Submissions that are not so prepared will be rejected'): no cover page, no self-identifying text. Any standard style at submission; Chicago on acceptance. PhilArchive pre-prints: can (post-prints 12-month embargo)."
    }
   }
  ]

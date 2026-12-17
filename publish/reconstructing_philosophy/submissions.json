@@ -1,0 +1,44 @@
+{
+  "article": "reconstructing_philosophy",
+  "updated": "2026-12-16",
+  "submissions": [
+    {
+      "venue": "philarchive",
+      "status": "planned",
+      "history": [
+        {
+          "date": "2026-12-16",
+          "event": "manuscript staged for PhilArchive (18-page PDF via phil-format); references verified; not submitted",
+          "method": "n/a",
+          "confirmation": null
+        },
+        {
+          "date": "2026-12-16",
+          "event": "phil-archive form filled in the browser (type, status, title, author, language, abstract, PDF upload, 4 categories, 7 keywords) and HELD at the final gate; owner asked for the full phil-polish pass before depositing",
+          "method": "browser-auto",
+          "confirmation": "venue-philarchive/shots/01-duplicate-check.png, 02-form-part1..7.png"
+        },
+        {
+          "date": "2026-12-16",
+          "event": "polished manuscript (pass 2) staged and placed on the form: 16-page PDF uploaded (240,287 bytes, 'File uploaded'), polished abstract (1,812 chars incl. the relation line), 6 keywords, 4 categories. Form COMPLETE and HELD unsubmitted at the final gate - owner asked twice for a go-ahead, no answer yet",
+          "method": "n/a",
+          "confirmation": null
+        },
+        {
+          "date": "2026-12-16",
+          "event": "owner instructed HOLD (to read the polished text first). Form left filled and UNSENT in the open browser tab; verified intact afterwards (signed in, PDF 240,287 bytes 'File uploaded', abstract 1,812 chars, 6 keywords, 4 categories)",
+          "method": "n/a",
+          "confirmation": null
+        },
+        {
+          "date": "2026-12-16",
+          "event": "owner reported that the polished abstract no longer cited Hanno Sauer. Author's abstract restored (250 words), PDF rebuilt (240,776 bytes) and the form refilled with it: the previous tab had been closed, so the whole form was re-entered (duplicate check clean again). STILL HELD, NOT SUBMITTED.",
+          "method": "browser-auto",
+          "confirmation": "venue-philarchive/shots/form-part1..7.png"
+        }
+      ],
+      "ai_disclosure_sent": false,
+      "notes": "Target: response to Ginsborg, 'History of Philosophy as a Source of Meaning' (EJP 33 (1) 2025; PhilPapers GINHOP-2). Live policy re-check 2026-12-16: no AI rule, status unchanged (no-stated-policy). Portal is now https://philarchive.org/edit (old /rec/new 404s). HELD AT OWNER'S REQUEST - NOT SUBMITTED; resume only on the owner's explicit go-ahead. If the browser tab is closed, the form must be refilled (see venue-philarchive/notes.md, 'Mechanics learned'). After moderation: link the new record on philpapers.org/citations/GINHOP-2."
+    }
+  ]
+}

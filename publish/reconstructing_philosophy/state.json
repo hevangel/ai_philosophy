@@ -1,0 +1,48 @@
+{
+  "article": "reconstructing_philosophy",
+  "title": "Reconstructing Philosophy: Artificial Intelligence, Epistemic Efficiency, and the Case Against Historical Necessity",
+  "source": "articles/reconstructing_philosophy/index.md",
+  "updated": "2026-12-16T23:59:00Z",
+  "polish": {
+    "status": "done",
+    "language": "en",
+    "word_count": {
+      "source_body": 5158,
+      "deposit_body": 6508,
+      "deposit_total": 7223,
+      "abstract": 250,
+      "references": 15
+    },
+    "runs": [
+      {
+        "date": "2026-12-16",
+        "focus": "pass 1 - deposit pass (SUPERSEDED)",
+        "summary": "References verified, byline/keywords/author-date citations inserted, one paraphrase corrected, Acknowledgements added; argument and prose untouched (5,540 body words). Superseded by pass 2 at the owner's direction the same day."
+      },
+      {
+        "date": "2026-12-16",
+        "focus": "pass 2 - phil-polish: structure, objections, scholarly apparatus, language",
+        "summary": "One-sentence paragraphs consolidated into journal paragraphs (316 of 336 body sentences kept verbatim, none dropped). Road map + definitions added (sec. 1). Objections expanded 5 -> 7 plus an in-place reply in sec. 6, each answering an objection Ginsborg actually raises (pp. 11-15 of her paper). Fairness repair in sec. 2 (she also defends the three standard rationales). Page-precise citations throughout from the EarlyView PDF. References 7 -> 15, all verified via Crossref/publisher pages. Abstract cut to 231 words; 6 keywords. 5,158 -> 6,508 body words. New argumentative material flagged for owner acceptance in polish-notes.md."
+      },
+      {
+        "date": "2026-12-16",
+        "focus": "correction - abstract restored",
+        "summary": "Owner caught that the polished abstract no longer named Hanno Sauer. The first polished abstract had dropped two of the author's sentences (the Sauer sentence and the calculus analogy). Restored the site abstract verbatim except for three word-count trims (250 words); rebuilt DOCX/PDF (16 pages); refilled the held PhilArchive form. Not submitted."
+      }
+    ]
+  },
+  "conversions": {
+    "philarchive": {
+      "status": "done",
+      "artifacts": [
+        "venue-philarchive/manuscript.md",
+        "venue-philarchive/manuscript.docx",
+        "venue-philarchive/manuscript.pdf",
+        "venue-philarchive/cover-letter.md",
+        "venue-philarchive/ai-disclosure.md",
+        "venue-philarchive/notes.md"
+      ],
+      "notes": "Polished version with the author's abstract restored: 16-page PDF via Word COM (240,776 bytes, text-extractable); DOCX metadata clean; byline Horace Chan. Reply relation to Ginsborg GINHOP-2 framed in subtitle + abstract; citation link to be added on philpapers.org/citations/GINHOP-2 after moderation."
+    }
+  }
+}
