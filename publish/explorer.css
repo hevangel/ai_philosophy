@@ -1,0 +1,264 @@
+/* Publications explorer (/publish). Uses the SPA's CSS variables from index.html. */
+
+.pub-shell { margin: 0 auto; }
+.pub-kicker {
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: 0.82rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.pub-hero { margin-bottom: 1.8rem; }
+.pub-hero h1 { font-size: 2rem; margin: 0.3rem 0 0.4rem; line-height: 1.25; }
+.pub-intro { color: var(--muted); font-size: 1.02rem; max-width: 46rem; margin: 0; }
+
+.pub-back {
+  display: inline-block;
+  font-family: var(--sans);
+  font-size: 0.9rem;
+  margin: 0 0 1rem;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  color: var(--accent);
+}
+.pub-back:hover { color: var(--accent-soft); text-decoration: underline; }
+
+/* ---------- index page ---------- */
+
+.pub-index-list { display: flex; flex-direction: column; gap: 1.4rem; }
+.pub-index-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 1.3rem 1.5rem 1.2rem;
+}
+.pub-index-card h2 { margin: 0 0 0.45rem; font-size: 1.18rem; line-height: 1.4; }
+.pub-index-card h2 a { color: var(--text); }
+.pub-index-card h2 a:hover { color: var(--accent); text-decoration: none; }
+.pub-meta {
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: 0.82rem;
+  margin-bottom: 0.55rem;
+}
+.pub-date { letter-spacing: 0.03em; }
+.pub-chips { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.5rem; }
+.pub-chip {
+  display: inline-block;
+  font-family: var(--sans);
+  font-size: 0.76rem;
+  border-radius: 999px;
+  padding: 0.14rem 0.6rem;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  background: var(--bg);
+}
+a.pub-chip { color: var(--text); }
+a.pub-chip:hover { text-decoration: none; border-color: var(--accent); color: var(--accent); }
+.pub-chip-ok { border-color: rgba(64, 122, 71, 0.55); color: #3d7045; background: rgba(64, 122, 71, 0.08); }
+.pub-chip-sent { border-color: rgba(70, 96, 150, 0.5); color: #44618f; background: rgba(70, 96, 150, 0.08); }
+.pub-chip-prep { color: var(--muted); }
+html[data-theme="dark"] .pub-chip-ok { color: #8fc796; }
+html[data-theme="dark"] .pub-chip-sent { color: #9db8e4; }
+.pub-reply-line { font-size: 0.92rem; margin: 0.2rem 0 0.4rem; }
+.pub-reply-line span {
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-right: 0.3rem;
+}
+.pub-summary { color: var(--muted); font-size: 0.95rem; line-height: 1.6; margin: 0.3rem 0 0.8rem; }
+.pub-read { font-family: var(--sans); font-size: 0.9rem; }
+
+/* ---------- paper page: two-panel layout ---------- */
+
+.pub-cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 2rem;
+  align-items: start;
+}
+.pub-head { margin-bottom: 1.4rem; }
+.pub-head h1 { font-size: 1.7rem; line-height: 1.3; margin: 0.7rem 0 0.4rem; }
+.pub-head .pub-chips { margin-bottom: 0.6rem; }
+.pub-reply-banner {
+  border-left: 3px solid var(--accent);
+  background: var(--panel);
+  border-radius: 0 6px 6px 0;
+  padding: 0.6rem 0.9rem;
+  margin-top: 0.8rem;
+}
+.pub-reply-kicker {
+  display: block;
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 0.15rem;
+}
+.pub-reply-title { font-style: italic; }
+html[lang="zh-HK"] .pub-reply-title { font-style: normal; }
+.pub-reply-meta { color: var(--muted); font-size: 0.9rem; }
+
+.pub-body { font-size: 1.03rem; }
+.pub-body h1, .pub-body h2, .pub-body h3, .pub-body h4 { line-height: 1.3; }
+.pub-body h2 { border-bottom: 1px solid var(--line); padding-bottom: 0.25rem; }
+
+.pub-side {
+  position: sticky;
+  top: 4.2rem;
+  max-height: calc(100vh - 5rem);
+  overflow-y: auto;
+  border-left: 1px solid var(--line);
+  padding-left: 1.5rem;
+  scrollbar-width: thin;
+}
+
+/* ---------- right panel cards ---------- */
+
+.pub-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.9rem 1rem;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+}
+.pub-card h4 {
+  margin: 0 0 0.5rem;
+  font-size: 0.8rem;
+  font-family: var(--sans);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+.pub-card h5 {
+  margin: 0.6rem 0 0.25rem;
+  font-size: 0.78rem;
+  font-family: var(--sans);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+.pub-bib { margin: 0; line-height: 1.55; font-size: 0.88rem; }
+.pub-card-title { font-style: italic; margin: 0.1rem 0; }
+html[lang="zh-HK"] .pub-card-title { font-style: normal; }
+.pub-card-meta { color: var(--muted); margin: 0.1rem 0 0.5rem; font-size: 0.85rem; }
+.pub-ref-note { color: var(--muted); font-size: 0.85rem; margin: 0.5rem 0 0; }
+.pub-chapter { margin-top: 0.6rem; }
+.pub-chapter p { margin: 0; font-size: 0.86rem; line-height: 1.55; color: var(--text); }
+
+.pub-downloads { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.pub-card-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.3rem; }
+.pub-btn {
+  display: inline-block;
+  font-family: var(--sans);
+  font-size: 0.84rem;
+  background: var(--accent);
+  color: #fff;
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  padding: 0.3rem 0.7rem;
+  cursor: pointer;
+  text-decoration: none;
+}
+.pub-btn:hover { background: var(--accent-soft); border-color: var(--accent-soft); color: #fff; text-decoration: none; }
+.pub-btn-ghost { background: transparent; color: var(--accent); }
+.pub-btn-ghost:hover { background: var(--bg); color: var(--accent-soft); }
+
+.pub-venue-row { padding: 0.55rem 0; border-top: 1px solid var(--line); }
+.pub-venue-row:first-of-type { border-top: 0; padding-top: 0.1rem; }
+.pub-venue-name { font-weight: 600; margin-bottom: 0.2rem; display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap; }
+.pub-venue-note { color: var(--muted); font-size: 0.84rem; line-height: 1.5; margin-bottom: 0.25rem; }
+.pub-venue-actions { margin-top: 0.25rem; }
+.pub-venue-link { font-family: var(--sans); font-size: 0.82rem; }
+
+.pub-ref-list { list-style: none; margin: 0; padding: 0; }
+.pub-ref-list li { border-top: 1px solid var(--line); }
+.pub-ref-list li:first-child { border-top: 0; }
+.pub-ref-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: 0;
+  padding: 0.45rem 0.15rem;
+  font: inherit;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: var(--text);
+  cursor: pointer;
+}
+.pub-ref-item:hover { color: var(--accent); }
+.pub-ref-item:hover span:first-child { text-decoration: underline; }
+.pub-ref-flag {
+  font-family: var(--sans);
+  font-size: 0.7rem;
+  color: #3d7045;
+  border: 1px solid rgba(64, 122, 71, 0.55);
+  border-radius: 999px;
+  padding: 0.05rem 0.45rem;
+  white-space: nowrap;
+}
+html[data-theme="dark"] .pub-ref-flag { color: #8fc796; }
+
+/* in-text citation links (rendered as buttons) */
+.pub-cite {
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  color: var(--accent);
+  cursor: pointer;
+  border-bottom: 1px dotted var(--accent);
+  text-decoration: none;
+}
+.pub-cite:hover { color: var(--accent-soft); border-bottom-style: solid; }
+
+/* reference body inside the right panel */
+.pub-ref-body {
+  font-size: 0.86rem;
+  line-height: 1.6;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.9rem 1rem;
+  max-height: none;
+}
+.pub-ref-body h1 { font-size: 1.05rem; margin: 0.4rem 0 0.2rem; }
+.pub-ref-body h2 { font-size: 0.95rem; border-bottom: 0; margin: 1.1rem 0 0.3rem; }
+.pub-ref-body h3, .pub-ref-body h4 { font-size: 0.9rem; }
+.pub-ref-body p { margin: 0.55rem 0; }
+.pub-ref-body img { max-width: 100%; }
+
+.pub-status { color: var(--muted); font-style: italic; padding: 1rem 0; }
+html[lang="zh-HK"] .pub-status { font-style: normal; }
+
+/* ---------- responsive ---------- */
+
+@media (max-width: 1020px) {
+  .pub-cols { grid-template-columns: 1fr; }
+  .pub-side {
+    position: static;
+    max-height: none;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+    padding-left: 0;
+    padding-top: 1.2rem;
+    margin-top: 1rem;
+  }
+}
+@media (max-width: 640px) {
+  .pub-hero h1 { font-size: 1.6rem; }
+  .pub-head h1 { font-size: 1.4rem; }
+  .pub-index-card { padding: 1rem; }
+}

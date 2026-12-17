@@ -1,9 +1,10 @@
-# publish/ — Journal & Preprint Submission Pipeline
+# publish/ — Journal & Preprint Submission Pipeline (and the site's Publications section)
 
 Working space for submitting the owner's AI-co-authored philosophy writing to journals and
-preprint servers (English and Chinese). **This folder is NOT site content — never register it
-in `content.json`, never serve it on the website.** It contains manuscripts being prepared for
-external submission, not published web pages.
+preprint servers (English and Chinese), **and since 2026-12-16 the data behind the site's
+Publications section** (`/publish`, rendered by `publish/explorer.js`). The submission
+tracking below stays the pipeline's source of truth; the site-facing registry
+`publish/papers.json` is derived from it and must be updated alongside it.
 
 ## The five skills
 
@@ -32,6 +33,8 @@ One sub-folder per article, named after the article slug:
 publish/
   venues.json                    ← venue database (both AI-banned and AI-allowed lists)
   README.md                      ← this file
+  papers.json                    ← site-facing registry for the /publish explorer (see below)
+  explorer.js / explorer.css     ← the SPA's Publications explorer (loaded by index.html)
   <article-slug>/
     state.json                   ← current work state of polish/conversion for this article
     submissions.json             ← submission tracking log for this article
@@ -44,7 +47,24 @@ publish/
       ai-disclosure.md           ← statement matched to that venue's policy
       blinded-manuscript.docx    ← double-blind version where required
       notes.md                   ← venue-specific tailoring notes
+    references/                  ← reply papers only: downloaded open-access copies of the
+                                   target paper and its reference materials (PDF + markdown
+                                   conversion each); books instead record which chapter the
+                                   manuscript uses in papers.json
 ```
+
+## Site-facing registry (`papers.json`)
+
+When a paper is ready to appear on the site (or its status changes), update
+`publish/papers.json`: one entry per paper carrying `manuscript` (which md is shown on the
+left panel, which pdf/docx are downloadable), `venues` (status + public record URL), `reply_to`
+context for rebuttals, `bibliography`, and `references`. Each reference has `cite` (JS regex
+sources the explorer uses to link in-text citations), `full` (bibliographic entry), `url`,
+and — where an open-access copy was legally obtainable — local `pdf`/`md` files under
+`references/`. Paywalled works get citation + outlink only; never re-host a copy from a
+piracy mirror. Convert PDFs to markdown with `py -3 -I sratchpad/publish_refs/convert_refs.py`.
+The titles/summaries shown on the site (incl. `title_zh`/`summary_zh`) live in `content.json`
+under the `publish` section — keep the two in sync.
 
 ## JSON schemas
 

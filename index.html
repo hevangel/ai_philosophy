@@ -346,6 +346,7 @@ gtag('config', 'G-QQXX5SHEHH', { send_page_view: false });
   var contentPromise = null;
   var popcultPromise = null;
   var readingsPromise = null;
+  var publishPromise = null;
   var currentContent = null;
 
   var lang = document.documentElement.dataset.lang === 'zh' ? 'zh' : 'en';
@@ -448,6 +449,27 @@ gtag('config', 'G-QQXX5SHEHH', { send_page_view: false });
       });
     }
     return readingsPromise;
+  }
+
+  function getPublishExplorer() {
+    if (window.PublishExplorer) return Promise.resolve(window.PublishExplorer);
+    if (!publishPromise) {
+      var css = document.createElement('link');
+      css.rel = 'stylesheet';
+      css.href = appUrl('publish/explorer.css');
+      document.head.appendChild(css);
+      publishPromise = new Promise(function (resolve, reject) {
+        var script = document.createElement('script');
+        script.src = appUrl('publish/explorer.js');
+        script.onload = function () {
+          if (window.PublishExplorer) resolve(window.PublishExplorer);
+          else reject(new Error('Explorer script loaded without registering'));
+        };
+        script.onerror = function () { reject(new Error('Explorer script failed to load')); };
+        document.head.appendChild(script);
+      });
+    }
+    return publishPromise;
   }
 
   // Pick the field for the active language, falling back to the English value.
@@ -634,7 +656,9 @@ gtag('config', 'G-QQXX5SHEHH', { send_page_view: false });
         ? appUrl('popcult')
         : item.kind === 'readings-kb'
           ? appUrl('readings')
-          : appUrl('read/' + esc(sectionId) + '/' + esc(item.slug));
+          : item.kind === 'publish-paper'
+            ? appUrl('publish/' + encodeURIComponent(item.slug))
+            : appUrl('read/' + esc(sectionId) + '/' + esc(item.slug));
       return (
         '<article class="card">' +
           '<a href="' + itemHref + '">' +
@@ -677,7 +701,9 @@ gtag('config', 'G-QQXX5SHEHH', { send_page_view: false });
 
   function setNav(activeId, sections) {
     topnav.innerHTML = sections.map(function (s) {
-      return '<a href="' + appUrl('section/' + esc(s.id)) + '"' + (s.id === activeId ? ' class="active"' : '') + '>' + esc(L(s, 'name')) + '</a>';
+      // Sections with dedicated explorers link to their own route, not /section/.
+      var href = s.kind === 'publish-index' ? appUrl('publish') : appUrl('section/' + esc(s.id));
+      return '<a href="' + href + '"' + (s.id === activeId ? ' class="active"' : '') + '>' + esc(L(s, 'name')) + '</a>';
     }).join('');
   }
 
@@ -769,6 +795,7 @@ gtag('config', 'G-QQXX5SHEHH', { send_page_view: false });
   function routeSection(content, sectionId) {
     var section = content.sections.filter(function (s) { return s.id === sectionId; })[0];
     if (!section) return routeHome(content);
+    if (section.kind === 'publish-index') return routePublish(content, ['publish']);
     setNav(sectionId, content.sections);
     setTitle(L(section, 'name'));
     showStatus(t('loading'));
@@ -858,6 +885,20 @@ gtag('config', 'G-QQXX5SHEHH', { send_page_view: false });
     }).catch(function (error) { showError(error.message); });
   }
 
+  function routePublish(content, parts) {
+    return getPublishExplorer().then(function (explorer) {
+      return explorer.route(parts, {
+        app: app,
+        appUrl: appUrl,
+        content: content,
+        setNav: function (activeId) { setNav(activeId, content.sections); },
+        setTitle: setTitle,
+        showStatus: showStatus,
+        showError: showError
+      });
+    }).catch(function (error) { showError(error.message); });
+  }
+
   // ---------- router ----------
 
   // Route parts from the clean path (e.g. /ai_philosophy/read/<s>/<slug> →
@@ -881,6 +922,7 @@ gtag('config', 'G-QQXX5SHEHH', { send_page_view: false });
       if (parts[0] === '') return routeHome(content);
       if (parts[0] === 'popcult') return routePopcult(content, parts);
       if (parts[0] === 'readings') return routeReadings(content, parts);
+      if (parts[0] === 'publish') return routePublish(content, parts);
       if (parts[0] === 'section' && parts[1]) return routeSection(content, parts[1]);
       if (parts[0] === 'read' && parts[1] && parts[2]) return routeRead(content, parts[1], parts[2]);
       if (parts[0] === 'md' && parts.slice(1).join('/')) return routeMd(content, parts.slice(1).join('/'));

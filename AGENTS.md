@@ -18,11 +18,14 @@ Content lives in four kinds of folders:
 - `research/` — projects where AI reads and organizes source material into markdown.
 - `sratchpad/` — scratch space (note the spelling). Working files, drafts, downloads, scripts.
   **Never displayed by the site; never reference it from `content.json` or move site content into it.**
-- `publish/` — journal/preprint submission pipeline for the owner's AI-co-authored writing.
-  Venue AI-policy database (`publish/venues.json`, keeps BOTH the AI-banned and AI-allowed
-  lists with dated policy histories), plus one sub-folder per article with `state.json`,
-  `submissions.json`, polished manuscripts, and per-venue artifacts. **Not site content —
-  never register it in `content.json`.** Schemas and workflow: `publish/README.md`.
+- `publish/` — journal/preprint submission pipeline for the owner's AI-co-authored writing
+  **and, since 2026-12-16, the site's Publications section**. Venue AI-policy database
+  (`publish/venues.json`, keeps BOTH the AI-banned and AI-allowed lists with dated policy
+  histories), plus one sub-folder per article with `state.json`, `submissions.json`, polished
+  manuscripts, per-venue artifacts, and (for reply papers) a `references/` folder holding
+  downloaded open-access copies of the target paper and its reference materials.
+  `publish/papers.json` is the site-facing registry the explorer reads. Schemas and workflow:
+  `publish/README.md`.
 
 ## Linked projects
 
@@ -129,6 +132,21 @@ it really is.**
   `scratchpad/readings_kb/index-full.md`, the full catalogue tables (per-entry one-line
   notes, pilot flags, book catalogue annotations) that the published index.md no longer
   carries.
+- The `publish` section (formerly `research`) is a third dedicated explorer:
+  `/publish` lists every paper in `publish/papers.json` with venue status and links, and
+  `/publish/<slug>` shows the manuscript (left panel) against a sticky reference panel
+  (right). In-text citations in the rendered manuscript are linked client-side by
+  `publish/explorer.js` from each reference's `cite` regexes; clicking one opens that
+  reference in the right panel — bibliography, source links, PDF download, and (when an
+  open-access copy was obtained) the converted markdown of the cited work. Books show
+  which chapter to consult instead. The section is registered in `content.json` with
+  `kind: "publish-index"`; its items carry `kind: "publish-paper"` and link to
+  `/publish/<slug>`. Titles/summaries (`title_zh`, `summary_zh`) live in `content.json`
+  as usual; venue status, bibliography, reply context, and references live in
+  `publish/papers.json` — update both when adding a paper, and keep `state.json` /
+  `submissions.json` (the pipeline's source of truth) in sync. Reference markdown is
+  regenerated with `py -3 -I sratchpad/publish_refs/convert_refs.py` (manifest-driven
+  PyMuPDF conversion; page markers map to printed journal pagination where known).
 - Markdown is rendered client-side by `marked` + `DOMPurify` (loaded from jsDelivr CDN).
 - Routing uses the History API with clean paths: `/ai_philosophy/` home,
   `/ai_philosophy/section/<id>`, `/ai_philosophy/read/<section>/<slug>`, `/ai_philosophy/md/<path>`

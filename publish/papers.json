@@ -1,0 +1,477 @@
+{
+  "_readme": [
+    "Site-facing registry for the publish section (route /publish). Generated and maintained",
+    "alongside publish/<slug>/state.json + submissions.json, which stay the pipeline source of",
+    "truth for submission status; this file carries what the website shows.",
+    "Per paper: venues (status + public link), manuscript files (md shown on the left panel,",
+    "pdf downloadable), reply_to context, bibliography, and references.",
+    "Each reference: id, `cite` (JS regex sources used by the explorer to link in-text citations),",
+    "`full` (bibliographic entry), `url` (canonical/DOI/record link), `type` (paper|book|chapter|web),",
+    "and where obtained: local `pdf`/`md` files under publish/<slug>/references/. References whose",
+    "copyrighted text has no open-access copy carry only the citation and an outlink.",
+    "`chapter` describes which part of a book/chapter the manuscript actually uses."
+  ],
+  "updated": "2026-12-16",
+  "venues": {
+    "philarchive": { "name": "PhilArchive", "url": "https://philarchive.org/", "note": "open-access preprint server, moderated by the PhilPapers editors" },
+    "eujap": { "name": "European Journal of Analytic Philosophy (EUJAP)", "url": "https://eujap.uniri.hr/" },
+    "aipc2026": { "name": "AI Philosophy Competition 2026", "url": "https://aicomp.substack.com/", "note": "Goodsell/Thornley for Forethought Research, run on OpenReview" }
+  },
+  "papers": [
+    {
+      "slug": "reconstructing_philosophy",
+      "date": "2026-12-16",
+      "author": "Horace Chan",
+      "manuscript": {
+        "md": "publish/reconstructing_philosophy/venue-philarchive/manuscript.md",
+        "pdf": "publish/reconstructing_philosophy/venue-philarchive/manuscript.pdf",
+        "docx": "publish/reconstructing_philosophy/venue-philarchive/manuscript.docx",
+        "pages": 16,
+        "words_body": 6508,
+        "note": "PhilArchive deposit version (16-page PDF produced for the staged deposit)."
+      },
+      "venues": [
+        {
+          "id": "philarchive",
+          "status": "planned",
+          "status_label": "Staged for deposit",
+          "record_url": null,
+          "date": "2026-12-16",
+          "note": "Manuscript and metadata prepared; awaiting the owner's go-ahead at the final gate. Policy re-checked 2026-12-16: no stated AI rule."
+        }
+      ],
+      "reply_to": {
+        "label": "A Response to Hannah Ginsborg's “History of Philosophy as a Source of Meaning”",
+        "author": "Hannah Ginsborg",
+        "title": "History of Philosophy as a Source of Meaning",
+        "venue": "European Journal of Philosophy 33(1), 2025 (the Mark Sacks Lecture)",
+        "url": "https://philpapers.org/rec/GINHOP-2",
+        "doi": "https://doi.org/10.1111/ejop.13060",
+        "ref": "ginsborg-2025",
+        "note": "The reply relation will be registered on the PhilPapers citations page for GINHOP-2 once the deposit is live."
+      },
+      "bibliography": "Chan, Horace. 2026. “Reconstructing Philosophy: Artificial Intelligence, Epistemic Efficiency, and the Case Against Historical Necessity.” A response to H. Ginsborg, “History of Philosophy as a Source of Meaning.” Unpublished manuscript (PhilArchive deposit staged 16 December 2026).",
+      "references": [
+        {
+          "id": "ginsborg-2025",
+          "type": "paper",
+          "full": "Ginsborg, H. (2025). History of philosophy as a source of meaning. *European Journal of Philosophy, 33*(1), 3–16. https://doi.org/10.1111/ejop.13060",
+          "url": "https://doi.org/10.1111/ejop.13060",
+          "url_label": "DOI / publisher",
+          "pdf": "publish/reconstructing_philosophy/references/ginsborg-2025.pdf",
+          "md": "publish/reconstructing_philosophy/references/ginsborg-2025.md",
+          "source": "https://philosophy.berkeley.edu/people/page/23",
+          "note": "The paper this manuscript replies to. Author copy hosted by UC Berkeley; printed journal pages 3–16 (page markers in the text match them).",
+          "cite": ["Ginsborg(?:'s)?\\s*\\(?\\s*2025"]
+        },
+        {
+          "id": "sauer-2025",
+          "type": "paper",
+          "full": "Sauer, H. (2025). The end of history. *Inquiry, 68*(7), 1739–1763. https://doi.org/10.1080/0020174X.2022.2124542 (First published online September 19, 2022.)",
+          "url": "https://doi.org/10.1080/0020174X.2022.2124542",
+          "url_label": "DOI / publisher",
+          "pdf": "publish/reconstructing_philosophy/references/sauer-2025.pdf",
+          "md": "publish/reconstructing_philosophy/references/sauer-2025.md",
+          "source": "https://research-portal.uu.nl/en/publications/the-end-of-history",
+          "note": "The critique of the philosophical value of historical study that Ginsborg answers — the debate this paper enters. Accepted-manuscript copy from the Utrecht University research portal (markers show its own pagination, not the journal's).",
+          "cite": ["Sauer(?:'s)?\\s*\\(?\\s*2025"]
+        },
+        {
+          "id": "sauer-2026",
+          "type": "paper",
+          "full": "Sauer, H. (2026). The ends of history: A reply to Sauer. *Inquiry, 69*(4), 2275–2285. https://doi.org/10.1080/0020174X.2023.2190771 (First published online March 20, 2023.)",
+          "url": "https://doi.org/10.1080/0020174X.2023.2190771",
+          "url_label": "DOI / publisher (open access, CC BY-NC)",
+          "pdf": "publish/reconstructing_philosophy/references/sauer-2026.pdf",
+          "md": "publish/reconstructing_philosophy/references/sauer-2026.md",
+          "source": "https://www.tandfonline.com/doi/full/10.1080/0020174X.2023.2190771",
+          "note": "Sauer's self-reply, critically reassessing the breadth of his earlier argument.",
+          "cite": ["Sauer(?:'s)?\\s*\\(?\\s*2026"]
+        },
+        {
+          "id": "antognazza-2015",
+          "type": "paper",
+          "full": "Antognazza, M. R. (2015). The benefit to philosophy of the study of its history. *British Journal for the History of Philosophy, 23*(1), 161–184. https://doi.org/10.1080/09608788.2014.974020",
+          "url": "https://doi.org/10.1080/09608788.2014.974020",
+          "url_label": "DOI / publisher",
+          "pdf": "publish/reconstructing_philosophy/references/antognazza-2015.pdf",
+          "md": "publish/reconstructing_philosophy/references/antognazza-2015.md",
+          "source": "https://kclpure.kcl.ac.uk/",
+          "note": "The family of pro-history arguments Ginsborg belongs to. Green open-access accepted manuscript from King's College London (pagination differs from the printed journal).",
+          "cite": ["Antognazza(?:'s)?\\s*\\(?\\s*2015"]
+        },
+        {
+          "id": "glock-2008",
+          "type": "paper",
+          "full": "Glock, H.-J. (2008). Analytic philosophy and history: A mismatch? *Mind, 117*(468), 867–897. https://doi.org/10.1093/mind/fzn055",
+          "url": "https://doi.org/10.1093/mind/fzn055",
+          "url_label": "DOI / publisher (OUP)",
+          "extra_links": [ { "label": "PhilPapers record", "url": "https://philpapers.org/rec/GLOAPA-2" } ],
+          "note": "Cited (§2) as the position closest to this paper's: history can benefit philosophy without being essential to it. No open-access copy found — the panel links to the publisher instead.",
+          "cite": ["Glock(?:'s)?\\s*\\(?\\s*2008"]
+        },
+        {
+          "id": "rorty-1984",
+          "type": "chapter",
+          "full": "Rorty, R. (1984). The historiography of philosophy: Four genres. In R. Rorty, J. B. Schneewind, & Q. Skinner (Eds.), *Philosophy in history: Essays on the historiography of philosophy* (pp. 49–75). Cambridge University Press.",
+          "url": "https://www.cambridge.org/core/books/philosophy-in-history/historiography-of-philosophy-four-genres/1CAE04EBA26041E43FDCACC6BD2A9BB2",
+          "url_label": "DOI / publisher (CUP)",
+          "chapter": "Chapter: “The historiography of philosophy: Four genres”, pp. 49–75 of *Philosophy in History* (CUP, 1984). Rorty's four genres are historical reconstruction, rational reconstruction, Geistesgeschichte, and doxography; §3 of the manuscript takes rational reconstruction — which still takes a past thinker's text as its object — as its contrast case.",
+          "note": "No open-access copy of the chapter was found; the DOI resolves to the CUP book page.",
+          "cite": ["Rorty(?:'s)?\\s*\\(?\\s*1984"]
+        },
+        {
+          "id": "freudenthal-1973",
+          "type": "book",
+          "full": "Freudenthal, H. (1973). *Mathematics as an educational task*. Dordrecht: D. Reidel.",
+          "url": "https://search.worldcat.org/search?q=Mathematics+as+an+educational+task+Freudenthal",
+          "url_label": "WorldCat search",
+          "chapter": "Source of “guided reinvention” (§7): Freudenthal's proposal that students be guided to re-invent mathematics for themselves along paths the inventor could have taken. The concept is introduced and developed across the volume — the relevant discussions are gathered under “reinvention” in the book's index, with the programmatic statement in its opening chapter on the educational task.",
+          "note": "Out-of-print monograph; no open-access copy. The WorldCat search locates library copies.",
+          "cite": ["Freudenthal(?:'s)?\\s*\\(?\\s*1973"]
+        },
+        {
+          "id": "chi-1989",
+          "type": "paper",
+          "full": "Chi, M. T. H., Bassok, M., Lewis, M. W., Reimann, P., & Glaser, R. (1989). Self-explanations: How students study and use examples in learning to solve problems. *Cognitive Science, 13*(2), 145–182. https://doi.org/10.1207/s15516709cog1302_1",
+          "url": "https://doi.org/10.1207/s15516709cog1302_1",
+          "url_label": "DOI / publisher",
+          "pdf": "publish/reconstructing_philosophy/references/chi-1989.pdf",
+          "md": "publish/reconstructing_philosophy/references/chi-1989.md",
+          "source": "https://education.asu.edu/lcl/publications/chi-m-t-h-bassok-m-lewis-m-reimann-p-glaser-r-1989-self-explanations-how-students",
+          "note": "The self-explanation effect (§7): learners who explain worked examples to themselves learn more than those who only receive them. Copy is the author-lab “on-line version” hosted via ASU's Learning & Cognition lab.",
+          "cite": ["Chi\\b(?:'s)?[^.()]{0,30}?\\(?\\s*1989"]
+        },
+        {
+          "id": "kapur-2008",
+          "type": "paper",
+          "full": "Kapur, M. (2008). Productive failure. *Cognition and Instruction, 26*(3), 379–424. https://doi.org/10.1080/07370000802212669",
+          "url": "https://doi.org/10.1080/07370000802212669",
+          "url_label": "DOI / publisher",
+          "pdf": "publish/reconstructing_philosophy/references/kapur-2008.pdf",
+          "md": "publish/reconstructing_philosophy/references/kapur-2008.md",
+          "source": "https://arch.kuleuven.be/studeren/tall/artikels/productive-failure-kapur.pdf",
+          "note": "An existence proof that attempting problems before instruction can beat conventional teaching (§7). Copy hosted by KU Leuven.",
+          "cite": ["Kapur\\b(?:'s)?\\s*\\(?\\s*2008"]
+        },
+        {
+          "id": "kapur-2014",
+          "type": "paper",
+          "full": "Kapur, M. (2014). Productive failure in learning math. *Cognitive Science, 38*(5), 1008–1022. https://doi.org/10.1111/cogs.12107",
+          "url": "https://doi.org/10.1111/cogs.12107",
+          "url_label": "DOI / publisher",
+          "pdf": "publish/reconstructing_philosophy/references/kapur-2014.pdf",
+          "md": "publish/reconstructing_philosophy/references/kapur-2014.md",
+          "source": "https://www.cse.iitk.ac.in/users/se367/14/Readings/",
+          "note": "Two randomized studies of mathematical learning: attempt-first students showed stronger conceptual understanding and transfer (§7). Copy hosted by IIT Kanpur course readings.",
+          "cite": ["Kapur\\b(?:'s)?\\s*\\(?\\s*2014"]
+        },
+        {
+          "id": "kirschner-2006",
+          "type": "paper",
+          "full": "Kirschner, P. A., Sweller, J., & Clark, R. E. (2006). Why minimal guidance during instruction does not work: An analysis of the failure of constructivist, discovery, problem-based, experiential, and inquiry-based teaching. *Educational Psychologist, 41*(2), 75–86. https://doi.org/10.1207/s15326985ep4102_1",
+          "url": "https://doi.org/10.1207/s15326985ep4102_1",
+          "url_label": "DOI / publisher",
+          "pdf": "publish/reconstructing_philosophy/references/kirschner-2006.pdf",
+          "md": "publish/reconstructing_philosophy/references/kirschner-2006.md",
+          "source": "https://itgs.ict.usc.edu/papers/Constructivism_KirschnerEtAl_EP_06.pdf",
+          "note": "The cognitive-load objection to unguided discovery (§7) — which the manuscript answers by proposing guided reconstruction. Copy hosted by the USC Institute for Creative Technologies.",
+          "cite": ["Kirschner\\b[^.()]{0,45}?\\(?\\s*2006"]
+        },
+        {
+          "id": "schwartz-bransford-1998",
+          "type": "paper",
+          "full": "Schwartz, D. L., & Bransford, J. D. (1998). A time for telling. *Cognition and Instruction, 16*(4), 475–522. https://doi.org/10.1207/s1532690xci1604_4",
+          "url": "https://doi.org/10.1207/s1532690xci1604_4",
+          "url_label": "DOI / publisher",
+          "pdf": "publish/reconstructing_philosophy/references/schwartz-bransford-1998.pdf",
+          "md": "publish/reconstructing_philosophy/references/schwartz-bransford-1998.md",
+          "source": "https://aaalab.stanford.edu/papers/time_for_telling.pdf",
+          "note": "Students who first tried to invent solutions understood a subsequent lecture more deeply than students told first (§7). Copy hosted by the authors' Stanford lab.",
+          "cite": ["Schwartz\\b(?:'s)?[^.()]{0,45}?\\(?\\s*1998"]
+        },
+        {
+          "id": "walters-wilder-2023",
+          "type": "paper",
+          "full": "Walters, W. H., & Wilder, E. I. (2023). Fabrication and errors in the bibliographic citations generated by ChatGPT. *Scientific Reports, 13*, Article 14045. https://doi.org/10.1038/s41598-023-41032-5",
+          "url": "https://doi.org/10.1038/s41598-023-41032-5",
+          "url_label": "DOI / publisher (open access)",
+          "pdf": "publish/reconstructing_philosophy/references/walters-wilder-2023.pdf",
+          "md": "publish/reconstructing_philosophy/references/walters-wilder-2023.md",
+          "source": "https://www.nature.com/articles/s41598-023-41032-5",
+          "note": "55% of ChatGPT-3.5's citations and 18% of GPT-4's proved fabricated (§9.4) — the evaluation-cost limit on AI-assisted philosophy. Publisher PDF, CC BY 4.0.",
+          "cite": ["Walters\\b[^.()]{0,35}?\\(?\\s*2023"]
+        },
+        {
+          "id": "williams-2000",
+          "type": "paper",
+          "full": "Williams, B. (2000). Philosophy as a humanistic discipline. *Philosophy, 75*(4), 477–496. https://doi.org/10.1017/S0031819100000632",
+          "url": "https://doi.org/10.1017/S0031819100000632",
+          "url_label": "DOI / publisher (CUP)",
+          "note": "Source of the warning that those ignorant of the history of philosophy repeat it, “not just reinventing the wheel, but reinventing the square wheel” (p. 204) — quoted at second hand through Ginsborg 2025, p. 5 (§9.2). No open-access copy; the quoted sentence is visible in the Ginsborg copy above.",
+          "cite": ["Williams\\b(?:'s)?\\s*\\(?\\s*2000"]
+        },
+        {
+          "id": "toub-2026",
+          "type": "web",
+          "full": "Toub, S. (2026, September 16). Migrating the GitHub Copilot runtime to Rust, using Copilot. *The GitHub Blog*. https://github.blog/ai-and-ml/generative-ai/migrating-the-github-copilot-runtime-to-rust-using-copilot/ (Updated September 23, 2026.)",
+          "url": "https://github.blog/ai-and-ml/generative-ai/migrating-the-github-copilot-runtime-to-rust-using-copilot/",
+          "url_label": "Read on github.blog ↗",
+          "md": "publish/reconstructing_philosophy/references/toub-2026.md",
+          "source": "https://github.blog/ai-and-ml/generative-ai/migrating-the-github-copilot-runtime-to-rust-using-copilot/",
+          "note": "The software-rewrite case study (§5): ~832,000 lines of production Rust, roughly $120,000 of attributed token expenditure and about three weeks of dedicated engineering time. Web essay saved from the GitHub Blog.",
+          "cite": ["Toub\\b(?:'s)?\\s*\\(?\\s*2026"]
+        }
+      ]
+    },
+    {
+      "slug": "value_of_making_and_experiencing",
+      "date": "2026-10-14",
+      "author": "Horace Chan",
+      "manuscript": {
+        "md": "publish/value_of_making_and_experiencing/venue-philarchive/manuscript.md",
+        "pdf": "publish/value_of_making_and_experiencing/venue-philarchive/manuscript.pdf",
+        "docx": "publish/value_of_making_and_experiencing/venue-philarchive/manuscript.docx",
+        "words_body": 7080,
+        "note": "Published PhilArchive deposit version (byline Horace Chan)."
+      },
+      "venues": [
+        {
+          "id": "philarchive",
+          "status": "published",
+          "status_label": "Published (open access)",
+          "record_url": "https://philarchive.org/rec/CHATSI-21",
+          "date": "2026-10-14",
+          "note": "Deposited and moderated the same day. PDF served via philpapers.org/archive/CHATSI-21.pdf; categories suggested for PhilPapers ingestion: Philosophy of Artificial Intelligence + Aesthetics."
+        },
+        {
+          "id": "eujap",
+          "status": "planned",
+          "status_label": "Journal submission planned",
+          "record_url": null,
+          "date": "2026-10-14",
+          "note": "Blinded DOCX staged for EUJAP's Article category; AI policy “allowed”, re-verified 2026-10-13."
+        }
+      ],
+      "reply_to": {
+        "label": "A Reply to Jordan MacKenzie on AI and Valuing Practices",
+        "author": "Jordan MacKenzie",
+        "title": "Fear and Loathing in Silicon Valley: Does AI Threaten Our Valuing Practices?",
+        "venue": "Philosophers' Imprint 26(25), 2026",
+        "url": "https://philpapers.org/rec/MACFAL-5",
+        "doi": "https://doi.org/10.3998/phimp.7153",
+        "ref": "mackenzie-2026",
+        "note": "The reply relation is established through the abstract of the PhilArchive record CHATSI-21."
+      },
+      "bibliography": "Chan, Horace. 2026. “The Summit Is Not the Climb: AI, Creative Value, and the Displacement Fallacy.” A reply to J. MacKenzie, “Fear and Loathing in Silicon Valley: Does AI Threaten Our Valuing Practices?” PhilArchive CHATSI-21, October 14, 2026. https://philarchive.org/rec/CHATSI-21",
+      "references": [
+        {
+          "id": "mackenzie-2026",
+          "type": "paper",
+          "full": "MacKenzie, Jordan. 2026. “Fear and Loathing in Silicon Valley: Does AI Threaten Our Valuing Practices?” *Philosophers' Imprint* 26 (25): 1–13. https://doi.org/10.3998/phimp.7153",
+          "url": "https://doi.org/10.3998/phimp.7153",
+          "url_label": "DOI / publisher (open access)",
+          "pdf": "publish/value_of_making_and_experiencing/references/mackenzie-2026.pdf",
+          "md": "publish/value_of_making_and_experiencing/references/mackenzie-2026.md",
+          "source": "https://journals.publishing.umich.edu/phimp/article/id/7153/",
+          "note": "The paper this manuscript replies to. Publisher PDF (CC BY-NC-ND 4.0) from University of Michigan Publishing; page markers match the printed pagination 1–13.",
+          "cite": ["MacKenzie\\b(?:'s)?\\s*\\(?\\s*2026"]
+        },
+        {
+          "id": "cross-2025",
+          "type": "paper",
+          "full": "Cross, Anthony. 2025. “Tool, Collaborator, or Participant: AI and Artistic Agency.” *The British Journal of Aesthetics* 65 (4): 535–551. https://doi.org/10.1093/aesthj/ayae055",
+          "url": "https://doi.org/10.1093/aesthj/ayae055",
+          "url_label": "DOI / publisher",
+          "pdf": "publish/value_of_making_and_experiencing/references/cross-2025.pdf",
+          "md": "publish/value_of_making_and_experiencing/references/cross-2025.md",
+          "source": "https://philpapers.org/archive/CROTCO-36.pdf",
+          "note": "The production/exploration paradigms of AI art. Author's accepted version from PhilArchive — cite the published version.",
+          "cite": ["Cross\\b(?:'s)?\\s*\\(?\\s*2025"]
+        },
+        {
+          "id": "porter-machery-2024",
+          "type": "paper",
+          "full": "Porter, Brian, and Edouard Machery. 2024. “AI-Generated Poetry Is Indistinguishable from Human-Written Poetry and Is Rated More Favorably.” *Scientific Reports* 14: 26133. https://doi.org/10.1038/s41598-024-76900-1",
+          "url": "https://doi.org/10.1038/s41598-024-76900-1",
+          "url_label": "DOI / publisher (open access)",
+          "pdf": "publish/value_of_making_and_experiencing/references/porter-machery-2024.pdf",
+          "md": "publish/value_of_making_and_experiencing/references/porter-machery-2024.md",
+          "source": "https://www.nature.com/articles/s41598-024-76900-1",
+          "note": "Nonexpert readers could not distinguish AI poems and preferred them — the audience-preference evidence the manuscript's evaluative-relevance principle answers. Publisher PDF, CC BY 4.0.",
+          "cite": ["Porter\\b[^.()]{0,40}?\\(?\\s*2024"]
+        },
+        {
+          "id": "walton-1970",
+          "type": "paper",
+          "full": "Walton, Kendall L. 1970. “Categories of Art.” *The Philosophical Review* 79 (3): 334–367. https://doi.org/10.2307/2183933",
+          "url": "https://philpapers.org/rec/WALCOA-2",
+          "url_label": "PhilPapers record",
+          "extra_links": [ { "label": "JSTOR (DOI)", "url": "https://doi.org/10.2307/2183933" } ],
+          "note": "Groundwork for the manuscript's claim that correct category membership shapes aesthetic perception (§2). Paywalled (JSTOR / Duke UP) — no open-access copy re-hosted here; the PhilPapers record lists access routes.",
+          "cite": ["Walton\\b(?:'s)?\\s*\\(?\\s*1970"]
+        },
+        {
+          "id": "hellekson-2009",
+          "type": "paper",
+          "full": "Hellekson, Karen. 2009. “A Fannish Field of Value: Online Fan Gift Culture.” *Cinema Journal* 48 (4): 113–118. https://doi.org/10.1353/cj.0.0140",
+          "url": "https://doi.org/10.1353/cj.0.0140",
+          "url_label": "DOI / publisher (Project MUSE)",
+          "note": "Fan-fiction gift economy — the receptive-value example in §4. Paywalled (Project MUSE); no open-access copy found.",
+          "cite": ["Hellekson\\b(?:'s)?\\s*\\(?\\s*2009"]
+        },
+        {
+          "id": "bourdieu-1984",
+          "type": "book",
+          "full": "Bourdieu, Pierre. 1984. *Distinction: A Social Critique of the Judgement of Taste*. Translated by Richard Nice. Cambridge, MA: Harvard University Press. Originally published 1979.",
+          "url": "https://www.hup.harvard.edu/books/9780674056323",
+          "url_label": "Publisher (Harvard UP)",
+          "chapter": "Consulted in §9 for cultural capital and the class-structured nature of taste: the concepts the manuscript uses are developed especially in Ch. 4, “The Habitus and the Space of Life-Styles”, and Ch. 5, “The Sense of Distinction”, of the Harvard edition.",
+          "note": "In-copyright monograph; no text re-hosted. The publisher page links to library and ebook access.",
+          "cite": ["Bourdieu\\b(?:'s)?"]
+        },
+        {
+          "id": "foucault-1977",
+          "type": "chapter",
+          "full": "Foucault, Michel. 1977. “What Is an Author?” In *Language, Counter-Memory, Practice: Selected Essays and Interviews*, edited by Donald F. Bouchard, translated by Donald F. Bouchard and Sherry Simon, 113–138. Ithaca, NY: Cornell University Press. Originally delivered 1969.",
+          "url": "https://pages.mtu.edu/~rlstrick/rsvtxt/foucault1.txt",
+          "url_label": "Full text (course copy, Michigan Tech)",
+          "extra_links": [ { "label": "Publisher / book record", "url": "https://www.upress.cornell.edu/9780801492319/language-counter-memory-practice" } ],
+          "chapter": "Chapter: “What Is an Author?”, pp. 113–138 of *Language, Counter-Memory, Practice* (Cornell UP, 1977); the author-function and the class-bound historical status of “the author” that §9 draws on.",
+          "note": "An English text of the essay is hosted publicly as a Michigan Tech course reading (link above); the copyrighted Cornell collection is not re-hosted here.",
+          "cite": ["Foucault\\b(?:'s)?"]
+        }
+      ]
+    },
+    {
+      "slug": "alignment_to_stewardship",
+      "date": "2026-10-11",
+      "author": "Horace Chan",
+      "manuscript": {
+        "md": "publish/alignment_to_stewardship/polished-en.md",
+        "pdf": "publish/alignment_to_stewardship/venue-aipc2026/anonymized-manuscript.pdf",
+        "docx": "publish/alignment_to_stewardship/venue-aipc2026/anonymized-manuscript.docx",
+        "words_body": 5025,
+        "note": "The left panel shows the author's polished text; the PDF is the anonymized competition submission."
+      },
+      "venues": [
+        {
+          "id": "aipc2026",
+          "status": "submitted",
+          "status_label": "Submitted",
+          "record_url": "https://openreview.net/forum?id=h8IO1kVSbI",
+          "date": "2026-10-11",
+          "note": "OpenReview submission #214 (note h8IO1kVSbI): essay PDF + methodology report, AI_involvement “AI-driven”. Finalists announced early December 2026; results end of January 2027."
+        }
+      ],
+      "bibliography": "Chan, Horace. 2026. “From Alignment to Stewardship: AGI, Human Autonomy, and the Future of Political Order.” Submission #214, AI Philosophy Competition 2026 (OpenReview, 11 October 2026). https://openreview.net/forum?id=h8IO1kVSbI",
+      "references": [
+        { "id": "berlin-1958", "type": "book", "full": "Berlin, Isaiah. 1958. *Two Concepts of Liberty*. Oxford: Clarendon Press.", "url": "https://global.oup.com/academic/product/four-essays-on-liberty-9780192810310", "url_label": "OUP (Four Essays on Liberty)", "note": "Negative vs positive liberty — the frame for the domination argument.", "cite": ["Berlin\\b(?:'s)?\\s*\\(?\\s*1958", "Berlin\\b(?:'s)?"] },
+        { "id": "bostrom-2014", "type": "book", "full": "Bostrom, Nick. 2014. *Superintelligence: Paths, Dangers, Strategies*. Oxford: Oxford University Press.", "url": "https://global.oup.com/academic/product/superintelligence-9780198739831", "url_label": "OUP", "note": "The alignment orthodoxy the essay argues against (for agents, not tools).", "cite": ["Bostrom\\b(?:'s)?\\s*\\(?\\s*2014", "Bostrom\\b(?:'s)?"] },
+        { "id": "cohen-1989", "type": "chapter", "full": "Cohen, Joshua. 1989. “Deliberation and Democratic Legitimacy.” In *The Good Polity: Normative Analysis of the State*, edited by Alan Hamlin and Philip Pettit, 17–34. Oxford: Basil Blackwell.", "url": "https://onlinelibrary.wiley.com/doi/book/10.1002/9781444336055", "url_label": "Wiley (book record)", "chapter": "Chapter: “Deliberation and Democratic Legitimacy”, pp. 17–34 of *The Good Polity* (Blackwell, 1989) — deliberative legitimacy as the standard the essay's stewardship orders must meet.", "note": "Paywalled book chapter; no open-access copy re-hosted.", "cite": ["Cohen\\b(?:'s)?\\s*\\(?\\s*1989", "Cohen\\b(?:'s)?"] },
+        { "id": "criddle-fox-decent-2016", "type": "book", "full": "Criddle, Evan J., and Evan Fox-Decent. 2016. *Fiduciaries of Humanity: How International Law Constitutes Authority*. New York: Oxford University Press.", "url": "https://global.oup.com/academic/product/fiduciaries-of-humanity-9780195374102", "url_label": "OUP", "note": "Fiduciary theory of authority — the model for fiduciary stewardship of AGI.", "cite": ["Criddle\\b[^.()]{0,45}?\\(?\\s*2016", "Criddle\\b(?:'s)?", "Fox-Decent\\b(?:'s)?"] },
+        { "id": "gabriel-2020", "type": "paper", "full": "Gabriel, Iason. 2020. “Artificial Intelligence, Values, and Alignment.” *Minds and Machines* 30 (3): 411–437.", "url": "https://doi.org/10.1007/s11023-020-09539-2", "url_label": "DOI (open access)", "note": "Whose values, aggregated how — the question the essay presses against the alignment target.", "cite": ["Gabriel\\b(?:'s)?\\s*\\(?\\s*2020", "Gabriel\\b(?:'s)?"] },
+        { "id": "hayek-1945", "type": "paper", "full": "Hayek, F. A. 1945. “The Use of Knowledge in Society.” *American Economic Review* 35 (4): 519–530.", "url": "https://www.jstor.org/stable/1809376", "url_label": "JSTOR", "note": "Distributed knowledge — why no single intelligence, however capable, should own the terms of order.", "cite": ["Hayek\\b(?:'s)?\\s*\\(?\\s*1945", "Hayek\\b(?:'s)?"] },
+        { "id": "kant-1784", "type": "paper", "full": "Kant, Immanuel. 1784. “An Answer to the Question: What Is Enlightenment?” *Berlinische Monatsschrift* 4: 481–494.", "url": "https://www.earlymoderntexts.com/authors/kant", "url_label": "English translations (Early Modern Texts)", "note": "Freedom to think for oneself as a public use of reason — the human self-transformation the stewardship order demands.", "cite": ["Kant\\b(?:'s)?\\s*\\(?\\s*1784", "Kant\\b(?:'s)?"] },
+        { "id": "mill-1859", "type": "book", "full": "Mill, John Stuart. 1859. *On Liberty*. London: John W. Parker and Son.", "url": "https://www.gutenberg.org/ebooks/34901", "url_label": "Project Gutenberg", "note": "The liberty of thought and discussion that lock-in of values would foreclose.", "cite": ["Mill\\b(?:'s)?\\s*\\(?\\s*1859", "Mill\\b(?:'s)?"] },
+        { "id": "mises-1920", "type": "paper", "full": "Mises, Ludwig von. 1920. “Die Wirtschaftsrechnung im sozialistischen Gemeinwesen.” *Archiv für Sozialwissenschaft und Sozialpolitik* 47. Translated as “Economic Calculation in the Socialist Commonwealth,” in *Collectivist Economic Planning*, edited by F. A. Hayek. London: Routledge, 1935.", "url": "https://mises.org/library/book/economic-calculation-socialist-commonwealth", "url_label": "Mises Institute (English translation)", "note": "The calculation problem for a single planner — applied to a value-monopolising AGI.", "cite": ["Mises\\b(?:'s)?\\s*\\(?\\s*1920", "Mises\\b(?:'s)?"] },
+        { "id": "ord-2020", "type": "book", "full": "Ord, Toby. 2020. *The Precipice: Existential Risk and the Future of Humanity*. New York: Hachette Books.", "url": "https://www.hachettebookgroup.com/titles/toby-ord/the-precipice/9780316484926/", "url_label": "Publisher", "note": "Existential risk framing for why AGI governance is a civilizational question.", "cite": ["Ord\\b(?:'s)?\\s*\\(?\\s*2020", "Ord\\b(?:'s)?"] },
+        { "id": "ostrom-2010", "type": "paper", "full": "Ostrom, Elinor. 2010. “Beyond Markets and States: Polycentric Governance of Complex Economic Systems.” *American Economic Review* 100 (3): 641–672.", "url": "https://doi.org/10.1257/aer.100.3.641", "url_label": "DOI (Nobel lecture)", "note": "Polycentric governance — the institutional pluralism the essay's constitutional orders draw on.", "cite": ["Ostrom\\b(?:'s)?\\s*\\(?\\s*2010", "Ostrom\\b(?:'s)?"] },
+        { "id": "parfit-1984", "type": "book", "full": "Parfit, Derek. 1984. *Reasons and Persons*. Oxford: Clarendon Press.", "url": "https://doi.org/10.1093/019824908X.001.0001", "url_label": "OUP", "note": "Personal identity and reasons — background to the person-architecture questions.", "cite": ["Parfit\\b(?:'s)?\\s*\\(?\\s*1984", "Parfit\\b(?:'s)?"] },
+        { "id": "plato-2000", "type": "book", "full": "Plato. 2000. *Euthyphro*. Translated by G. M. A. Grube, revised by John M. Cooper. In *The Trial and Death of Socrates*, 3rd ed. Indianapolis: Hackett.", "url": "https://hackettpublishing.com/the-trial-and-death-of-socrates", "url_label": "Publisher (Hackett)", "chapter": "The Euthyphro dilemma — whether the good is good because the gods (or the wise) love it — the oldest statement of the essay's objection to value lock-in.", "note": "Widely anthologised; no text re-hosted here.", "cite": ["Plato\\b(?:'s)?"] },
+        { "id": "rawls-1993", "type": "book", "full": "Rawls, John. 1993. *Political Liberalism*. New York: Columbia University Press.", "url": "https://cup.columbia.edu/book/political-liberalism/9780231052494", "url_label": "Publisher (Columbia UP)", "note": "Reasonable pluralism — why “human values” cannot name a single coherent target.", "cite": ["Rawls\\b(?:'s)?\\s*\\(?\\s*1993", "Rawls\\b(?:'s)?"] },
+        { "id": "soares-2015", "type": "paper", "full": "Soares, Nate, Benja Fallenstein, Eliezer Yudkowsky, and Stuart Armstrong. 2015. “Corrigibility.” In *Artificial Intelligence and Ethics: Papers from the 2015 AAAI Workshop*. Palo Alto, CA: AAAI Press.", "url": "https://intelligence.org/files/Corrigibility.pdf", "url_label": "Machine Intelligence Research Institute (PDF)", "note": "The corrigibility literature — designing agents that let themselves be corrected, contrasted with the essay's stewardship model.", "cite": ["Soares\\b[^.()]{0,45}?\\(?\\s*2015", "Soares\\b(?:'s)?"] }
+      ]
+    },
+    {
+      "slug": "who_owns_the_future",
+      "date": "2026-10-11",
+      "author": "Horace Chan",
+      "manuscript": {
+        "md": "publish/who_owns_the_future/polished-en.md",
+        "pdf": "publish/who_owns_the_future/venue-philarchive/manuscript.pdf",
+        "docx": "publish/who_owns_the_future/venue-philarchive/manuscript.docx",
+        "note": "The left panel shows the author's text; the staged PhilArchive PDF is downloadable."
+      },
+      "venues": [
+        {
+          "id": "aipc2026",
+          "status": "submitted",
+          "status_label": "Submitted",
+          "record_url": "https://openreview.net/forum?id=oIBJtB2hr2",
+          "date": "2026-10-11",
+          "note": "OpenReview submission #213 (note oIBJtB2hr2): essay PDF + methodology report, AI_involvement “AI-driven”."
+        },
+        {
+          "id": "philarchive",
+          "status": "planned",
+          "status_label": "Staged for deposit",
+          "record_url": null,
+          "date": "2026-10-04",
+          "note": "Manuscript staged; actual deposit requires owner sign-off and a live policy re-check."
+        }
+      ],
+      "bibliography": "Chan, Horace. 2026. “Who Owns the Future? A Universal Theory of Natural Resource Rights for Humans and Artificial Persons.” Submission #213, AI Philosophy Competition 2026 (OpenReview, 11 October 2026). https://openreview.net/forum?id=oIBJtB2hr2",
+      "references": [
+        { "id": "bostrom-2003", "type": "paper", "full": "Bostrom, N. 2003. Astronomical Waste: The Opportunity Cost of Delayed Technological Development. *Utilitas* 15(3): 308–314.", "url": "https://nickbostrom.com/astronomical/waste.pdf", "url_label": "Author site (PDF)", "note": "The opportunity cost of delay that motivates the paper's stakes.", "cite": ["Bostrom\\b(?:'s)?\\s*\\(?\\s*2003"] },
+        { "id": "bostrom-yudkowsky-2014", "type": "chapter", "full": "Bostrom, N., and E. Yudkowsky. 2014. The Ethics of Artificial Intelligence. In *The Cambridge Handbook of Artificial Intelligence*, ed. W. Ramsey and K. Frankish, 316–334. Cambridge: Cambridge University Press.", "url": "https://intelligence.org/files/EthicsofAI.pdf", "url_label": "MIRI (author PDF)", "chapter": "Chapter: “The Ethics of Artificial Intelligence”, pp. 316–334 of *The Cambridge Handbook of Artificial Intelligence* (CUP, 2014).", "note": "Author PDF available via the Machine Intelligence Research Institute.", "cite": ["Bostrom\\b[^.()]{0,45}?\\(?\\s*2014"] },
+        { "id": "frankfurt-1987", "type": "paper", "full": "Frankfurt, H. 1987. Equality as a Moral Ideal. *Ethics* 98(1): 21–43.", "url": "https://doi.org/10.1086/292920", "url_label": "DOI", "note": "Equality and sufficiency — background to the paper's sufficiency principle.", "cite": ["Frankfurt\\b(?:'s)?\\s*\\(?\\s*1987", "Frankfurt\\b(?:'s)?"] },
+        { "id": "george-1879", "type": "book", "full": "George, H. 1879. *Progress and Poverty: An Inquiry into the Cause of Industrial Depressions and of Increase of Want with Increase of Wealth*. San Francisco: Wm. M. Hinton & Co.", "url": "https://www.gutenberg.org/ebooks/50632", "url_label": "Project Gutenberg", "note": "Land-value taxation and the unearned increment — the scarcity-rent discussion's ancestor.", "cite": ["George\\b(?:'s)?\\s*\\(?\\s*1879", "George\\b(?:'s)?"] },
+        { "id": "gunkel-2018", "type": "book", "full": "Gunkel, D. J. 2018. *Robot Rights*. Cambridge, MA: MIT Press.", "url": "https://mitpress.mit.edu/9780262038387/robot-rights/", "url_label": "Publisher (MIT Press)", "note": "The question of robot rights as a framing for artificial personhood.", "cite": ["Gunkel\\b(?:'s)?\\s*\\(?\\s*2018", "Gunkel\\b(?:'s)?"] },
+        { "id": "hartwick-1977", "type": "paper", "full": "Hartwick, J. M. 1977. Intergenerational Equity and the Investing of Rents from Exhaustible Resources. *American Economic Review* 67(5): 972–974.", "url": "https://www.jstor.org/stable/1828143", "url_label": "JSTOR", "note": "The Hartwick rule — investing resource rents for future generations.", "cite": ["Hartwick\\b(?:'s)?\\s*\\(?\\s*1977", "Hartwick\\b(?:'s)?"] },
+        { "id": "hohfeld-1913", "type": "paper", "full": "Hohfeld, W. N. 1913. Some Fundamental Legal Conceptions as Applied in Judicial Reasoning. *Yale Law Journal* 23(1): 16–59.", "url": "https://doi.org/10.2307/785583", "url_label": "DOI (JSTOR)", "note": "The claim/liberty/power/immunity framework the paper's principles are stated in.", "cite": ["Hohfeld\\b(?:'s)?\\s*\\(?\\s*1913", "Hohfeld\\b(?:'s)?"] },
+        { "id": "honore-1961", "type": "chapter", "full": "Honoré, A. M. 1961. Ownership. In *Oxford Essays in Jurisprudence*, ed. A. G. Guest, 107–147. Oxford: Clarendon Press.", "url": "https://global.oup.com/academic/product/oxford-essays-in-jurisprudence-9780198253665", "url_label": "OUP (book record)", "chapter": "Chapter: “Ownership”, pp. 107–147 of *Oxford Essays in Jurisprudence* (2nd series, Clarendon Press, 1961) — the eleven incidents of ownership whose architecture the paper argues is person-specific.", "note": "Paywalled chapter; no open-access copy re-hosted.", "cite": ["Honoré\\b(?:'s)?\\s*\\(?\\s*1961", "Honoré\\b(?:'s)?"] },
+        { "id": "locke-1988", "type": "book", "full": "Locke, J. [1689] 1988. *Two Treatises of Government*, ed. P. Laslett. Cambridge: Cambridge University Press.", "url": "https://www.gutenberg.org/ebooks/7370", "url_label": "Project Gutenberg", "note": "The labor-mixing theory of appropriation that the paper's forking scenarios break.", "cite": ["Locke\\b(?:'s)?\\s*\\(?\\s*1689", "Locke\\b(?:'s)?"] },
+        { "id": "macaskill-2022", "type": "book", "full": "MacAskill, W. 2022. *What We Owe the Future: A Million-Year View*. New York: Basic Books.", "url": "https://www.hachettebookgroup.com/titles/william-macaskill/what-we-owe-the-future/9781541618633/", "url_label": "Publisher", "note": "Longtermism — the temporal scope of the paper's stewardship principles.", "cite": ["MacAskill\\b(?:'s)?\\s*\\(?\\s*2022", "MacAskill\\b(?:'s)?"] },
+        { "id": "moore-2015", "type": "book", "full": "Moore, M. 2015. *A Political Theory of Territory*. Oxford: Oxford University Press.", "url": "https://global.oup.com/academic/product/a-political-theory-of-territory-9780198738933", "url_label": "OUP", "note": "Territorial rights — the hold-over incumbent analysis builds on.", "cite": ["Moore\\b(?:'s)?\\s*\\(?\\s*2015", "Moore\\b(?:'s)?"] },
+        { "id": "nozick-1974", "type": "book", "full": "Nozick, R. 1974. *Anarchy, State, and Utopia*. New York: Basic Books.", "url": "https://www.basicbooks.com/titles/robert-nozick/anarchy-state-and-utopia/9780465051007/", "url_label": "Publisher", "note": "Justice in transfer and the Wilt Chamberlain objection the paper adapts.", "cite": ["Nozick\\b(?:'s)?\\s*\\(?\\s*1974", "Nozick\\b(?:'s)?"] },
+        { "id": "otsuka-2003", "type": "book", "full": "Otsuka, M. 2003. *Libertarianism Without Inequality*. Oxford: Clarendon Press.", "url": "https://doi.org/10.1093/0199243956.001.0001", "url_label": "OUP", "note": "Left-libertarian appropriation conditions.", "cite": ["Otsuka\\b(?:'s)?\\s*\\(?\\s*2003", "Otsuka\\b(?:'s)?"] },
+        { "id": "parfit-1984", "type": "book", "full": "Parfit, D. 1984. *Reasons and Persons*. Oxford: Clarendon Press.", "url": "https://doi.org/10.1093/019824908X.001.0001", "url_label": "OUP", "note": "Personal identity — the psychology the paper's forking cases draw on.", "cite": ["Parfit\\b(?:'s)?\\s*\\(?\\s*1984", "Parfit\\b(?:'s)?"] },
+        { "id": "pettit-1997", "type": "book", "full": "Pettit, P. 1997. *Republicanism: A Theory of Freedom and Government*. Oxford: Oxford University Press.", "url": "https://global.oup.com/academic/product/republicanism-9780198290837", "url_label": "OUP", "note": "Non-domination — the anti-preemption principle's republicanism.", "cite": ["Pettit\\b(?:'s)?\\s*\\(?\\s*1997", "Pettit\\b(?:'s)?"] },
+        { "id": "rawls-1971", "type": "book", "full": "Rawls, J. 1971. *A Theory of Justice*. Cambridge, MA: Harvard University Press.", "url": "https://www.hup.harvard.edu/books/9780674000781", "url_label": "Publisher (Harvard UP)", "note": "The original position the paper's veil-of-architecture test echoes.", "cite": ["Rawls\\b(?:'s)?\\s*\\(?\\s*1971", "Rawls\\b(?:'s)?"] },
+        { "id": "chwitzgebel-garza-2015", "type": "paper", "full": "Schwitzgebel, E., and M. Garza. 2015. A Defense of the Rights of Artificial Intelligences. *Midwest Studies in Philosophy* 39(1): 98–119.", "url": "https://philpapers.org/rec/SCHADOTRA", "url_label": "PhilPapers record", "note": "Rights of artificial intelligences — the moral-status backdrop.", "cite": ["Schwitzgebel\\b[^.()]{0,45}?\\(?\\s*2015", "Schwitzgebel\\b(?:'s)?"] },
+        { "id": "steiner-1994", "type": "book", "full": "Steiner, H. 1994. *An Essay on Rights*. Oxford: Blackwell.", "url": "https://www.wiley.com/en-us/An+Essay+on+Rights-p-9780631194015", "url_label": "Wiley", "note": "Rights formalism — the equal-freedom baseline.", "cite": ["Steiner\\b(?:'s)?\\s*\\(?\\s*1994", "Steiner\\b(?:'s)?"] },
+        { "id": "stilz-2019", "type": "book", "full": "Stilz, A. 2019. *Territorial Sovereignty: A Philosophical Exploration*. Oxford: Oxford University Press.", "url": "https://global.oup.com/academic/product/territorial-sovereignty-9780198832258", "url_label": "OUP", "note": "Legitimate occupancy — the paper's legitimate-incumbency principle's source.", "cite": ["Stilz\\b(?:'s)?\\s*\\(?\\s*2019", "Stilz\\b(?:'s)?"] },
+        { "id": "un-1967", "type": "web", "full": "United Nations. 1967. Treaty on Principles Governing the Activities of States in the Exploration and Use of Outer Space, including the Moon and Other Celestial Bodies. UNGA Resolution 2222 (XXI).", "url": "https://treaties.un.org/pages/ViewDetails.aspx?src=TREATY&mtdsg_no=XXIV-1&chapter=24&clang=_en", "url_label": "UN Treaty Collection", "note": "The Outer Space Treaty — the paper's precedent for resource regimes beyond any single architecture of personhood.", "cite": ["(?:Outer Space Treaty|2222\\s*\\(XXI\\))"] },
+        { "id": "un-1979", "type": "web", "full": "United Nations. 1979. Agreement Governing the Activities of States on the Moon and Other Celestial Bodies. UNGA Resolution 34/68.", "url": "https://treaties.un.org/pages/ViewDetails.aspx?src=TREATY&mtdsg_no=XXIV-2&chapter=24&clang=_en", "url_label": "UN Treaty Collection", "note": "The Moon Agreement — the “common heritage” language the paper critiques and extends.", "cite": ["(?:Moon Agreement|34/68)"] },
+        { "id": "un-2007", "type": "web", "full": "United Nations. 2007. United Nations Declaration on the Rights of Indigenous Peoples. UNGA Resolution 61/295.", "url": "https://digitallibrary.un.org/record/609495", "url_label": "UN Digital Library", "note": "UNDRIP — precedent for incumbent peoples' claims the paper builds into legitimate incumbency.", "cite": ["(?:UNDRIP|Declaration on the Rights of Indigenous Peoples)"] }
+      ]
+    },
+    {
+      "slug": "who_is_thinking",
+      "date": "2026-10-11",
+      "author": "Horace Chan",
+      "manuscript": {
+        "md": "publish/who_is_thinking/polished-en.md",
+        "pdf": "publish/who_is_thinking/venue-aipc2026/anonymized-manuscript.pdf",
+        "docx": "publish/who_is_thinking/venue-aipc2026/anonymized-manuscript.docx",
+        "words_body": 3838,
+        "note": "The left panel shows the author's polished text; the PDF is the anonymized competition submission."
+      },
+      "venues": [
+        {
+          "id": "aipc2026",
+          "status": "submitted",
+          "status_label": "Submitted",
+          "record_url": "https://openreview.net/forum?id=9WYF5UJQlG",
+          "date": "2026-10-11",
+          "note": "OpenReview submission #212 (note 9WYF5UJQlG): essay PDF + methodology report, AI_involvement “AI-driven”."
+        }
+      ],
+      "bibliography": "Chan, Horace. 2026. “Who Is Thinking? Artificial Intelligence, Authorship, and the Purpose of Philosophy.” Submission #212, AI Philosophy Competition 2026 (OpenReview, 11 October 2026). https://openreview.net/forum?id=9WYF5UJQlG",
+      "references": [
+        { "id": "barandiaran-2025", "type": "paper", "full": "Barandiarán, Xabier E., and Marta Pérez-Verdugo. 2025. “Generative Midtended Cognition and Artificial Intelligence: Thinging with Thinging Things.” *Synthese* 205. https://doi.org/10.1007/s11229-025-04961-4", "url": "https://doi.org/10.1007/s11229-025-04961-4", "url_label": "DOI", "note": "Midtended cognition — the “midtended” agent the essay's agency criterion engages.", "cite": ["Barandiarán\\b[^.()]{0,45}?\\(?\\s*2025", "Barandiarán\\b(?:'s)?"] },
+        { "id": "clark-2025", "type": "paper", "full": "Clark, Andy. 2025. “Extending Minds with Generative AI.” *Nature Communications* 16, Article 4627. https://doi.org/10.1038/s41467-025-59906-9", "url": "https://doi.org/10.1038/s41467-025-59906-9", "url_label": "DOI (open access)", "note": "Extended mind with generative AI — the augmentation side of the substitution/augmentation distinction.", "cite": ["Clark\\b(?:'s)?\\s*\\(?\\s*2025"] },
+        { "id": "clark-chalmers-1998", "type": "paper", "full": "Clark, Andy, and David Chalmers. 1998. “The Extended Mind.” *Analysis* 58 (1): 7–19. https://doi.org/10.1093/analys/58.1.7", "url": "https://doi.org/10.1093/analys/58.1.7", "url_label": "DOI", "note": "The extended mind — the classic the essay extends to generative AI.", "cite": ["Clark\\b[^.()]{0,35}?\\(?\\s*1998"] },
+        { "id": "gerlich-2025", "type": "paper", "full": "Gerlich, Michael. 2025. “AI Tools in Society: Impacts on Cognitive Offloading and the Future of Critical Thinking.” *Societies* 15 (1): Article 6. https://doi.org/10.3390/soc15010006 (Published correction: *Societies* 15 (9): Article 252, 2025.)", "url": "https://doi.org/10.3390/soc15010006", "url_label": "DOI (open access)", "note": "Cognitive offloading and critical thinking — the substitution evidence.", "cite": ["Gerlich\\b(?:'s)?\\s*\\(?\\s*2025", "Gerlich\\b(?:'s)?"] },
+        { "id": "kant-1784", "type": "paper", "full": "Kant, Immanuel. 1784. “An Answer to the Question: What Is Enlightenment?” *Berlinische Monatsschrift* 4: 481–494. Translated in *Practical Philosophy*, translated by Mary J. Gregor. Cambridge: Cambridge University Press, 1996.", "url": "https://www.earlymoderntexts.com/authors/kant", "url_label": "English translations (Early Modern Texts)", "note": "Thinking for oneself — the Enlightenment locus of the authorship question.", "cite": ["Kant\\b(?:'s)?\\s*\\(?\\s*1784", "Kant\\b(?:'s)?"] },
+        { "id": "loock-2025", "type": "paper", "full": "Loock, Louis. 2025. “The Extracted Mind.” *Synthese* 205, Article 133. https://doi.org/10.1007/s11229-025-04962-3", "url": "https://doi.org/10.1007/s11229-025-04962-3", "url_label": "DOI", "note": "Mind extraction — what substitution without agency costs.", "cite": ["Loock\\b(?:'s)?\\s*\\(?\\s*2025", "Loock\\b(?:'s)?"] },
+        { "id": "maynes-2026", "type": "chapter", "full": "Maynes, Jeffrey. 2026. “Generative AI and Cognitive Offloading.” In *Oxford Intersections: AI in Society*. Oxford: Oxford University Press.", "url": "https://academic.oup.com/intersections-ai-in-society", "url_label": "OUP (collection)", "chapter": "Chapter: “Generative AI and Cognitive Offloading” in *Oxford Intersections: AI in Society* (OUP, 2026).", "note": "Paywalled collection chapter; no open-access copy re-hosted.", "cite": ["Maynes\\b(?:'s)?\\s*\\(?\\s*2026", "Maynes\\b(?:'s)?"] },
+        { "id": "peirce-1931", "type": "book", "full": "Peirce, Charles Sanders. 1931–1958. *Collected Papers of Charles Sanders Peirce*. Edited by Charles Hartshorne, Paul Weiss, and Arthur W. Burks. Cambridge, MA: Harvard University Press.", "url": "https://ia601604.us.archive.org/31/items/collectedpapersc03peir/collectedpapersc03peir.pdf", "url_label": "Internet Archive (vol. 3 scan)", "note": "Peirce on inquiry and belief — the essay's truth-seeking conception.", "cite": ["Peirce\\b(?:'s)?"] },
+        { "id": "plato-1995", "type": "book", "full": "Plato. 1995. *Phaedrus*. Translated by Alexander Nehamas and Paul Woodruff. Indianapolis: Hackett.", "url": "https://hackettpublishing.com/phaedrus", "url_label": "Publisher (Hackett)", "chapter": "Socrates on writing and the possession of words versus the possession of understanding — the oldest statement of the essay's central distinction.", "note": "Widely anthologised; no text re-hosted here.", "cite": ["Plato\\b(?:'s)?"] },
+        { "id": "popper-1963", "type": "book", "full": "Popper, Karl. 1963. *Conjectures and Refutations: The Growth of Scientific Knowledge*. London: Routledge.", "url": "https://www.routledge.com/Conjectures-and-Refutations-The-Growth-of-Scientific-Knowledge/Popper/p/book/9780415054213", "url_label": "Publisher (Routledge)", "note": "Conjecture and refutation — the objectivity of arguments independent of their origin.", "cite": ["Popper\\b(?:'s)?\\s*\\(?\\s*1963", "Popper\\b(?:'s)?"] },
+        { "id": "van-woudenberg-2024", "type": "paper", "full": "van Woudenberg, René, Chris Ranalli, and Daniel Bracker. 2024. “Authorship and ChatGPT: A Conservative View.” *Philosophy & Technology* 37 (1), Article 34. https://doi.org/10.1007/s13347-024-00715-1", "url": "https://doi.org/10.1007/s13347-024-00715-1", "url_label": "DOI (open access)", "note": "The conservative authorship view the essay argues against.", "cite": ["van\\s+Woudenberg\\b[^.()]{0,45}?\\(?\\s*2024", "van\\s+Woudenberg\\b(?:'s)?"] }
+      ]
+    }
+  ]
+}

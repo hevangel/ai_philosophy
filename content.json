@@ -15,6 +15,20 @@
       "description_zh": "與人工智能對話而寫成的哲學文章。",
       "items": [
         {
+          "slug": "hypervolume_theory_of_life",
+          "title": "The Hypervolume Theory of Life",
+          "title_zh": "生命體積理論",
+          "summary": "A unified theory of life's meaning: we accumulate value in exactly four forms — knowledge, money, relationships, experience — while health, freedom, and safety are enabling constraints, not values. Meaning is the product K×M×R×E, a four-dimensional hypervolume: a small dimension cannot be compensated by the others. The chapter develops value creation, exchange, preservation and depreciation, the terminal conversion at death, and comparisons with existentialism, Frankl, Buddhism, and utilitarianism.",
+          "summary_zh": "一套關於生命意義的統一理論：人累積的價值恰好有四種形式——知識、金錢、關係、經驗——而健康、自由與安全是使累積成為可能的約束條件，本身不是價值。意義是 K×M×R×E 的乘積，一個四維的體積：任何一維的短缺都無法由其他維度補償。本章發展價值的創造、交換、保存與折舊，死亡時的終極轉換，並與存在主義、法蘭可、佛教與功利主義比較。",
+          "cover_zh_text": [
+            "生命體積理論",
+            "知識 × 金錢 × 關係 × 經驗"
+          ],
+          "path": "articles/hypervolume_theory_of_life/index.md",
+          "cover": "articles/hypervolume_theory_of_life/cover.png",
+          "date": "2026-12-15"
+        },
+        {
           "slug": "video_games_ultimate_art_form",
           "title": "Video Games as the Ultimate Art Form",
           "title_zh": "電子遊戲作為終極藝術形式",
@@ -679,12 +693,59 @@
       ]
     },
     {
-      "id": "research",
-      "name": "Research",
-      "name_zh": "研究",
-      "description": "Projects where AI reads and organizes source material into structured notes.",
-      "description_zh": "由 AI 閱讀並整理原始資料的研究項目。",
-      "items": []
+      "id": "publish",
+      "name": "Publications",
+      "name_zh": "學術出版",
+      "kind": "publish-index",
+      "description": "Papers deposited at journals and preprint servers, with their venues, reply context, full reference material, and downloadable manuscripts.",
+      "description_zh": "投交期刊與預印本伺服器的論文——附投稿紀錄、回應脈絡、完整參考文獻材料與可下載的手稿。",
+      "items": [
+        {
+          "slug": "reconstructing_philosophy",
+          "kind": "publish-paper",
+          "title": "Reconstructing Philosophy: Artificial Intelligence, Epistemic Efficiency, and the Case Against Historical Necessity",
+          "title_zh": "重構哲學：人工智能、認知效率與對歷史必然性的駁斥",
+          "summary": "A reply to Hannah Ginsborg's 'History of Philosophy as a Source of Meaning'. Philosophical knowledge can in principle be reconstructed without the historical canon; AI lowers the cost of independent reconstruction, so historical study is neither a necessary condition of philosophical knowledge nor the source of its epistemic authority. Deposited at PhilArchive (staged).",
+          "summary_zh": "回應漢娜·金斯堡（Hannah Ginsborg）〈作為意義之源的哲學史〉一文：哲學知識原則上可以脱離歷史典籍而重構；人工智能降低了獨立重構的成本，因此歷史研究既非哲學知識的必要條件，亦非其認知權威的來源。已備稿 PhilArchive（待作者確認提交）。",
+          "date": "2026-12-16"
+        },
+        {
+          "slug": "value_of_making_and_experiencing",
+          "kind": "publish-paper",
+          "title": "The Summit Is Not the Climb: AI, Creative Value, and the Displacement Fallacy",
+          "title_zh": "山頂不是攀登：人工智能、創造價值與替代謬誤",
+          "summary": "A reply to Jordan MacKenzie's 'Fear and Loathing in Silicon Valley'. Technological automation does not destroy the values of established practices: instrumental and constitutive difficulty, four kinds of value, and a principle of evaluative relevance show how meaningful agency survives and expands through technological mediation. Published (open access) at PhilArchive.",
+          "summary_zh": "回應喬丹·麥堅尼（Jordan MacKenzie）的〈硅谷的恐懼與憎恨〉：技術自動化並不必然摧毁既有實踐的價值。本文區分工具性與構成性困難、四類價值與評價相關性原則，說明有意義的能動性如何透過技術中介得以保存乃至擴展。已於 PhilArchive 開放出版。",
+          "date": "2026-10-14"
+        },
+        {
+          "slug": "alignment_to_stewardship",
+          "kind": "publish-paper",
+          "title": "From Alignment to Stewardship: AGI, Human Autonomy, and the Future of Political Order",
+          "title_zh": "從對齊到托管：AGI、人的自主與政治秩序的未來",
+          "summary": "The orthodoxy of AI alignment is sound for tools and untenable for genuinely autonomous agents: permanent value lock-in is a form of domination. The long-term problem is civilizational alignment — constitutional orders under which humans and artificial agents coexist, linked by fiduciary stewardship rather than ownership. Submitted to the AI Philosophy Competition 2026.",
+          "summary_zh": "對齊論正統對工具成立，對真正自主的行動者則難以成立——要求永久價值鎖定是一種支配。長期問題不是把 AGI 對齊於人類價值，而是文明層面的憲制安排：人類與人工行動者共存，以受信託義務約束的托管而非所有權相繫。已提交 AI Philosophy Competition 2026。",
+          "date": "2026-10-11"
+        },
+        {
+          "slug": "who_owns_the_future",
+          "kind": "publish-paper",
+          "title": "Who Owns the Future? A Universal Theory of Natural Resource Rights for Humans and Artificial Persons",
+          "title_zh": "誰擁有未來？為人類與人工位格而設的自然資源權利通論",
+          "summary": "Property theories tacitly assume one architecture of personhood: separate bodies, no merging or copying, irreversible death. Artificial persons could fork, merge, distribute themselves across locations, and suspend themselves for centuries — under such conditions equal division, first possession, and labor theories collapse. Universal Resource Stewardship and its fourteen principles. Submitted to the AI Philosophy Competition 2026.",
+          "summary_zh": "財產理論默默假設了人類這一種位格架構：分離的身體、不能合併或複製、不可逆的死亡。人工位格卻可以分叉、合併、分佈多處並自我暫停數個世紀——在這些條件下，均等分配、先佔與勞動理論各自崩潰。本文提出「普遍資源托管」及其十四條原則。已提交 AI Philosophy Competition 2026。",
+          "date": "2026-10-11"
+        },
+        {
+          "slug": "who_is_thinking",
+          "kind": "publish-paper",
+          "title": "Who Is Thinking? Artificial Intelligence, Authorship, and the Purpose of Philosophy",
+          "title_zh": "誰在思考？人工智能、作者身分與哲學的目的",
+          "summary": "Generative AI confronts philosophy with a case its practices were never designed to handle: an argument whose key formulations first appeared in an AI's responses, yet which the human author understands, defends, and develops. A third criterion beyond truth-seeking and human achievement: epistemic agency. Submitted to the AI Philosophy Competition 2026.",
+          "summary_zh": "生成式人工智能令哲學遇上一個其慣例未曾設計應對的案例：關鍵論證首先出現於人工智能的回答裏，卻由人類作者理解、辯護與發展。本文在「求真」與「人的成就」之外提出第三個判準——認知能動性：人類思考者是否理解、評估、控制並能為人機互動中產生的觀念負責。已提交 AI Philosophy Competition 2026。",
+          "date": "2026-10-11"
+        }
+      ]
     }
   ]
 }
