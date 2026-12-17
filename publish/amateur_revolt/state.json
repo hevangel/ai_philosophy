@@ -1,0 +1,23 @@
+{
+  "article": "amateur_revolt",
+  "title": "The Amateur Revolt: Artificial Intelligence, Academic Gatekeeping, and the Future of Intellectual Authority",
+  "source": "articles/amateur_revolt/index.md",
+  "updated": "2026-12-16",
+  "polish": {
+    "status": "done",
+    "language": "en",
+    "word_count": {
+      "source": 5231,
+      "polished_total": 6793,
+      "polished_body": 6482
+    },
+    "runs": [
+      {
+        "date": "2026-12-16",
+        "focus": "scholarly upgrade for RIP Essay Prize 2026 (Philosophy, CUP): abstract/keywords, road map, citation verification (11 refs, all verified, 5 new: Lamont/Simon/Wang/Ziano/Kruger), explicit replies to the five §VII objections, British/Oxford spelling, length 5231→6482 body words (prize cap 8000)",
+        "summary": "Current manuscript. See polish-notes.md."
+      }
+    ]
+  },
+  "conversions": {}
+}
