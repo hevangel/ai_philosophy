@@ -1,0 +1,51 @@
+# Deploy the site to GitHub Pages as pure static files.
+#
+# The legacy "pages build and deployment" workflow fails on this repo: it
+# initializes submodules recursively (better-call-sophie -> ComfyUI/Remotion/
+# Whisper, tens of thousands of files) and the artifact upload dies. This
+# workflow packs exactly the site content and nothing else.
+name: Deploy site to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # Tracked files only, no submodule content, no .git. The submodule
+      # (better-call-sophie), the scratch spaces, and tooling dirs are not
+      # site content and are dropped before upload.
+      - name: Stage site content
+        run: |
+          mkdir -p _site
+          git archive HEAD | tar -x -C _site
+          rm -rf _site/better-call-sophie _site/sratchpad _site/scratchpad \
+                 _site/.agents _site/.github _site/.kiro _site/.mimosa \
+                 _site/.playwright-cli
+          du -sh _site
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - id: deployment
+        uses: actions/deploy-pages@v4
