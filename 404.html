@@ -12,7 +12,7 @@
   var p = location.pathname;
   var route = p.indexOf(base) === 0 ? p.slice(base.length) : '';
   if (route === '' || route === 'index.html') location.replace(base);
-  else location.replace(base + '#/' + route);
+  else location.replace(base + '#/' + route + location.search);
 })();
 </script>
 </head>
