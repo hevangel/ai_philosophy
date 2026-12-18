@@ -147,6 +147,17 @@ it really is.**
   `submissions.json` (the pipeline's source of truth) in sync. Reference markdown is
   regenerated with `py -3 -I sratchpad/publish_refs/convert_refs.py` (manifest-driven
   PyMuPDF conversion; page markers map to printed journal pagination where known).
+- Deployment: GitHub Pages now deploys via `.github/workflows/deploy-pages.yml` (build_type
+  `workflow`, switched 2026-12-18). The legacy "pages build and deployment" pipeline failed on
+  every push from 2026-11-17 onward — it initializes submodules recursively
+  (better-call-sophie → ComfyUI/Remotion/Whisper) and the artifact upload dies on the
+  monorepo-sized tree, which froze the live site at a stale snapshot for a month; never switch
+  back to it. The workflow archives tracked files and drops non-site dirs (better-call-sophie,
+  sratchpad, scratchpad, .agents, .github, .kiro, .mimosa, .playwright-cli) before upload;
+  `.nojekyll` is present (nothing here needs Jekyll, and the skills' front-matter docs would
+  otherwise be Liquid-processed). Any new top-level directory is deployed unless the workflow's
+  exclude list is updated too. The 404 shim preserves `?query` when routing to the SPA (used by
+  `/publish/<slug>?ref=<id>` deep links).
 - Markdown is rendered client-side by `marked` + `DOMPurify` (loaded from jsDelivr CDN).
 - Routing uses the History API with clean paths: `/ai_philosophy/` home,
   `/ai_philosophy/section/<id>`, `/ai_philosophy/read/<section>/<slug>`, `/ai_philosophy/md/<path>`
