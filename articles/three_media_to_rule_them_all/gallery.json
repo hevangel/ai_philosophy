@@ -1,0 +1,27 @@
+{
+  "title": "Image gallery: four covers, four models",
+  "title_zh": "圖片廊：四款封面，四個模型",
+  "images": [
+    {
+      "src": "gallery-muse.jpg",
+      "caption": "Pencil-schematic sheet: an open mouth, a manga page, a game controller and a VR headset wired together by dimension lines and callouts (CONTROLLER / TRANSITION DETAIL, SCALE 2:1).",
+      "caption_zh": "鉛筆示意圖版：一張開口的嘴、一格漫畫頁、一個遊戲手柄與一部VR頭戴裝置，以尺寸線與標註（控制器／過渡細節，比例2:1）連成一體。",
+      "model": "Muse Image (Meta)",
+      "style_prompt": "Annotated pencil technical drawing on graph paper: a speaking human mouth dissolving into a manga comic page, then into a game controller and VR headset, connected by dimension lines, dashed callout boxes and engineering annotations. Purely pictorial artwork with absolutely no text, no letters, no words, no captions."
+    },
+    {
+      "src": "gallery-grok.webp",
+      "caption": "Three-panel exhibition: a photoreal speaker, an open comic book under blueprint annotation, and a VR headset schematics — labelled Unaided Human Expression / Static Symbolic Representation / Programmable Experiential Media.",
+      "caption_zh": "三格陳列：寫實的演講者、攤開並加上藍圖標註的漫畫書，以及VR頭戴裝置的示意圖——標題為無輔助的人類表達／靜態符號再現／可編程的體驗媒介。",
+      "model": "Grok Imagine (xAI)",
+      "style_prompt": "Aged-paper exhibition sheet in three panels: a photoreal man speaking with blueprint overlays, an open comic book surrounded by dimension annotations, and a VR headset schematic with exploded labels. Pencil drawing mixed with photorealism on antique paper. Purely pictorial artwork with absolutely no text, no letters, no words, no captions."
+    },
+    {
+      "src": "gallery-gemini.jpg",
+      "caption": "Master plate no. 01: a speaking man with visible vocal anatomy, a figure half in wireframe behind a VR visor, and a fanned comic grid — the tri-polar expressive matrix drawn as a single engineering plate.",
+      "caption_zh": "第一號主圖版：一位說話中的男子（可見發聲器官解剖）、半身化為線框圖的VR頭戴人物，與一幅扇形展開的漫畫格——三極表現矩陣繪成一張工程圖版。",
+      "model": "Google Gemini (Nano Banana)",
+      "style_prompt": "Sixteen-by-nine panorama master plate in graphite and blue underdrawing: a speaking man with anatomical vocal-tract overlay, a person wearing a VR visor half-rendered as wireframe holding controllers, and a fanned grid of manga pages, all connected by sweeping construction arcs and a geometric emblem above. Purely pictorial artwork with absolutely no text, no letters, no words, no captions."
+    }
+  ]
+}

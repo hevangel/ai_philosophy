@@ -15,6 +15,20 @@
       "description_zh": "與人工智能對話而寫成的哲學文章。",
       "items": [
         {
+          "slug": "three_media_to_rule_them_all",
+          "title": "Three Media to Rule Them All: Toward a Unified Philosophy of Artistic Media in the Age of Artificial Intelligence",
+          "title_zh": "三種媒介統御一切：人工智能時代藝術媒介的統一哲學",
+          "summary": "If media were classified by their most fundamental expressive capacities rather than inherited conventions, how many would be necessary? This essay develops a Three Media Thesis: most representational art organizes around three poles — unaided human expression, static symbolic representation, and programmable experiential media, paradigmatically speech, manga, and video games. Drawing on Plato, Benjamin, McCloud, Carrier, Meskin, Goodman, Kay and Goldberg, Manovich, Murray, Nguyen, Tavinor, Chalmers, and Nozick, it argues the poles are optimization ideals, not boxes: implementation is not identity, and provenance and physical causation are dimensions simulation alone cannot reproduce.",
+          "summary_zh": "如果按最基本的表達能力而非沿襲的慣例來分類媒介，究竟需要多少種？本文發展「三種媒介論」：大部分再現性藝術圍繞三個極點組織——無輔助的人類表達、靜態符號再現、可編程的體驗媒介，其典範分別是言說、漫畫與電子遊戲。本文借鑑柏拉圖、班雅明、麥克勞德、卡里爾、梅斯金、古德曼、凱伊與戈爾德堡、馬諾維奇、梅里、阮氏、塔維諾、查爾莫斯與諾齊克，論證三極是優化的理想而非分格：實現不等於同一，而來源出處與物理因果是單靠模擬無法重現的維度。",
+          "cover_zh_text": [
+            "三種媒介統御一切",
+            "人工智能時代藝術媒介的統一哲學"
+          ],
+          "path": "articles/three_media_to_rule_them_all/index.md",
+          "cover": "articles/three_media_to_rule_them_all/cover.png",
+          "date": "2026-12-18"
+        },
+        {
           "slug": "hypervolume_theory_of_life",
           "title": "The Hypervolume Theory of Life",
           "title_zh": "生命體積理論",
