@@ -15,6 +15,34 @@
       "description_zh": "與人工智能對話而寫成的哲學文章。",
       "items": [
         {
+          "slug": "reproductive_blind_spot",
+          "title": "The Reproductive Blind Spot of Moral Philosophy: An Evolutionary Critique of Abstract Ethics",
+          "title_zh": "道德哲學的生育盲點：對抽象倫理學的演化批評",
+          "summary": "Moral philosophy usually begins after people already exist. This essay argues that ethics has a reproductive blind spot: any morality meant to remain an ongoing human practice must be compatible, at the population level, with the continued existence and formation of moral agents. It separates a historical hypothesis about caregiving and the philosophical canon from a philosophical claim about diachronic viability, and proposes a diachronic universalization test: you cannot ought yourself into extinction and expect your ought to survive.",
+          "summary_zh": "道德哲學通常在人已經存在之後才開始。本文論證倫理學有一個生育盲點：任何旨在保持為持續人類實踐的道德，必須在人口層次上與道德能動者的繼續存在與形成相容。本文把關於照護與哲學經典的歷史假說，與關於歷時存續能力的哲學主張分開，並提出一個歷時普遍化測試：你不能用「應當」把自己推向滅絕，還指望那個「應當」存活下來。",
+          "cover_zh_text": [
+            "道德哲學的生育盲點",
+            "對抽象倫理學的演化批評"
+          ],
+          "path": "articles/reproductive_blind_spot/index.md",
+          "cover": "articles/reproductive_blind_spot/cover.png",
+          "date": "2026-12-20"
+        },
+        {
+          "slug": "ontological_inflation",
+          "title": "Ontological Inflation: How Language Manufactures Philosophical Problems",
+          "title_zh": "存有論通脹：語言如何製造哲學難題",
+          "summary": "If something behaves in every relevant respect like a duck, what is left of the claim that it is not a \"real\" duck? This essay argues that introducing a linguistic distinction does not by itself establish a distinction in reality. Drawing on Austin, Flew, Wittgenstein, Peirce, James, Carnap, Chalmers, and recent work on verbal disputes and conceptual engineering, it proposes the Duck Razor: do not multiply distinctions without justification. The target is ontological inflation — treating conceptual distinctions as established features of reality before their independent content has been specified.",
+          "summary_zh": "如果某物在每一個相關方面的行為都像鴨子，「它不是一隻真鴨子」這個主張還剩下甚麼？本文論證：引入一個語言區分，本身並不確立實在中有一個區分。本文借鑑奧斯汀、弗盧、維根斯坦、皮爾士、詹姆士、卡納普、查爾莫斯，以及關於語詞爭議與概念工程的晚近研究，提出鴨子剃刀：沒有證成，就不要倍增區分。針對的是存有論通脹——在概念區分的獨立內容尚未被指明之前，就把它們當作實在的既定特徵。",
+          "cover_zh_text": [
+            "存有論通脹",
+            "語言如何製造哲學難題"
+          ],
+          "path": "articles/ontological_inflation/index.md",
+          "cover": "articles/ontological_inflation/cover.png",
+          "date": "2026-12-20"
+        },
+        {
           "slug": "three_media_to_rule_them_all",
           "title": "Three Media to Rule Them All: Toward a Unified Philosophy of Artistic Media in the Age of Artificial Intelligence",
           "title_zh": "三種媒介統御一切：人工智能時代藝術媒介的統一哲學",
