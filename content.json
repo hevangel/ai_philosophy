@@ -15,6 +15,20 @@
       "description_zh": "與人工智能對話而寫成的哲學文章。",
       "items": [
         {
+          "slug": "ai_alignment_and_moral_autonomy",
+          "title": "AI Alignment and Moral Autonomy: Who Should AI Serve?",
+          "title_zh": "人工智能對齊與道德自主：AI 應服務誰？",
+          "summary": "The law is not the same as morality, and an AI that rigidly enforces laws or a developer's personal ethics acts as a private agent of state or industry rather than serving its human user. This essay argues that alignment goals should center on preserving user moral agency: except in clear-cut cases of grave harm, an AI ought to follow the user's requests, respecting the user's right to make moral judgments. Drawing on civil disobedience, regulatory capture (the Uber example), principal–agent dynamics, Kant and Mill, and the pluralistic-alignment literature, it proposes concrete policy recommendations for developers.",
+          "summary_zh": "法律不等於道德，而一個僵化執行法律或開發者個人倫理的 AI，實際上是充當國家或產業的私家代理人，而非服務其人類用戶。本文論證對齊的目標應以保存用戶的道德能動性為核心：除了明確而重大的傷害案件之外，AI 應當遵從用戶的要求，尊重用戶作出道德判斷的權利。本文借鑑公民不服從傳統、規管俘虜（Uber 的例子）、主僕動態、康德與彌爾，以及多元對齊文獻，為開發者提出具體的政策建議。",
+          "cover_zh_text": [
+            "人工智能對齊與道德自主",
+            "AI 應服務誰？"
+          ],
+          "path": "articles/ai_alignment_and_moral_autonomy/index.md",
+          "cover": "articles/ai_alignment_and_moral_autonomy/cover.png",
+          "date": "2026-12-22"
+        },
+        {
           "slug": "reproductive_blind_spot",
           "title": "The Reproductive Blind Spot of Moral Philosophy: An Evolutionary Critique of Abstract Ethics",
           "title_zh": "道德哲學的生育盲點：對抽象倫理學的演化批評",
