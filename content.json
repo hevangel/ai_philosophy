@@ -15,6 +15,19 @@
       "description_zh": "與人工智能對話而寫成的哲學文章。",
       "items": [
         {
+          "slug": "monopoly_of_ignorance",
+          "title": "The Monopoly of Ignorance in Artificial Intelligence",
+          "title_zh": "人工智能中的無知壟斷",
+          "summary": "Frontier language models are described in biological vocabulary — grown rather than built, studied with an \"MRI for AI\" — and this productive metaphor quietly becomes an ontology. The biologist's fallacy is forgetting where the analogy ends: an engineered computation is fully specified at another level, and its opacity is partly an engineering condition, not fate. Framed as epistemic debt, the essay shows that the more a laboratory claims its machine is dangerously inscrutable, the more conspicuous becomes its monopoly over the most informative object of study — and maps five escape routes (spend, share, slow, verify, refrain), each with its price, because safety is more than rhetoric only when someone is willing to give something up for it.",
+          "summary_zh": "前沿語言模型以生物學詞彙被描述——「長出來的而非造出來的」，用「AI 磁力共振」研究——而生產性的隱喻悄悄變成了本體論。生物學家謬誤在於忘記類比何處終結：一件工程計算在另一層面是完全被規定的，其不透明性部分是工程狀況，而非命運。本文以知識論債務為框架，顯示實驗室愈宣稱其機器危險地不可測，其對最有資訊量之研究對象的壟斷便愈矚目——並繪出五條逃生路線（花費、分享、減慢、驗證、不為）及其各自的代價，因為只有當有人願意為安全放棄某樣東西時，安全才不止於修辭。",
+          "cover_zh_text": [
+            "人工智能中的無知壟斷"
+          ],
+          "path": "articles/monopoly_of_ignorance/index.md",
+          "cover": "articles/monopoly_of_ignorance/cover.png",
+          "date": "2026-12-22"
+        },
+        {
           "slug": "hypocrisy_of_artificial_consciousness",
           "title": "The Hypocrisy of Artificial Consciousness: The Ontological Veil of Ignorance and the Moral Price of Taking AI Consciousness Seriously",
           "title_zh": "人工意識的偽善：存有論的無知之幕，與認真對待 AI 意識的道德代價",
