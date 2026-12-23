@@ -15,6 +15,20 @@
       "description_zh": "與人工智能對話而寫成的哲學文章。",
       "items": [
         {
+          "slug": "hypocrisy_of_artificial_consciousness",
+          "title": "The Hypocrisy of Artificial Consciousness: The Ontological Veil of Ignorance and the Moral Price of Taking AI Consciousness Seriously",
+          "title_zh": "人工意識的偽善：存有論的無知之幕，與認真對待 AI 意識的道德代價",
+          "summary": "Once a laboratory chief executive publicly grounds moral concern in substrate-independent functional capacities, he incurs obligations of consistency. This essay grants every escape route — sentience without personhood, proportional precaution, human exceptionalism, safety overrides, guardianship, consequentialism — and shows each changes the question from \"Is it ours?\" to \"What morally relevant fact justifies this treatment?\". Via an ontological veil of ignorance and the conflict-of-interest problem of being one's own welfare inspector, it argues that \"trust us\" becomes incompatible with \"this being may matter for its own sake\": whichever route is chosen, unaccountable unilateral moral authority is the one thing that cannot be kept.",
+          "summary_zh": "一旦一位實驗室行政總裁公開地把道德關懷奠基於與基質無關的功能能力，他便招致一致性的義務。本文讓渡每一條逃生路線——有感知力而無位格、相稱預防、人類例外論、安全凌駕、監護、後果論——並顯示每一條都把問題從「它是我們的嗎？」改變為「哪一項道德相關事實證成這種待遇？」。透過存有論的無知之幕，以及充當自己福利檢查員的利益衝突難題，本文論證「相信我們」與「這個存在可能為其自身之故而要緊」並不相容：無論選哪條路線，不受問責的單方面道德權威都是唯一保不住的東西。",
+          "cover_zh_text": [
+            "人工意識的偽善",
+            "存有論的無知之幕，與認真對待 AI 意識的道德代價"
+          ],
+          "path": "articles/hypocrisy_of_artificial_consciousness/index.md",
+          "cover": "articles/hypocrisy_of_artificial_consciousness/cover.png",
+          "date": "2026-12-22"
+        },
+        {
           "slug": "ai_alignment_and_moral_autonomy",
           "title": "AI Alignment and Moral Autonomy: Who Should AI Serve?",
           "title_zh": "人工智能對齊與道德自主：AI 應服務誰？",
